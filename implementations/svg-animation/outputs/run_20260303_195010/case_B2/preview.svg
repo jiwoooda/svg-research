@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg viewBox="0 0 512 512" width="512" height="512">
+  <style>@keyframes anim_p001 {
+  0% { transform: translate(0px, 0px) rotate(0deg) scale(1, 1); }
+  50% { transform: translate(0px, 0px) rotate(0deg) scale(1, 0.5); }
+  100% { transform: translate(0px, -64px) rotate(0deg) scale(1, 0.4); }
+}
+#p001 {
+  transform-origin: 160px 128.5px;
+  animation: anim_p001 2s ease-in-out infinite alternate;
+}</style><g id="group">
+    <path id="p001" d="M 256 192 A 64 64 0 1 1 256 320" fill="black"/>
+  </g>
+</svg>

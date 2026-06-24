@@ -1,0 +1,12 @@
+{
+  "case_id": "B5",
+  "case_name": "Fold geometry (paper fold)",
+  "svg_extract_ok": true,
+  "struct_ok": true,
+  "render_ok": true,
+  "num_paths": 2,
+  "delta_coverage": 0.0,
+  "morph_ratio": 0.0,
+  "retries_used": 0,
+  "notes": " | Delta parse fail: Extra data: line 75 column 1 (char 1400)"
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "B2",
+  "case_name": "Physics bounce (damping)",
+  "svg_extract_ok": true,
+  "struct_ok": true,
+  "render_ok": true,
+  "num_paths": 1,
+  "delta_coverage": 1.0,
+  "morph_ratio": 0.0,
+  "retries_used": 0,
+  "notes": ""
+}

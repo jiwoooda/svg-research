@@ -1,0 +1,12 @@
+{
+  "case_id": "B1",
+  "case_name": "Multi-joint Articulation (walk cycle)",
+  "svg_extract_ok": true,
+  "struct_ok": true,
+  "render_ok": true,
+  "num_paths": 6,
+  "delta_coverage": 0.0,
+  "morph_ratio": 0.0,
+  "retries_used": 1,
+  "notes": "Path id mismatch. kf0 vs kf1 diff: {'p002', 'p006', 'p003', 'p005', 'p001', 'p004'}, kf0 vs kf2 diff: set()"
+}

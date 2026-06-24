@@ -1,0 +1,57 @@
+{
+  "deltas": [
+    {
+      "element_id": "p001",
+      "between": "kf0_kf1",
+      "type": "transform",
+      "transform": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          0.5
+        ],
+        "pivot": [
+          160,
+          128.5
+        ]
+      },
+      "morph": {
+        "d_from": "",
+        "d_to": ""
+      },
+      "confidence": 0.8,
+      "notes": "Assumed vertical squashing via scale with pivot at centroid"
+    },
+    {
+      "element_id": "p001",
+      "between": "kf1_kf2",
+      "type": "transform",
+      "transform": {
+        "translate": [
+          0,
+          -64
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          0.8
+        ],
+        "pivot": [
+          160,
+          128.5
+        ]
+      },
+      "morph": {
+        "d_from": "",
+        "d_to": ""
+      },
+      "confidence": 0.8,
+      "notes": "Assumed vertical stretching with upward translation"
+    }
+  ],
+  "global_notes": "Path geometry unchanged, inferred transforms based on squash/stretch animation logic"
+}

@@ -1,0 +1,317 @@
+{
+  "deltas": [
+    {
+      "element_id": "p001",
+      "between": "kf0_kf1",
+      "type": "none",
+      "transform": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          1
+        ],
+        "pivot": [
+          256.0,
+          150.0
+        ]
+      },
+      "morph": {
+        "d_from": "M256 100 H256 V200",
+        "d_to": "M256 100 H256 V200"
+      },
+      "confidence": 1.0,
+      "notes": "No geometric change detected in path"
+    },
+    {
+      "element_id": "p001",
+      "between": "kf1_kf2",
+      "type": "none",
+      "transform": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          1
+        ],
+        "pivot": [
+          256.0,
+          150.0
+        ]
+      },
+      "morph": {
+        "d_from": "M256 100 H256 V200",
+        "d_to": "M256 100 H256 V200"
+      },
+      "confidence": 1.0,
+      "notes": "No geometric change detected in path"
+    },
+    {
+      "element_id": "p006",
+      "between": "kf0_kf1",
+      "type": "none",
+      "transform": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          1
+        ],
+        "pivot": [
+          118.0,
+          40.0
+        ]
+      },
+      "morph": {
+        "d_from": "M256 80 m-10 0 a10 10 0 1 1 20 0 a10 10 0 1 1 -20 0",
+        "d_to": "M256 80 m-10 0 a10 10 0 1 1 20 0 a10 10 0 1 1 -20 0"
+      },
+      "confidence": 1.0,
+      "notes": "No geometric change detected in path"
+    },
+    {
+      "element_id": "p006",
+      "between": "kf1_kf2",
+      "type": "none",
+      "transform": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          1
+        ],
+        "pivot": [
+          118.0,
+          40.0
+        ]
+      },
+      "morph": {
+        "d_from": "M256 80 m-10 0 a10 10 0 1 1 20 0 a10 10 0 1 1 -20 0",
+        "d_to": "M256 80 m-10 0 a10 10 0 1 1 20 0 a10 10 0 1 1 -20 0"
+      },
+      "confidence": 1.0,
+      "notes": "No geometric change detected in path"
+    },
+    {
+      "element_id": "p002",
+      "between": "kf0_kf1",
+      "type": "none",
+      "transform": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          1
+        ],
+        "pivot": [
+          218.0,
+          140.0
+        ]
+      },
+      "morph": {
+        "d_from": "M256 100 L200 150 L180 180",
+        "d_to": "M256 100 L200 150 L180 180"
+      },
+      "confidence": 1.0,
+      "notes": "No geometric change detected in path"
+    },
+    {
+      "element_id": "p002",
+      "between": "kf1_kf2",
+      "type": "none",
+      "transform": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          1
+        ],
+        "pivot": [
+          218.0,
+          140.0
+        ]
+      },
+      "morph": {
+        "d_from": "M256 100 L200 150 L180 180",
+        "d_to": "M256 100 L200 150 L180 180"
+      },
+      "confidence": 1.0,
+      "notes": "No geometric change detected in path"
+    },
+    {
+      "element_id": "p003",
+      "between": "kf0_kf1",
+      "type": "none",
+      "transform": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          1
+        ],
+        "pivot": [
+          294.0,
+          140.0
+        ]
+      },
+      "morph": {
+        "d_from": "M256 100 L312 150 L332 180",
+        "d_to": "M256 100 L312 150 L332 180"
+      },
+      "confidence": 1.0,
+      "notes": "No geometric change detected in path"
+    },
+    {
+      "element_id": "p003",
+      "between": "kf1_kf2",
+      "type": "none",
+      "transform": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          1
+        ],
+        "pivot": [
+          294.0,
+          140.0
+        ]
+      },
+      "morph": {
+        "d_from": "M256 100 L312 150 L332 180",
+        "d_to": "M256 100 L312 150 L332 180"
+      },
+      "confidence": 1.0,
+      "notes": "No geometric change detected in path"
+    },
+    {
+      "element_id": "p004",
+      "between": "kf0_kf1",
+      "type": "none",
+      "transform": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          1
+        ],
+        "pivot": [
+          218.0,
+          240.0
+        ]
+      },
+      "morph": {
+        "d_from": "M256 200 L200 250 L180 280",
+        "d_to": "M256 200 L200 250 L180 280"
+      },
+      "confidence": 1.0,
+      "notes": "No geometric change detected in path"
+    },
+    {
+      "element_id": "p004",
+      "between": "kf1_kf2",
+      "type": "none",
+      "transform": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          1
+        ],
+        "pivot": [
+          218.0,
+          240.0
+        ]
+      },
+      "morph": {
+        "d_from": "M256 200 L200 250 L180 280",
+        "d_to": "M256 200 L200 250 L180 280"
+      },
+      "confidence": 1.0,
+      "notes": "No geometric change detected in path"
+    },
+    {
+      "element_id": "p005",
+      "between": "kf0_kf1",
+      "type": "none",
+      "transform": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          1
+        ],
+        "pivot": [
+          294.0,
+          240.0
+        ]
+      },
+      "morph": {
+        "d_from": "M256 200 L312 250 L332 280",
+        "d_to": "M256 200 L312 250 L332 280"
+      },
+      "confidence": 1.0,
+      "notes": "No geometric change detected in path"
+    },
+    {
+      "element_id": "p005",
+      "between": "kf1_kf2",
+      "type": "none",
+      "transform": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate_deg": 0,
+        "scale": [
+          1,
+          1
+        ],
+        "pivot": [
+          294.0,
+          240.0
+        ]
+      },
+      "morph": {
+        "d_from": "M256 200 L312 250 L332 280",
+        "d_to": "M256 200 L312 250 L332 280"
+      },
+      "confidence": 1.0,
+      "notes": "No geometric change detected in path"
+    }
+  ],
+  "global_notes": "All elements show identical path data across keyframes. No morph changes detected. Transformations must be applied to parent groups for articulated motion, but element-level deltas show no changes."
+}

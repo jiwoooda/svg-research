@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg viewBox="0 0 512 512" width="512" height="512">
+  <g id="group">
+    <path id="p001" d="M 256 192 A 64 64 0 1 1 256 320" fill="black"/>
+  </g>
+</svg>

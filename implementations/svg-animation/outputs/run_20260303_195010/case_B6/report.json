@@ -1,0 +1,12 @@
+{
+  "case_id": "B6",
+  "case_name": "Hidden surface (Earth rotate)",
+  "svg_extract_ok": true,
+  "struct_ok": true,
+  "render_ok": true,
+  "num_paths": 3,
+  "delta_coverage": 0.0,
+  "morph_ratio": 0.0,
+  "retries_used": 0,
+  "notes": " | Delta parse fail: Extra data: line 19 column 1 (char 276)"
+}

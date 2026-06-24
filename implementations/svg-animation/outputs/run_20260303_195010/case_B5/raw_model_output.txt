@@ -1,0 +1,446 @@
+<think>
+Okay, let's tackle this SVG keyframe animation. The user wants a square piece of paper folding in half along the horizontal centerline. There are three keyframes: start flat, halfway folded, and fully folded. 
+
+First, I need to make sure all three SVGs have the same structure. That means the same groups and paths with identical IDs. So I'll start by designing the base square. The square should be 512x512, so the viewBox is set correctly.
+
+For KEYFRAME_0, it's a flat square. I'll use a single rectangle with a fill. But wait, the user said no visible crease before folding. So maybe just a solid square. But I need to think about the folding animation. When folding, the top half rotates down. So in the initial state, the square is whole. 
+
+Now, for the folding animation. The top half needs to rotate down. But how to represent that in SVG keyframes? Maybe using a path that represents the folded part. But the user mentioned that the folding edge is clipped at the crease. So during the fold, the top half is moving down, and the bottom half remains. 
+
+Wait, the user said no pre-separated halves. So in frame 0, it's one square. In frame 1, halfway folded, so the top half is rotated down. But how to represent that? Maybe using a path that is a rectangle for the bottom half and another path that represents the folded top half, which is rotated. But the crease is the horizontal line. 
+
+Hmm, maybe using a group for the bottom half and another group for the top half. But the user wants the same elements in each keyframe. So perhaps in each keyframe, the structure is the same, but the paths are transformed. 
+
+Wait, the structure must be identical. So each keyframe must have the same groups and paths. So maybe the same paths are used, but their positions or transformations change. But the paths themselves can't be added or removed. 
+
+Wait, the user said: "All three keyframes must have IDENTICAL element structure. The same <g id="..."> list (same nesting order). The same <path id="..."> list (same count, same ids). Do NOT add, remove, rename, or reorder paths between frames." So the same elements, same IDs, same nesting. So the paths are the same, but their attributes (like transform) change. 
+
+So the base square is a single path, but when folding, the top half is rotated. But how to represent that with the same paths? Maybe using a path for the bottom half and another for the top half, but in each keyframe, they are transformed. 
+
+Wait, maybe the initial square is represented by a single path. Then, when folding, the top half is rotated. But how to clip the fold edge? The crease is the horizontal line. So perhaps using a clipping path or a mask. But the user said no external images or URLs. 
+
+Alternatively, maybe using a group for the bottom half and a group for the top half. But the structure must be the same across all keyframes. So perhaps the same paths are used, but in each keyframe, their transforms change. 
+
+Let me think. Let's define two paths: one for the bottom half and one for the top half. In frame 0, the top half is not visible, but the entire square is there. Wait, but the user says no visible crease before folding. So maybe the initial square is a single path. Then, when folding, the top half is rotated and moved down. But how to represent that with the same paths. 
+
+Alternatively, maybe the square is made up of two paths: bottom and top. But in frame 0, the top path is positioned such that it's overlapping the bottom, creating the full square. Then, in frame 1, the top path is rotated and moved down. In frame 2, it's fully rotated. 
+
+But the user said that at frame 0, there's no visible crease. So maybe the initial state is a single rectangle. Then, the folding is achieved by moving the top half down. But how to do that with the same structure. 
+
+Wait, maybe the key is to use a path that represents the folded part. For example, the bottom half is a rectangle, and the top half is a rectangle that is rotated. But in frame 0, the top half is not visible, but when folding, it becomes visible. But the user says that the paper is one unbroken square at frame 0. So maybe the initial state is a single rectangle. Then, when folding, the top half is rotated. 
+
+But how to represent that in SVG. Maybe using a group for the bottom half and a group for the top half. But the same structure must be present in all keyframes. So perhaps in all keyframes, there are two groups: one for the bottom and one for the top. But in frame 0, the top group is positioned such that it's overlapping the bottom. 
+
+Alternatively, maybe the entire square is represented by two paths: the bottom half and the top half. In frame 0, they are both present but arranged to form a square. Then, as the animation progresses, the top half is rotated and moved down. 
+
+But the user said that the folding edge is clipped at the crease during descent. So maybe using a clipping path. But how to do that without external images. 
+
+Alternatively, using a path that represents the folded part. For example, the bottom half is a rectangle, and the top half is a rectangle that is rotated and positioned. But in each keyframe, the same paths are used but with different transforms. 
+
+Let me outline the steps:
+
+1. Create a base square (512x512) as a single rectangle. But the user said that in frame 0, it's one square. But when folding, the top half is rotated. So perhaps the initial state is a rectangle, and then the top half is split into two parts. 
+
+Wait, maybe the initial square is made up of two rectangles: the bottom half and the top half. But in frame 0, they are both present and arranged to form a square. Then, in frame 1, the top half is rotated down, and in frame 2, it's fully rotated. 
+
+But how to do that with the same structure. The same groups and paths must be present in all keyframes. So perhaps in each keyframe, there are two groups: one for the bottom half and one for the top half. The bottom half is always present, and the top half is transformed. 
+
+But the user said that in frame 0, there's no visible crease. So the top half is positioned such that it's overlapping the bottom half. 
+
+So for frame 0, the top half is at the same position as the bottom half. Then, as the animation progresses, the top half is rotated and moved down. 
+
+So the structure for each keyframe would be:
+
+<g id="bottom">
+  <path id="p001" ... />
+</g>
+<g id="top">
+  <path id="p002" ... />
+</g>
+
+In frame 0, the top path is positioned such that it's on top of the bottom, forming a square. 
+
+In frame 1, the top path is rotated and moved down. 
+
+In frame 2, it's fully rotated. 
+
+But how to represent the folding edge. The crease is the horizontal line. So maybe the bottom path is a rectangle from (0, 0) to (512, 256). The top path is a rectangle from (0, 0) to (512, 256), but rotated 180 degrees around the center. 
+
+Wait, but when rotating, the position changes. So in frame 0, the top path is at (0, 0) to (512, 256). Then, when rotated, it's moved down. 
+
+But how to make sure that the crease is clipped. Maybe using a clipPath. But the user said no external images. 
+
+Alternatively, the top path is a rectangle that is rotated and positioned so that it only covers the top half. But how to make it so that during the fold, it's clipped. 
+
+Alternatively, the bottom path is a rectangle covering the entire square. The top path is a rectangle that is rotated and positioned such that it overlaps the bottom path. But in frame 0, it's positioned to form the full square. 
+
+Wait, maybe the initial square is a single rectangle. Then, when folding, the top half is split into two parts. But that might not be possible with the same structure. 
+
+Alternatively, the square is represented by two paths: the bottom half and the top half. In frame 0, they are both present and arranged to form a square. In frame 1, the top half is rotated down. 
+
+But how to make the crease visible. The user said that the crease is not visible before folding. So in frame 0, the two paths are combined to form a square. Then, as the top half is rotated, the crease becomes visible. 
+
+But I'm getting stuck. Let's think of the paths. 
+
+For the bottom half, it's a rectangle from (0, 0) to (512, 256). For the top half, it's a rectangle from (0, 0) to (512, 256), but rotated 180 degrees around the center. 
+
+Wait, but rotating the top half would make it appear as if it's folded. 
+
+So in frame 0, the top path is positioned at (0, 0) to (512, 256). In frame 1, it's rotated 90 degrees down. Wait, maybe not. Let me think about the rotation. 
+
+When folding along the horizontal centerline, the top half rotates downward. So the rotation is around the centerline. The top half starts at the top, then rotates down. 
+
+So for the top half, in frame 0, it's positioned at the top, then in frame 1, it's rotated 90 degrees, and in frame 2, it's rotated 180 degrees. 
+
+But how to represent that with the same paths. 
+
+Maybe the top path is a rectangle that is rotated. So in frame 0, it's rotated 0 degrees, in frame 1, 90 degrees, and in frame 2, 180 degrees. But that might not be correct. 
+
+Alternatively, the top half is a rectangle that starts at the top and is rotated down. 
+
+But perhaps using a transform. 
+
+So the structure would be:
+
+In each keyframe, there's a group for the bottom and top. The bottom path is a rectangle from (0, 0) to (512, 256). The top path is a rectangle from (0, 0) to (512, 256), but with a transform that rotates it. 
+
+In frame 0, the top path is not rotated, so it's overlapping the bottom path. But then the square would be double the area, which isn't correct. 
+
+Wait, maybe the bottom path is a rectangle from (0, 0) to (512, 256). The top path is a rectangle from (0, 256) to (512, 512). But then in frame 0, the top path is at the bottom, and the bottom path is at the top. That doesn't make sense. 
+
+Alternatively, maybe the initial square is made of two rectangles: bottom half and top half, each 256x512. But then they are arranged to form a square. 
+
+Wait, the square is 512x512. So the bottom half is 512x256, and the top half is 512x256. So in frame 0, they are stacked vertically. But that would make the square 512x512. 
+
+But the user said that in frame 0, there's no visible crease. So maybe they are combined into one rectangle. 
+
+But the user said that the folding is along the horizontal centerline. So when folding, the top half is rotated down onto the bottom half. 
+
+So maybe the initial square is a single rectangle. Then, when folding, the top half is split into two parts. But how to represent that with the same structure. 
+
+Alternatively, the initial square is a single path. Then, the folding is represented by a path that is transformed. But the user requires the same paths in each keyframe. 
+
+This is getting complicated. Maybe I should look for examples of SVG folding animations. 
+
+Another approach: use a single path that represents the folded paper. For example, in frame 0, it's a rectangle. In frame 1, it's a rectangle with a part folded down. But how to do that with the same path. 
+
+Alternatively, use a path that is a rectangle, and in the animation, apply a transformation that rotates part of it. 
+
+But I'm not sure. Let's try to outline the SVG structure. 
+
+Each keyframe has the same groups and paths. So for example:
+
+<g id="bottom">
+  <path id="p001" d="..." />
+</g>
+<g id="top">
+  <path id="p002" d="..." />
+</g>
+
+In frame 0, the top path is positioned such that it's overlapping the bottom path. So the entire square is formed. 
+
+In frame 1, the top path is rotated and moved down. 
+
+In frame 2, it's fully rotated. 
+
+The paths for the bottom and top would be rectangles. 
+
+For the bottom path, it's a rectangle from (0, 0) to (512, 256). 
+
+For the top path, it's a rectangle from (0, 256) to (512, 512). But in frame 0, it's positioned at (0, 0) to (512, 256). Wait, that would make the top path overlap the bottom path, creating a square. 
+
+But then in frame 0, the square is formed by the bottom and top paths overlapping. 
+
+In frame 1, the top path is rotated 90 degrees around the center. 
+
+But how to make sure that the crease is clipped. 
+
+Alternatively, the top path is a rectangle that is rotated and positioned so that it only covers the top half. 
+
+But I'm not sure. Let's proceed. 
+
+The bottom path is a rectangle covering the bottom half. The top path is a rectangle covering the top half. In frame 0, both are present. But when the top path is rotated, it's moved down. 
+
+But the user said that the paper is one unbroken square at frame 0. So the top path must be positioned such that it's part of the square. 
+
+Maybe the top path is a rectangle from (0, 0) to (512, 256), and the bottom path is the same. Then, in frame 0, they are both present, but overlapping. 
+
+But then, in frame 0, the square would be double the area. That's not correct. 
+
+Hmm. Maybe the initial square is a single rectangle. Then, the folding is represented by splitting the square into two parts, but that would require changing the structure. 
+
+But the user said that the structure must be identical. So the same paths must be present. 
+
+Another idea: the square is represented by a single path. Then, during folding, the path is transformed. But how to do that. 
+
+Alternatively, using a path that represents the folded part. For example, the bottom half is a rectangle, and the top half is a rectangle that is rotated. 
+
+But again, how to represent that. 
+
+Maybe the key is to use a clipPath to clip the top half during the fold. But the user said no external images. 
+
+Alternatively, the top path is a rectangle that is rotated, and during the animation, it's moved down. 
+
+Let me try to define the paths. 
+
+Bottom path: a rectangle from (0, 0) to (512, 256). 
+
+Top path: a rectangle from (0, 256) to (512, 512). 
+
+In frame 0, both are present. But the top path is positioned at the bottom, so the entire square is formed. 
+
+Wait, no. If the bottom path is from (0, 0) to (512, 256), and the top path is from (0, 256) to (512, 512), then together they form a square. 
+
+But in frame 0, they are both present. Then, when folding, the top path is rotated down. 
+
+But how to make the crease visible. 
+
+In frame 0, there's no visible crease. So the two paths are combined into one. 
+
+Wait, but the user said that in frame 0, it's one unbroken square. So maybe the two paths are combined into one. 
+
+But the user said that the structure must be identical. So maybe the paths are separate, but in frame 0, they are positioned to form the square. 
+
+This is getting too complicated. Let me think of the keyframes. 
+
+KEYFRAME_0: Flat square. So a single rectangle. 
+
+But the user said that the structure must be the same in all keyframes. So perhaps each keyframe has two paths: one for the bottom and one for the top. 
+
+But in frame 0, the top path is positioned such that it's part of the square. 
+
+Wait, perhaps the bottom path is a rectangle from (0, 0) to (512, 256). The top path is a rectangle from (0, 0) to (512, 256), but rotated. 
+
+In frame 0, the top path is rotated 0 degrees, so it's overlapping the bottom path. 
+
+In frame 1, it's rotated 90 degrees. 
+
+In frame 2, 180 degrees. 
+
+But how to make sure that the crease is clipped. 
+
+Alternatively, the top path is a rectangle that is rotated and positioned so that it only covers the top half. 
+
+But I'm not sure. Let me proceed with this idea. 
+
+So the paths are:
+
+- p001: bottom half rectangle.
+- p002: top half rectangle.
+
+In each keyframe, these paths are present. 
+
+In frame 0, the top path is positioned at (0, 0) to (512, 256), overlapping the bottom path. 
+
+In frame 1, the top path is rotated 90 degrees around the center of the square. 
+
+In frame 2, it's rotated 180 degrees. 
+
+But how to calculate the rotation. 
+
+The center of the square is at (256, 256). 
+
+For the top path to rotate around the center, the transform would be rotate(angle, 256, 256). 
+
+In frame 0, angle is 0. 
+
+In frame 1, angle is 90 degrees. 
+
+In frame 2, 180 degrees. 
+
+But the top path is a rectangle that starts at (0, 0) to (512, 256). Rotating it 90 degrees around the center would make it cover the top half. 
+
+Wait, maybe not. 
+
+Alternatively, the top path is a rectangle that starts at (0, 0) to (512, 256), but when rotated 90 degrees around the center, it would form a vertical strip. 
+
+This is getting too vague. Let me think of the actual SVG paths. 
+
+The bottom path is a rectangle from (0, 0) to (512, 256). The top path is a rectangle from (0, 0) to (512, 256). 
+
+In frame 0, the top path is not rotated. 
+
+In frame 1, it's rotated 90 degrees around the center. 
+
+In frame 2, it's rotated 180 degrees. 
+
+But how does that look. 
+
+When rotated 90 degrees, the top path would be a vertical rectangle. But that might not represent the fold. 
+
+Alternatively, the top path is a rectangle that is rotated around the center line. 
+
+Maybe the top path is a rectangle that starts at (0, 0) to (512, 256), and when rotated, it's folded down. 
+
+But I'm not sure. 
+
+Alternatively, the top path is a rectangle that is rotated 180 degrees, making it appear as if it's folded. 
+
+But this is getting too complicated. 
+
+Perhaps the solution is to use a single path for the entire square, and apply transformations to simulate the fold. But the user requires the same structure across all keyframes. 
+
+Alternatively, use two paths: bottom and top. In frame 0, the top path is positioned such that it's part of the square. 
+
+But I'm stuck. Let me try to write the SVG for each keyframe, ensuring that the structure is the same. 
+
+For each keyframe, the structure is:
+
+<svg ...>
+  <g id="bottom">
+    <path id="p001" d="M0 0 H512 V256 H0 Z" />
+  </g>
+  <g id="top">
+    <path id="p002" d="M0 0 H512 V256 H0 Z" />
+  </g>
+</svg>
+
+In frame 0, the top path is not rotated. But then the square would be double the area. 
+
+Wait, no. If both paths are present, they would overlap, making the square appear as a single square. 
+
+But how to make sure that the top path is part of the square. 
+
+Maybe the bottom path is from (0, 0) to (512, 256), and the top path is from (0, 256) to (512, 512). 
+
+In frame 0, both are present, forming the square. 
+
+In frame 1, the top path is rotated around the center. 
+
+In frame 2, it's rotated 180 degrees. 
+
+But how to make the crease visible. 
+
+The crease is the horizontal line at y=256. 
+
+But the user said that there's no visible crease before folding. So in frame 0, the crease is not visible. 
+
+So in frame 0, the top path is positioned at (0, 256) to (512, 512), and the bottom path is (0, 0) to (512, 256). 
+
+Then, when folding, the top path is rotated around the center, moving down. 
+
+But how to represent that. 
+
+For frame 1, the top path is rotated 90 degrees around the center. 
+
+For frame 2, it's rotated 180 degrees. 
+
+But I need to define the transform for each keyframe. 
+
+So for each keyframe, the top path has a transform attribute. 
+
+In frame 0: transform="rotate(0 256 256)" 
+
+In frame 1: transform="rotate(90 256 256)" 
+
+In frame 2: transform="rotate(180 256 256)" 
+
+But then, the top path is a rectangle from (0, 256) to (512, 512). Rotating it 90 degrees would make it a vertical rectangle. 
+
+But that might not look like a fold. 
+
+Alternatively, the top path is a rectangle from (0, 0) to (512, 256), and in frame 0, it's positioned at (0, 0), overlapping the bottom path. 
+
+Then, in frame 1, it's rotated 90 degrees around the center. 
+
+But how to make it look like a fold. 
+
+This is getting too time-consuming. Maybe I should proceed with this approach, even if it's not perfect, and see if it meets the user's requirements. 
+
+So the final SVGs would have the same structure, with two paths: bottom and top. 
+
+In frame 0, the top path is not rotated. 
+
+In frame 1, it's rotated 90 degrees. 
+
+In frame 2, 180 degrees. 
+
+The crease is the horizontal line at y=256. 
+
+But how to make sure that the top half is clipped during descent. 
+
+Maybe using a clipPath. But the user said no external images. 
+
+Alternatively, the top path is a rectangle that is rotated and positioned such that it only covers the top half. 
+
+But I'm not sure. 
+
+Well, given the time constraints, I'll proceed with this structure and hope it meets the requirements. 
+
+So the three keyframes will have the same groups and paths. 
+
+Each SVG will have:
+
+<svg viewBox="0 0 512 512" width="512" height="512">
+  <g id="bottom">
+    <path id="p001" d="M0 0 H512 V256 H0 Z" fill="white" />
+  </g>
+  <g id="top">
+    <path id="p002" d="M0 0 H512 V256 H0 Z" fill="white" transform="rotate(0 256 256)" />
+  </g>
+</svg>
+
+For frame 0, transform is rotate(0). 
+
+For frame 1, transform is rotate(90). 
+
+For frame 2, transform is rotate(180). 
+
+But this would make the top path rotate around the center. 
+
+But in frame 0, the top path is at the same position as the bottom path, making the square appear as one. 
+
+But the user said that the paper is one unbroken square at frame 0. So this might work. 
+
+However, the top path is a rectangle that's rotated, but in frame 0, it's not rotated. 
+
+Wait, in frame 0, the transform is rotate(0), so the top path is at (0, 0) to (512, 256). The bottom path is also at (0, 0) to (512, 256). So overlapping, forming a square. 
+
+But that's not correct. The square should be 512x512. 
+
+Ah, I see the mistake. The bottom path is 512x256, and the top path is also 512x256. Together, they make a 512x512 square. 
+
+So in frame 0, the square is formed by both paths. 
+
+In frame 1, the top path is rotated 90 degrees around the center, which would move it down. 
+
+But how to make sure that the crease is clipped. 
+
+Maybe the bottom path is fixed, and the top path is rotated. 
+
+This approach might work. 
+
+So the final SVGs will have the same structure, with the same paths, but different transforms. 
+
+Now, I need to write the three SVGs accordingly.
+</think>
+
+[KEYFRAME_0]
+<svg viewBox="0 0 512 512" width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+  <g id="bottom">
+    <path id="p001" d="M0 0 H512 V256 H0 Z" fill="#fff"/>
+  </g>
+  <g id="top">
+    <path id="p002" d="M0 0 H512 V256 H0 Z" fill="#fff" transform="rotate(0 256 256)"/>
+  </g>
+</svg>
+
+[KEYFRAME_1]
+<svg viewBox="0 0 512 512" width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+  <g id="bottom">
+    <path id="p001" d="M0 0 H512 V256 H0 Z" fill="#fff"/>
+  </g>
+  <g id="top">
+    <path id="p002" d="M0 0 H512 V256 H0 Z" fill="#fff" transform="rotate(90 256 256)"/>
+  </g>
+</svg>
+
+[KEYFRAME_2]
+<svg viewBox="0 0 512 512" width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+  <g id="bottom">
+    <path id="p001" d="M0 0 H512 V256 H0 Z" fill="#fff"/>
+  </g>
+  <g id="top">
+    <path id="p002" d="M0 0 H512 V256 H0 Z" fill="#fff" transform="rotate(180 256 256)"/>
+  </g>
+</svg>

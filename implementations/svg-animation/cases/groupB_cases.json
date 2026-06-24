@@ -1,0 +1,32 @@
+[
+  {
+    "id": "B1",
+    "name": "Multi-joint Articulation (walk cycle)",
+    "prompt_text": "Task: Generate 3 SVG keyframes (t=0, 0.5, 1.0).\n\nGenerate a complete, self-contained SVG animation of a stick figure walking\nin a full gait cycle \u2014 hips sway slightly, knees bend and straighten, ankles\nflex at toe-off, and arms swing opposite to the legs with natural phase offsets\nso no two joints reach their extreme positions at the same moment.\nMinimal flat style, warm ochre and charcoal.\n\nKeyframe definitions:\n- KEYFRAME_0: left leg forward, right arm forward.\n- KEYFRAME_1: mid stance, knees most bent.\n- KEYFRAME_2: right leg forward, left arm forward.\n\nJoint motions must NOT peak simultaneously.\nAll limbs must be separate groups to allow articulated motion."
+  },
+  {
+    "id": "B2",
+    "name": "Physics bounce (damping)",
+    "prompt_text": "Task: Generate 3 SVG keyframes (t=0, 0.5, 1.0).\n\nGenerate a complete, self-contained SVG animation of a rubber ball dropping\nfrom above, squashing flat on impact (wider than tall), then bouncing back up\nwith a vertical stretch before relaxing to round.\nEach bounce must reach notably less height than the last.\n\nClean vector on white.\n\nKeyframe definitions:\n- KEYFRAME_0: ball falling (round).\n- KEYFRAME_1: maximum squash on ground.\n- KEYFRAME_2: stretched upward, lower peak height than start."
+  },
+  {
+    "id": "B3",
+    "name": "Semantic morph (cat to dog)",
+    "prompt_text": "Task: Generate 3 SVG keyframes (t=0, 0.5, 1.0).\n\nGenerate a complete, self-contained SVG animation of a sitting cat silhouette\nthat morphs into a standing dog silhouette.\nThe cat's pointed ears must become the dog's floppy ears.\nThe short snout must extend into a muzzle.\nThe curled tail must straighten and lower.\n\nCharcoal on sand.\n\nKeyframe definitions:\n- KEYFRAME_0: sitting cat silhouette.\n- KEYFRAME_1: intermediate hybrid (half cat, half dog).\n- KEYFRAME_2: standing dog silhouette.\n\nEach anatomical feature must morph to its correct counterpart.\nDo not introduce new paths between frames."
+  },
+  {
+    "id": "B4",
+    "name": "Occlusion self-crossing (snake figure-8)",
+    "prompt_text": "Task: Generate 3 SVG keyframes (t=0, 0.5, 1.0).\n\nGenerate a complete, self-contained SVG animation of a snake moving in a\nfigure-eight path.\n\nAt the center crossing:\n- In KEYFRAME_0 the tail must pass under the body.\n- In KEYFRAME_2 the tail must pass over the body.\n\nThe same snake body must alternate front/back at the crossing.\n\nKeyframe definitions:\n- KEYFRAME_0: crossing with tail under.\n- KEYFRAME_1: near crossing transition.\n- KEYFRAME_2: crossing with tail over.\n\nThe snake must be composed of segmented body parts\nso layering order can change."
+  },
+  {
+    "id": "B5",
+    "name": "Fold geometry (paper fold)",
+    "prompt_text": "Task: Generate 3 SVG keyframes (t=0, 0.5, 1.0).\n\nGenerate a complete, self-contained SVG animation of a square piece of paper\nfolding in half along its horizontal centerline.\n\nThe paper must appear as ONE unbroken square at KEYFRAME_0.\nNo visible crease or dividing line before folding begins.\n\nThe top half rotates downward onto the bottom half.\nThe folding edge must be clipped at the crease during descent.\n\nKeyframe definitions:\n- KEYFRAME_0: flat single square, no visible fold line.\n- KEYFRAME_1: halfway folded.\n- KEYFRAME_2: fully folded in half.\n\nNo pre-separated halves visible at frame 0."
+  },
+  {
+    "id": "B6",
+    "name": "Hidden surface (Earth rotate)",
+    "prompt_text": "Task: Generate 3 SVG keyframes (t=0, 0.5, 1.0).\n\nGenerate a complete, self-contained SVG animation of a flat-style Earth\nrotating 270 degrees to the left.\n\nAs it turns:\n- Continents hidden on the far side must slide in from the leading edge.\n- Front-facing landmasses slide off the trailing edge.\n\nThe far-side continents must NOT be visible at KEYFRAME_0.\n\nKeyframe definitions:\n- KEYFRAME_0: initial visible hemisphere only.\n- KEYFRAME_1: partial rotation, new land emerging.\n- KEYFRAME_2: 270-degree rotation complete.\n\nHidden geometry must be correctly positioned."
+  }
+]

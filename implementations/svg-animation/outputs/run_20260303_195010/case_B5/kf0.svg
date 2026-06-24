@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <g id="bottom">
+    <path id="p001" d="M0 0 H512 V256 H0 Z" fill="#fff"/>
+  </g>
+  <g id="top">
+    <path id="p002" d="M0 0 H512 V256 H0 Z" fill="#fff" transform="rotate(0 256 256)"/>
+  </g>
+</svg>

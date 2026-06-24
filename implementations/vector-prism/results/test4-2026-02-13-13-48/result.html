@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   SVG Animation
+  </title>
+  <style>
+   /*
+      Subtle ambient animation for the sky circle background.
+      - Uses CSS custom properties (lanes) for safe, collision-free animation.
+      - Animations run immediately and loop (12s, ease-in-out, alternate).
+      - Keeps motion low-contrast and slow so it doesn't compete with foreground elements.
+      - All @property declarations and the composer rule are added once here.
+    */
+
+    /* Declare lanes used by this composer (added once) */
+    @property --sky_circle_background-tx1 {
+        syntax: '<percentage>';
+        initial-value: 50%;
+        inherits: true;
+    }
+    @property --sky_circle_background-ty1 {
+        syntax: '<percentage>';
+        initial-value: 50%;
+        inherits: true;
+    }
+    @property --sky_circle_background-tx2 {
+        syntax: '<percentage>';
+        initial-value: 60%;
+        inherits: true;
+    }
+    @property --sky_circle_background-ty2 {
+        syntax: '<percentage>';
+        initial-value: 60%;
+        inherits: true;
+    }
+    @property --sky_circle_background-bright1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sky_circle_background-bright2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+
+    /* Composer rule for the sky background circle:
+       - We use a CSS radial-gradient as the fill so the "center" can be animated using percentage lanes.
+       - The brightness lane is applied via filter for a subtle lightness pulse (~±3%).
+       - Three coordinated animations run in parallel: center drift, brightness pulse, and tiny color swap.
+       - All animation-* longhand properties are used and listed with aligned indexes.
+    */
+    .sky_circle_background circle {
+        /* sensible defaults for the lanes (these are overridden by the keyframes) */
+        --sky_circle_background-tx1: 48%;
+        --sky_circle_background-ty1: 40%;
+        --sky_circle_background-tx2: 62%;
+        --sky_circle_background-ty2: 62%;
+        --sky_circle_background-bright1: 1;
+        --sky_circle_background-bright2: 1;
+
+        /* radial fill that uses the animated lanes for its center */
+        fill: radial-gradient(
+            circle at var(--sky_circle_background-tx1) var(--sky_circle_background-ty1),
+            #4b5566 0%,
+            #475462 100%
+        );
+
+        /* subtle brightness pulse via filter (hardware-accelerated path) */
+        filter: brightness(var(--sky_circle_background-bright1));
+
+        /* Animations (center drift, brightness pulse, gradient color swap) */
+        animation-name: 
+            sky_circle_background-center,
+            sky_circle_background-bright,
+            sky_circle_background-color;
+        animation-duration: 12s, 12s, 12s;
+        animation-timing-function: ease-in-out, ease-in-out, ease-in-out;
+        animation-iteration-count: infinite, infinite, infinite;
+        animation-direction: alternate, alternate, alternate;
+        animation-fill-mode: both, both, both;
+        /* keep the animation low-impact: no will-change for many properties; custom-properties animate cheaply */
+    }
+
+    /* Move the radial center slightly — keeps motion subtle and away from cloud/sun focal points.
+       Center moves by only a few percentage points so there is no visual collision with foreground elements. */
+    @keyframes sky_circle_background-center {
+        0% {
+            --sky_circle_background-tx1: 46%;
+            --sky_circle_background-ty1: 38%;
+            --sky_circle_background-tx2: 62%;
+            --sky_circle_background-ty2: 62%;
+        }
+        50% {
+            --sky_circle_background-tx1: 50%;
+            --sky_circle_background-ty1: 41%;
+            --sky_circle_background-tx2: 60%;
+            --sky_circle_background-ty2: 62%;
+        }
+        100% {
+            --sky_circle_background-tx1: 52%;
+            --sky_circle_background-ty1: 44%;
+            --sky_circle_background-tx2: 58%;
+            --sky_circle_background-ty2: 62%;
+        }
+    }
+
+    /* Tiny lightness pulse (~±3%) to give a living feel without stealing attention. */
+    @keyframes sky_circle_background-bright {
+        0%   { --sky_circle_background-bright1: 0.985; --sky_circle_background-bright2: 1.015; }
+        100% { --sky_circle_background-bright1: 1.015; --sky_circle_background-bright2: 0.985; }
+    }
+
+    /* Very subtle color stop swap in the radial fill to emulate a slow, low-contrast color shift.
+       This complements the center drift and brightness pulse. */
+    @keyframes sky_circle_background-color {
+        0% {
+            fill: radial-gradient(circle at var(--sky_circle_background-tx1) var(--sky_circle_background-ty1),
+                                  #4b5566 0%, #475462 100%);
+        }
+        100% {
+            /* invert the stop bias slightly to produce a tiny perceived color shift */
+            fill: radial-gradient(circle at var(--sky_circle_background-tx1) var(--sky_circle_background-ty1),
+                                  #475462 0%, #4b5566 100%);
+        }
+    }
+
+    /* Notes on coherence/performance:
+       - All animations use custom properties; these are inexpensive to interpolate.
+       - Durations match the "long-period, subtle" brief (12s).
+       - Because the scene contains other animated elements, movement amplitudes were kept small and directed away from the sun/cloud cluster (center is biased slightly upward/left in keyframes).
+       - No transforms or layout-changing properties are animated; effects are applied via custom-properties and filter for better compositing performance.
+    */
+
+/*
+      Composer + lane declarations for .sun_group.
+      - Lanes declared once here (next-free lanes for the sun composer).
+      - Keyframes only mutate custom properties (no transforms inside @keyframes).
+      - Composer applies those lanes via transform/opacity/filter so animation is hardware-friendly.
+    */
+
+    /* position lanes (percent/length), rotation lanes, scale lanes, opacity, blur, stroke, brightness */
+    @property --sun_group-tx1 {
+        syntax: '<percentage>';
+        initial-value: 0%;
+        inherits: true;
+    }
+    @property --sun_group-ty1 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_group-tx2 {
+        syntax: '<percentage>';
+        initial-value: 0%;
+        inherits: true;
+    }
+    @property --sun_group-ty2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_group-rot1 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_group-rot2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_group-sx1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_group-sx2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_group-sy1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_group-sy2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_group-op1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_group-op2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_group-blur1 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_group-blur2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_group-stroke1 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_group-stroke2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_group-bright1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_group-bright2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+
+    /*
+      Composer rule for the sun_group:
+      - transform-origin is set to the sun's geometric center (cx=22, cy=22 in the SVG viewBox).
+      - transform uses the animated lanes for translation (Y float) and uniform scale.
+      - opacity/brightness lanes control dimming when cloud coverage is happening.
+      - Animations are applied as separate, aligned entries so each lane can animate independently.
+    */
+    .sun_group {
+        /* sensible defaults */
+        --sun_group-ty1: 0px;
+        --sun_group-ty2: 0px;
+        --sun_group-sx1: 1;
+        --sun_group-sx2: 1;
+        --sun_group-op1: 1;
+        --sun_group-bright1: 1;
+
+        /* make transforms use the element's own geometry; sun center is at (22,22) */
+        transform-box: fill-box; /* ensures transform-origin refers to the element box */
+        transform-origin: 22px 22px;
+        /* apply animated lanes - translateY then uniform scale for subtle, anchored motion */
+        transform: translateY(var(--sun_group-ty1)) scale(var(--sun_group-sx1));
+        opacity: var(--sun_group-op1);
+        filter: brightness(var(--sun_group-bright1));
+
+        /* Animations:
+           0: subtle scale pulse (6s) — creates a gentle breathing effect.
+           1: tiny vertical float (6s) — tied to the same period so float syncs with "revealed beats".
+           2: occlusion-trim (12s) — low-frequency opacity/brightness trim to follow cloud coverage rhythm.
+        */
+        animation-name: sun_group-scale, sun_group-float, sun_group-occlusion;
+        animation-duration: 6s, 6s, 12s;
+        animation-timing-function: ease-in-out, ease-in-out, ease-in-out;
+        animation-iteration-count: infinite, infinite, infinite;
+        animation-direction: alternate, alternate, alternate;
+        animation-fill-mode: both, both, both;
+    }
+
+    /* Uniform scale pulse: 1.00 → 1.035 → 1.00 over 6s.
+       - Uses sx lanes; sy lanes reserved if later non-uniform scaling is desired.
+       - Small amplitude to avoid visually colliding with cloud edges.
+    */
+    @keyframes sun_group-scale {
+        0% {
+            --sun_group-sx1: 1;
+            --sun_group-sx2: 1;
+        }
+        50% {
+            --sun_group-sx1: 1.035;
+            --sun_group-sx2: 1.035;
+        }
+        100% {
+            --sun_group-sx1: 1;
+            --sun_group-sx2: 1;
+        }
+    }
+
+    /* Tiny vertical float on 'revealed' beats:
+       - Moves the sun up by ~3px at pulse peak to produce a buoyant feel without changing X.
+       - Uses length lanes so translation is cheap and composited on the GPU.
+    */
+    @keyframes sun_group-float {
+        0% {
+            --sun_group-ty1: 0px;
+            --sun_group-ty2: 0px;
+        }
+        50% {
+            /* move up by 3px when most "revealed" — negative Y in SVG coordinates moves up */
+            --sun_group-ty1: -3px;
+            --sun_group-ty2: -3px;
+        }
+        100% {
+            --sun_group-ty1: 0px;
+            --sun_group-ty2: 0px;
+        }
+    }
+
+    /* Occlusion / cover trim:
+       - Slight dimming (~10% opacity drop) and a hair darker brightness when covered.
+       - Runs on a 12s cycle to harmonize with longer scene motions (cloud / sky timelines).
+       - Amplitude small so the sun's presence remains stable.
+    */
+    @keyframes sun_group-occlusion {
+        0% {
+            --sun_group-op1: 1;
+            --sun_group-bright1: 1;
+        }
+        50% {
+            /* mid-cycle approximates 'fully covered' state from the cloud timeline */
+            --sun_group-op1: 0.90;
+            --sun_group-bright1: 0.985;
+        }
+        100% {
+            --sun_group-op1: 1;
+            --sun_group-bright1: 1;
+        }
+    }
+
+    /* Notes:
+       - All keyframes modify only custom properties (no transform rules in @keyframes), avoiding layout thrash.
+       - Durations chosen to fit existing long-period scene motion: 6s for micro-breath, 12s for occlusion sync.
+       - transform-origin uses the sun's viewBox center (22,22) so scale/float are visually centered and won't misalign with cloud mask.
+       - Kept motion amplitudes small to avoid collision with cloud masking and to preserve readability of the sun behind the cloud.
+    */
+
+/* sun_disk composer + lanes (added once) */
+    @property --sun_disk-tx1 {
+        syntax: '<percentage>';
+        initial-value: 0%;
+        inherits: true;
+    }
+    @property --sun_disk-ty1 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_disk-tx2 {
+        syntax: '<percentage>';
+        initial-value: 0%;
+        inherits: true;
+    }
+    @property --sun_disk-ty2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_disk-rot1 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_disk-rot2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_disk-sx1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_disk-sx2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_disk-sy1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_disk-sy2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_disk-op1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_disk-op2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_disk-blur1 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_disk-blur2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_disk-stroke1 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_disk-stroke2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_disk-bright1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_disk-bright2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    /* color lane for subtle hue shift (interpolated via <color> syntax) */
+    @property --sun_disk-fill {
+        syntax: '<color>';
+        initial-value: #E0995E;
+        inherits: true;
+    }
+
+    /* Composer rule for the sun disk:
+       - transform-origin anchored to circle center (cx=22, cy=22) so scale is visually centered.
+       - uses scale lane for the pulse and a color lane for hue shifting.
+       - opacity/brightness lanes left available for other scene interactions (cloud occlusion handled by sun_group).
+       - Animations listed as separate, aligned entries so each lane animates independently (no transforms inside @keyframes).
+    */
+    .sun_disk {
+        /* sensible defaults */
+        --sun_disk-sx1: 1;
+        --sun_disk-sx2: 1;
+        --sun_disk-op1: 1;
+        --sun_disk-bright1: 1;
+        --sun_disk-fill: #E0995E;
+
+        /* make transforms local to the shape and use the geometric center (cx=22, cy=22) */
+        transform-box: fill-box;
+        transform-origin: 22px 22px;
+
+        /* apply lanes: uniform scale + composited brightness/opacity + animated fill color */
+        transform: scale(var(--sun_disk-sx1));
+        opacity: var(--sun_disk-op1);
+        filter: brightness(var(--sun_disk-bright1));
+        fill: var(--sun_disk-fill);
+
+        /* Two coordinated animations:
+           0: subtle scale pulse (6s) to match sun_group micro-breath (keeps motion coherent).
+           1: hue warmening (6s) timed to the pulse for a lively glow.
+           Use longhand lists so each animation entry maps cleanly to a lane/keyframes set.
+        */
+        animation-name: sun_disk-scale, sun_disk-hue;
+        animation-duration: 6s, 6s;
+        animation-timing-function: ease-in-out, ease-in-out;
+        animation-iteration-count: infinite, infinite;
+        animation-direction: alternate, alternate;
+        animation-fill-mode: both, both;
+    }
+
+    /* Scale pulse: 1.00 → 1.035 → 1.00 over 6s.
+       - Only mutates custom properties (no transforms inside keyframes) to avoid layout thrash.
+       - Matches sun_group-scale period so disk and group breathe together without visual beats.
+    */
+    @keyframes sun_disk-scale {
+        0% {
+            --sun_disk-sx1: 1;
+            --sun_disk-sx2: 1;
+        }
+        50% {
+            --sun_disk-sx1: 1.035;
+            --sun_disk-sx2: 1.035;
+        }
+        100% {
+            --sun_disk-sx1: 1;
+            --sun_disk-sx2: 1;
+        }
+    }
+
+    /* Subtle hue shift timed to the pulse:
+       - Warms from #E0995E → #E48E44 at the pulse peak for a glowy, lively feel.
+       - Uses the <color> lane so interpolation is smooth and inexpensive.
+    */
+    @keyframes sun_disk-hue {
+        0%   { --sun_disk-fill: #E0995E; }
+        50%  { --sun_disk-fill: #E48E44; }
+        100% { --sun_disk-fill: #E0995E; }
+    }
+
+    /* Notes on coherence & performance:
+       - Period (6s) and easing match the existing sun_group micro-animations so pulse/hue are synchronous.
+       - Only custom properties and filter are animated; no layout-affecting properties are changed.
+       - Transform-origin set to the disk's SVG center (22px 22px) prevents visual misalignment with cloud mask.
+       - Lanes reserved for translation/opacity/blur/stroke/brightness are provided but not aggressively used so future composers can reuse them without conflicts.
+    */
+
+/* sun_rays composer + lanes (added once)
+       - Uses custom-property "lanes" only; keyframes never touch transform directly (collision-safe).
+       - transform-origin anchored to sun disk center (cx=22, cy=22) so rotation is visually centered.
+       - Opacity is composed from a base shimmer lane and an occlusion multiplier lane so
+         cloud-cover can dim rays without fighting the shimmer animation.
+    */
+
+    /* Position / rotation / scale / opacity / blur / stroke / brightness lanes (next-free lanes for sun_rays) */
+    @property --sun_rays-tx1 {
+        syntax: '<percentage>';
+        initial-value: 0%;
+        inherits: true;
+    }
+    @property --sun_rays-ty1 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_rays-tx2 {
+        syntax: '<percentage>';
+        initial-value: 0%;
+        inherits: true;
+    }
+    @property --sun_rays-ty2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_rays-rot1 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_rays-rot2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_rays-sx1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_rays-sx2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_rays-sy1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_rays-sy2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    /* Base shimmer opacity lane (unitless number 0..1) */
+    @property --sun_rays-base {
+        syntax: '<number>';
+        initial-value: 0.27;
+        inherits: true;
+    }
+    /* Occlusion multiplier lane (1.0 = no occlusion, ~0.3 = heavily occluded) */
+    @property --sun_rays-occl {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_rays-blur1 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_rays-blur2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_rays-stroke1 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_rays-stroke2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_rays-bright1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_rays-bright2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+
+    /* Composer rule for the sun_rays group */
+    .sun_rays {
+        /* sensible defaults */
+        --sun_rays-rot1: 0;
+        --sun_rays-base: 0.27;    /* center of the 0.18..0.36 shimmer */
+        --sun_rays-occl: 1;
+
+        /* anchor rotation to the sun disk center (cx=22, cy=22 in viewBox) */
+        transform-box: fill-box;
+        transform-origin: 22px 22px;
+
+        /* Apply rotation and compose final opacity from lanes:
+           - Rotation uses the rot lane so the heavy work is done by the compositor.
+           - Opacity uses multiplication of two unitless lanes so occlusion can dim the shimmer
+             without directly conflicting with the shimmer keyframes.
+        */
+        transform: rotate(var(--sun_rays-rot1)deg) scale(var(--sun_rays-sx1));
+        /* multiply base shimmer by occlusion multiplier; result is unitless opacity */
+        opacity: calc(var(--sun_rays-base) * var(--sun_rays-occl));
+        /* subtle brightness lane available if needed by future interactions */
+        filter: brightness(var(--sun_rays-bright1));
+
+        /* Clip/mask to the cloud area the same way the sun_disk uses:
+           - If a cloud_mask exists in the SVG it will be applied; otherwise these rules are harmless.
+        */
+        mask: url(#cloud_mask);
+        clip-path: url(#cloud_mask);
+
+        /* Animations:
+           0: slow continuous rotation (24s, linear) — gentle motion.
+           1: base shimmer pulse (6s, ease-in-out, alternate) — independent per-ray group.
+           2: occlusion multiplier (12s, ease-in-out, alternate) — synchronises with cloud/sun occlusion rhythm.
+           Longhand lists are aligned so each animation maps to a lane.
+        */
+        animation-name: sun_rays-rotate, sun_rays-basePulse, sun_rays-occlusion;
+        animation-duration: 24s, 6s, 12s;
+        animation-timing-function: linear, ease-in-out, ease-in-out;
+        animation-iteration-count: infinite, infinite, infinite;
+        animation-direction: normal, alternate, alternate;
+        animation-fill-mode: both, both, both;
+    }
+
+    /* Rotation: 0 → 360 over 24s (linear). Only mutates custom-property rot1. */
+    @keyframes sun_rays-rotate {
+        0%   { --sun_rays-rot1: 0; }
+        100% { --sun_rays-rot1: 360; }
+    }
+
+    /* Base shimmer pulse: opacity base lane toggles modestly between 0.18 and 0.36 on 6s.
+       - This lane is independent of occlusion so shimmer continues even when partly covered.
+    */
+    @keyframes sun_rays-basePulse {
+        0%   { --sun_rays-base: 0.18; }
+        50%  { --sun_rays-base: 0.36; }
+        100% { --sun_rays-base: 0.18; }
+    }
+
+    /* Occlusion multiplier: reduces visible rays when cloud covers the sun.
+       - Runs on 12s cycle to harmonize with existing sun_group occlusion keyframes.
+       - At 50% (approx. fully covered) multiplier drops to ~0.30 (produces ~70% reduction).
+    */
+    @keyframes sun_rays-occlusion {
+        0%   { --sun_rays-occl: 1; }
+        50%  { --sun_rays-occl: 0.30; }
+        100% { --sun_rays-occl: 1; }
+    }
+
+    /* Coherence / performance notes:
+       - All keyframes only mutate custom properties (no 'transform' inside keyframes).
+       - Rotation uses a long period (24s) to remain gentle relative to sun micro-breath (6s).
+       - Shimmer (6s) and occlusion (12s) are timed to match existing scene rhythms (sun_group & sun_disk).
+       - Using custom-properties and compositor-friendly transform/filter keeps animation GPU-friendly.
+    */
+
+/*
+      cloud_body composer + lanes
+      - Declares lanes for safe, collision-free animation (added once).
+      - All @property keyframes mutate only custom properties (no 'transform' inside @keyframes).
+      - transform-origin is anchored to the sun's geometric center (22,22) so horizontal travel lines up with the sun mask/position.
+      - If a #cloud_mask exists it will be kept in sync via the same transform composition (mask/clip-path applied).
+    */
+
+    @property --cloud_body-tx1 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --cloud_body-ty1 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --cloud_body-tx2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --cloud_body-ty2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --cloud_body-rot1 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --cloud_body-rot2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --cloud_body-sx1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --cloud_body-sx2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --cloud_body-sy1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --cloud_body-sy2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --cloud_body-op1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --cloud_body-op2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --cloud_body-blur1 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --cloud_body-blur2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --cloud_body-stroke1 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --cloud_body-stroke2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --cloud_body-bright1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --cloud_body-bright2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+
+    /* Composer rule: apply lanes via GPU-friendly transform/filter composition.
+       transform-origin uses the sun center (22,22) so horizontal travel is aligned to the sun.
+       The transform uses the lanes; keyframes below will only change the custom properties.
+    */
+    .cloud_body {
+        /* sensible defaults */
+        --cloud_body-tx1: -110px; /* start off-left relative to sun */
+        --cloud_body-ty1: 0px;
+        --cloud_body-rot1: 0;
+        --cloud_body-sx1: 1;
+        --cloud_body-sy1: 1;
+        --cloud_body-blur1: 0px;
+        --cloud_body-op1: 1;
+
+        transform-box: fill-box; /* use element box so origin values refer to SVG units */
+        transform-origin: 22px 22px; /* align motion to sun center (cx=22, cy=22) */
+        /* Compose translation, rotation and non-uniform scale from lanes;
+           translateX drives the main left→right travel, translateY is the slow bob.
+           Rotation & scale lanes are used for soft squash during the occlusion window.
+        */
+        transform: translateX(var(--cloud_body-tx1)) translateY(var(--cloud_body-ty1))
+                   rotate(var(--cloud_body-rot1)deg) scaleX(var(--cloud_body-sx1)) scaleY(var(--cloud_body-sy1));
+        opacity: var(--cloud_body-op1);
+        /* subtle softening on center coverage — small blur applied via custom property */
+        filter: blur(var(--cloud_body-blur1));
+        /* If a mask exists we ensure it follows the same composition (harmless if missing) */
+        mask: url(#cloud_mask);
+        clip-path: url(#cloud_mask);
+
+        /*
+          Animations (aligned lists):
+            0: main horizontal timeline (6s) — follows the specified approach/cover/hold/reveal/return.
+            1: vertical bob (3s) — continuous gentle sinusoidal bob layered on top.
+            2: squash/morph (6s) — localized between ~1.6s–3.0s for a soft press while covering.
+            3: edge blur (6s) — tiny blur when cloud is centered to soften edges.
+        */
+        animation-name: cloud_body-translate, cloud_body-bob, cloud_body-squash, cloud_body-blur;
+        animation-duration: 6s, 3s, 6s, 6s;
+        /* custom easing for main travel (organic feel), smooth easing for the rest */
+        animation-timing-function: cubic-bezier(.22,.9,.32,1), ease-in-out, ease-in-out, ease-in-out;
+        animation-iteration-count: infinite, infinite, infinite, infinite;
+        animation-direction: normal, normal, normal, normal;
+        animation-fill-mode: both, both, both, both;
+    }
+
+    /* Main horizontal travel:
+       - 0s: off-left at -110px (relative to sun center).
+       - 0.9s (15%): approach at -40px.
+       - 1.8s (30%): center over sun (0px).
+       - 3.0s (50%): hold at center (lingering).
+       - 4.2s (70%): moved right +60px (revealing sun).
+       - 6.0s (100%): smoothly return to start (-110px).
+       The values above are tuned to the SVG scale (viewBox 0..64) and the sun at cx=22.
+    */
+    @keyframes cloud_body-translate {
+        0%   { --cloud_body-tx1: -110px; }
+        15%  { --cloud_body-tx1: -40px; }
+        30%  { --cloud_body-tx1: 0px; }
+        50%  { --cloud_body-tx1: 0px; }   /* linger over the sun */
+        70%  { --cloud_body-tx1: 60px; }
+        100% { --cloud_body-tx1: -110px; } /* return to start by 6s */
+    }
+
+    /* Vertical bob (sinusoidal feel approximated with ease-in-out):
+       - period 3s (loop), ±6px amplitude.
+       - starts centered so motion is well balanced over the horizontal timeline.
+    */
+    @keyframes cloud_body-bob {
+        0%   { --cloud_body-ty1: 0px; }
+        25%  { --cloud_body-ty1: -6px; }
+        50%  { --cloud_body-ty1: 0px; }
+        75%  { --cloud_body-ty1: 6px; }
+        100% { --cloud_body-ty1: 0px; }
+    }
+
+    /* Squash / morph during cover window:
+       - Engages around 1.6s–3.0s (≈26.67%–50%) to give a soft press while covering the sun.
+       - scaleX: 1 → 0.98 → 0.94 ; scaleY: 1 → 1.00 → 1.03 ; rotation: -2° → +1°
+       - Gentle in/out so it feels organic and doesn't clash with the sun's own micro-breath.
+       - After the cover window it eases back to neutral.
+    */
+    @keyframes cloud_body-squash {
+        0% {
+            --cloud_body-sx1: 1;
+            --cloud_body-sy1: 1;
+            --cloud_body-rot1: 0;
+        }
+        26.666% { /* start of squash window (~1.6s) */
+            --cloud_body-sx1: 0.98;
+            --cloud_body-sy1: 1.00;
+            --cloud_body-rot1: -2;
+        }
+        50% { /* peak of squash (~3.0s) */
+            --cloud_body-sx1: 0.94;
+            --cloud_body-sy1: 1.03;
+            --cloud_body-rot1: 1;
+        }
+        51% {
+            /* begin recover */
+            --cloud_body-sx1: 0.98;
+            --cloud_body-sy1: 1.01;
+            --cloud_body-rot1: -0.5;
+        }
+        70% {
+            /* mostly recovered while exiting */
+            --cloud_body-sx1: 1;
+            --cloud_body-sy1: 1;
+            --cloud_body-rot1: 0;
+        }
+        100% {
+            --cloud_body-sx1: 1;
+            --cloud_body-sy1: 1;
+            --cloud_body-rot1: 0;
+        }
+    }
+
+    /* Subtle edge blur while centered:
+       - Softens leading/trailing edges when cloud overlaps the sun (adds perceived softness).
+       - Peak blur ~1.2px at center; quickly reduces before/after to avoid heavy GPU cost.
+    */
+    @keyframes cloud_body-blur {
+        0%    { --cloud_body-blur1: 0px; }
+        26.666% { --cloud_body-blur1: 0px; }  /* before squash window */
+        50%   { --cloud_body-blur1: 1.2px; }   /* softest at cover peak */
+        51%   { --cloud_body-blur1: 0.4px; }   /* quick decay */
+        70%   { --cloud_body-blur1: 0px; }
+        100%  { --cloud_body-blur1: 0px; }
+    }
+
+    /* Performance & coherence notes (compact):
+       - All keyframes mutate only custom properties so the compositor/GPU handles transforms/filters efficiently.
+       - Horizontal timeline uses a custom cubic-bezier to feel organic and to harmonize with the sun's micro-breath (6s).
+       - The 3s bob is intentionally a simple loop so the motion feels lively but inexpensive.
+       - Blur amplitude is very small to avoid heavy filter cost; consider disabling blur on low-power devices if needed.
+       - The transform-origin is chosen to align cloud travel with the sun's center (cx=22, cy=22) — this avoids visual collisions and keeps masking coherent if #cloud_mask is present.
+    */
+
+/*
+      cloud_shadow composer + lanes (added once)
+      - Uses lane pattern only; keyframes will mutate custom properties (no 'transform' inside @keyframes).
+      - Aligned to the cloud_body 6s timeline; main follow gets a 60ms phase lag to imply depth.
+      - Transform-origin uses the same sun center (22,22) as cloud_body so the shadow follows mask/coverage coherently.
+    */
+
+    /* translation / rotation / scale / opacity / blur / stroke / brightness lanes */
+    @property --cloud_shadow-tx1 {
+        syntax: '<length>';
+        initial-value: -110px;
+        inherits: true;
+    }
+    @property --cloud_shadow-ty1 {
+        syntax: '<length>';
+        initial-value: 8px;
+        inherits: true;
+    }
+    @property --cloud_shadow-tx2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --cloud_shadow-ty2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --cloud_shadow-rot1 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --cloud_shadow-rot2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --cloud_shadow-sx1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --cloud_shadow-sx2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --cloud_shadow-sy1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --cloud_shadow-sy2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --cloud_shadow-op1 {
+        syntax: '<number>';
+        initial-value: 0.25;
+        inherits: true;
+    }
+    @property --cloud_shadow-op2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --cloud_shadow-blur1 {
+        syntax: '<length>';
+        initial-value: 0.8px;
+        inherits: true;
+    }
+    @property --cloud_shadow-blur2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --cloud_shadow-stroke1 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --cloud_shadow-stroke2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --cloud_shadow-bright1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --cloud_shadow-bright2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+
+    /* Composer rule for the visible cloud shadow element.
+       - transform uses the two translation lanes so additive adjustments (tx2) can emphasise cover state without conflicting with follow timeline.
+       - opacity and blur lanes are used for the cover-heavyening effect.
+       - transform-origin mirrors cloud_body (22,22) so motion/masks stay coherent.
+    */
+    .cloud_shadow {
+        /* sensible defaults */
+        --cloud_shadow-tx1: -110px;
+        --cloud_shadow-tx2: 0px;
+        --cloud_shadow-ty1: 8px; /* shadow sits slightly below the cloud */
+        --cloud_shadow-sx1: 1;
+        --cloud_shadow-op1: 0.25;
+        --cloud_shadow-blur1: 0.8px;
+
+        transform-box: fill-box;
+        transform-origin: 22px 22px;
+
+        /* Compose final translation as the sum of the main timeline + small cover offset lane */
+        transform: translateX(calc(var(--cloud_shadow-tx1) + var(--cloud_shadow-tx2)))
+                   translateY(calc(var(--cloud_shadow-ty1) + var(--cloud_shadow-ty2)))
+                   rotate(var(--cloud_shadow-rot1)deg)
+                   scaleX(var(--cloud_shadow-sx1))
+                   scaleY(var(--cloud_shadow-sy1));
+
+        opacity: var(--cloud_shadow-op1);
+        /* blur lane applied here for subtle softening during cover */
+        filter: blur(var(--cloud_shadow-blur1));
+        pointer-events: none; /* purely decorative */
+
+        /*
+          Animations (aligned lists):
+            0: follow the cloud horizontal timeline (6s) — same key positions as cloud_body-translate.
+               This entry receives a small positive delay (60ms) so the shadow lags the cloud slightly.
+            1: cover/heavyening (6s) — increases x-offset, blur and opacity near the cover peak.
+            2: squash coupling (6s) — small scaleX bump when cloud squashes to keep shadow attitude coherent.
+        */
+        animation-name: cloud_shadow-follow, cloud_shadow-cover, cloud_shadow-squash;
+        animation-duration: 6s, 6s, 6s;
+        animation-timing-function: cubic-bezier(.22,.9,.32,1), cubic-bezier(.22,.9,.32,1), cubic-bezier(.22,.9,.32,1);
+        animation-iteration-count: infinite, infinite, infinite;
+        /* small lag for the follow timeline to imply depth (60ms). other lanes start immediately */
+        animation-delay: 60ms, 0s, 0s;
+        animation-direction: normal, normal, normal;
+        animation-fill-mode: both, both, both;
+    }
+
+    /* Follow timeline: mirrors cloud_body-translate so the shadow tracks horizontally.
+       - Keeps identical key percentages so motion stays coherent; tx2 (cover) can add extra offset at cover peak.
+       - Only mutates custom-property --cloud_shadow-tx1 (no transform inside keyframes).
+    */
+    @keyframes cloud_shadow-follow {
+        0%   { --cloud_shadow-tx1: -110px; }
+        15%  { --cloud_shadow-tx1: -40px; }
+        30%  { --cloud_shadow-tx1: 0px; }
+        50%  { --cloud_shadow-tx1: 0px; }   /* linger under the sun */
+        70%  { --cloud_shadow-tx1: 60px; }
+        100% { --cloud_shadow-tx1: -110px; } /* return to start */
+    }
+
+    /* Cover / heavyening lane:
+       - At the cover peak (50%) the shadow becomes darker/larger: opacity 0.25 → 0.40, blur 0.8px → 2.2px.
+       - A small extra X-offset (tx2) nudges the shadow further right while covering to imply contact pressure and depth.
+       - Uses the same 6s timeline so it stays synchronised with cloud_body.
+    */
+    @keyframes cloud_shadow-cover {
+        0% {
+            --cloud_shadow-op1: 0.25;
+            --cloud_shadow-blur1: 0.8px;
+            --cloud_shadow-tx2: 0px;
+        }
+        50% {
+            --cloud_shadow-op1: 0.40;
+            --cloud_shadow-blur1: 2.2px;
+            --cloud_shadow-tx2: 12px; /* nudge shadow further during cover */
+        }
+        100% {
+            --cloud_shadow-op1: 0.25;
+            --cloud_shadow-blur1: 0.8px;
+            --cloud_shadow-tx2: 0px;
+        }
+    }
+
+    /* Squash coupling:
+       - Mirrors the cloud_body-squash window so when the cloud squashes the shadow stretches slightly in X.
+       - ScaleX range: 1.00 → 1.06 at the squash peak; subtle recovery thereafter.
+    */
+    @keyframes cloud_shadow-squash {
+        0% {
+            --cloud_shadow-sx1: 1;
+        }
+        26.666% { /* start of squash window (~1.6s) */
+            --cloud_shadow-sx1: 1.02;
+        }
+        50% { /* peak of squash (~3.0s) */
+            --cloud_shadow-sx1: 1.06;
+        }
+        51% {
+            --cloud_shadow-sx1: 1.03;
+        }
+        70% {
+            --cloud_shadow-sx1: 1;
+        }
+        100% {
+            --cloud_shadow-sx1: 1;
+        }
+    }
+
+    /* Coherence & perf notes (compact):
+       - All keyframes mutate only custom properties; transforms/filters are applied in the composer for compositor/GPU friendliness.
+       - Timings (6s) and easing match cloud_body so the shadow rhythms stay in-step; follow lane has a tiny 60ms delay to imply depth.
+       - Using an additive tx2 lane allows the heavyening effect to temporarily bias the shadow without conflicting with the main follow timeline.
+       - Blur amplitude kept small; opacity range limited to maintain subtlety and low GPU cost.
+    */
+
+/* cloud_mask composer + lanes (added once)
+   - Uses the lanes pattern and mirrors cloud_body timelines so mask coverage is exact.
+   - Animations only mutate custom properties (no transform inside @keyframes) to remain compositor/GPU friendly.
+   - transform-origin anchors to sun center (22,22) so mask and cloud stay pixel-perfect aligned.
+*/
+
+/* translation / rotation / scale / opacity / blur / stroke / brightness lanes (next-free lanes for cloud_mask) */
+@property --cloud_mask-tx1 {
+    syntax: '<length>';
+    initial-value: -110px;
+    inherits: true;
+}
+@property --cloud_mask-ty1 {
+    syntax: '<length>';
+    initial-value: 0px;
+    inherits: true;
+}
+@property --cloud_mask-tx2 {
+    syntax: '<length>';
+    initial-value: 0px;
+    inherits: true;
+}
+@property --cloud_mask-ty2 {
+    syntax: '<length>';
+    initial-value: 0px;
+    inherits: true;
+}
+@property --cloud_mask-rot1 {
+    syntax: '<number>';
+    initial-value: 0;
+    inherits: true;
+}
+@property --cloud_mask-rot2 {
+    syntax: '<number>';
+    initial-value: 0;
+    inherits: true;
+}
+@property --cloud_mask-sx1 {
+    syntax: '<number>';
+    initial-value: 1;
+    inherits: true;
+}
+@property --cloud_mask-sx2 {
+    syntax: '<number>';
+    initial-value: 1;
+    inherits: true;
+}
+@property --cloud_mask-sy1 {
+    syntax: '<number>';
+    initial-value: 1;
+    inherits: true;
+}
+@property --cloud_mask-sy2 {
+    syntax: '<number>';
+    initial-value: 1;
+    inherits: true;
+}
+@property --cloud_mask-op1 {
+    syntax: '<number>';
+    initial-value: 1;
+    inherits: true;
+}
+@property --cloud_mask-op2 {
+    syntax: '<number>';
+    initial-value: 1;
+    inherits: true;
+}
+@property --cloud_mask-blur1 {
+    syntax: '<length>';
+    initial-value: 0.8px; /* small default feather */
+    inherits: true;
+}
+@property --cloud_mask-blur2 {
+    syntax: '<length>';
+    initial-value: 0px;
+    inherits: true;
+}
+@property --cloud_mask-stroke1 {
+    syntax: '<number>';
+    initial-value: 0;
+    inherits: true;
+}
+@property --cloud_mask-stroke2 {
+    syntax: '<number>';
+    initial-value: 0;
+    inherits: true;
+}
+@property --cloud_mask-bright1 {
+    syntax: '<number>';
+    initial-value: 1;
+    inherits: true;
+}
+@property --cloud_mask-bright2 {
+    syntax: '<number>';
+    initial-value: 1;
+    inherits: true;
+}
+
+/* Composer rule for the cloud_mask element:
+   - Mirror cloud_body composition (translateX main timeline, translateY bob, rotate/squash).
+   - Apply a blur filter to provide feathering (edge = white blur on black mask content).
+   - Animations are aligned to cloud_body's timelines so coverage is synchronized.
+*/
+.cloud_mask {
+    /* sensible defaults */
+    --cloud_mask-tx1: -110px;
+    --cloud_mask-ty1: 0px;
+    --cloud_mask-rot1: 0;
+    --cloud_mask-sx1: 1;
+    --cloud_mask-sy1: 1;
+    --cloud_mask-blur1: 0.8px;
+    --cloud_mask-op1: 1;
+
+    transform-box: fill-box;      /* use element box so origin values refer to SVG units */
+    transform-origin: 22px 22px;  /* align mask motion to sun center (cx=22, cy=22) */
+
+    /* Compose translation, rotation and non-uniform scale from lanes.
+       This keeps the compositor doing transform work (no transforms inside keyframes).
+    */
+    transform: translateX(var(--cloud_mask-tx1)) translateY(var(--cloud_mask-ty1))
+               rotate(var(--cloud_mask-rot1)deg) scaleX(var(--cloud_mask-sx1)) scaleY(var(--cloud_mask-sy1));
+
+    opacity: var(--cloud_mask-op1);
+    /* Feathering applied via blur filter to create soft mask edge (~feather px controlled by lane) */
+    filter: blur(var(--cloud_mask-blur1));
+    pointer-events: none; /* purely decorative mask element */
+
+    /*
+      Animations (aligned lists):
+        0: main horizontal timeline (6s) — mirrors cloud_body-translate (exact key times).
+        1: vertical bob (3s) — mirrors cloud_body-bob.
+        2: squash/morph (6s) — mirrors cloud_body-squash so mask shape matches cloud deformation.
+        3: feather/edge (6s) — increases mask blur during cover peak for a soft organic edge.
+      Use longhand animation lists so each entry maps directly to a lane/keyframes set.
+    */
+    animation-name: cloud_mask-translate, cloud_mask-bob, cloud_mask-squash, cloud_mask-feather;
+    animation-duration: 6s, 3s, 6s, 6s;
+    animation-timing-function: cubic-bezier(.22,.9,.32,1), ease-in-out, ease-in-out, ease-in-out;
+    animation-iteration-count: infinite, infinite, infinite, infinite;
+    animation-direction: normal, normal, normal, normal;
+    animation-fill-mode: both, both, both, both;
+}
+
+/* Keyframes: only mutate custom properties (collision-safe). Timings/values mirror cloud_body for pixel-exact coverage. */
+
+/* Main horizontal travel: mirrors cloud_body-translate percentages/values */
+@keyframes cloud_mask-translate {
+    0%   { --cloud_mask-tx1: -110px; }
+    15%  { --cloud_mask-tx1: -40px; }
+    30%  { --cloud_mask-tx1: 0px; }
+    50%  { --cloud_mask-tx1: 0px; }   /* linger over the sun */
+    70%  { --cloud_mask-tx1: 60px; }
+    100% { --cloud_mask-tx1: -110px; } /* return to start */
+}
+
+/* Vertical bob: ±6px, period 3s — mirrors cloud_body-bob so mask vertical offsets align exactly */
+@keyframes cloud_mask-bob {
+    0%   { --cloud_mask-ty1: 0px; }
+    25%  { --cloud_mask-ty1: -6px; }
+    50%  { --cloud_mask-ty1: 0px; }
+    75%  { --cloud_mask-ty1: 6px; }
+    100% { --cloud_mask-ty1: 0px; }
+}
+
+/* Squash/morph during cover window — mirrors cloud_body-squash values for coherent deformation */
+@keyframes cloud_mask-squash {
+    0% {
+        --cloud_mask-sx1: 1;
+        --cloud_mask-sy1: 1;
+        --cloud_mask-rot1: 0;
+    }
+    26.666% { /* start of squash window (~1.6s) */
+        --cloud_mask-sx1: 0.98;
+        --cloud_mask-sy1: 1.00;
+        --cloud_mask-rot1: -2;
+    }
+    50% { /* peak of squash (~3.0s) */
+        --cloud_mask-sx1: 0.94;
+        --cloud_mask-sy1: 1.03;
+        --cloud_mask-rot1: 1;
+    }
+    51% {
+        /* begin recover */
+        --cloud_mask-sx1: 0.98;
+        --cloud_mask-sy1: 1.01;
+        --cloud_mask-rot1: -0.5;
+    }
+    70% {
+        /* mostly recovered while exiting */
+        --cloud_mask-sx1: 1;
+        --cloud_mask-sy1: 1;
+        --cloud_mask-rot1: 0;
+    }
+    100% {
+        --cloud_mask-sx1: 1;
+        --cloud_mask-sy1: 1;
+        --cloud_mask-rot1: 0;
+    }
+}
+
+/* Feather / edge blur lane:
+   - Softens mask edge during cover peak for organic reveal (0.8px → 2.0px).
+   - Timeline matches cloud_body-blur so feathering peaks while cloud is centered.
+*/
+@keyframes cloud_mask-feather {
+    0%      { --cloud_mask-blur1: 0.8px; }
+    26.666% { --cloud_mask-blur1: 0.8px; }  /* before squash/cover window */
+    50%     { --cloud_mask-blur1: 2.0px; }   /* softest at cover peak */
+    51%     { --cloud_mask-blur1: 1.0px; }   /* quick decay as cloud exits */
+    70%     { --cloud_mask-blur1: 0.8px; }
+    100%    { --cloud_mask-blur1: 0.8px; }
+}
+
+/* Coherence notes (compact):
+   - All keyframes only mutate custom properties; .cloud_mask composer applies transforms/filters (GPU-friendly).
+   - Timings, percentages and easing intentionally match cloud_body so the mask follows the cloud exactly and sun pixels are removed precisely where overlapping occurs.
+   - Feather amplitude is modest to avoid heavy filter cost; it's tuned to produce a gentle organic edge while keeping performance reasonable.
+*/
+
+/*
+      sun_shadow_arc composer + lanes (added once)
+      - Follows the cloud_mask / cloud_body 6s timeline so occlusion timing is pixel-aligned.
+      - Keyframes only mutate custom properties (no transform inside @keyframes) to remain compositor-friendly.
+      - transform-origin anchored to sun center (cx=22, cy=22) so slide aligns with other sun/cloud motion.
+    */
+
+    @property --sun_shadow_arc-tx1 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-ty1 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-tx2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-ty2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-rot1 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-rot2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-sx1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-sx2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-sy1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-sy2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-op1 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-op2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-blur1 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-blur2 {
+        syntax: '<length>';
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-stroke1 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-stroke2 {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-bright1 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --sun_shadow_arc-bright2 {
+        syntax: '<number>';
+        initial-value: 1;
+        inherits: true;
+    }
+
+    /* Composer: apply lanes via a compositor-friendly transform and opacity composition.
+       transform-origin uses the sun geometric center (22px,22px) so slide matches other sun/cloud motion. */
+    .sun_shadow_arc {
+        /* sensible defaults (hidden until occlusion window) */
+        --sun_shadow_arc-tx1: 0px;
+        --sun_shadow_arc-ty1: 0px;
+        --sun_shadow_arc-op1: 0;
+        --sun_shadow_arc-blur1: 0px;
+
+        transform-box: fill-box;
+        transform-origin: 22px 22px;
+
+        /* Compose translation as sum of two lanes (allows future additive offsets without collision) */
+        transform: translateX(calc(var(--sun_shadow_arc-tx1) + var(--sun_shadow_arc-tx2)))
+                   translateY(calc(var(--sun_shadow_arc-ty1) + var(--sun_shadow_arc-ty2)))
+                   rotate(var(--sun_shadow_arc-rot1)deg) scaleX(var(--sun_shadow_arc-sx1)) scaleY(var(--sun_shadow_arc-sy1));
+
+        opacity: var(--sun_shadow_arc-op1);
+        filter: blur(var(--sun_shadow_arc-blur1));
+        pointer-events: none; /* decorative only */
+
+        /* Single 6s timeline aligned with cloud_body/cloud_mask:
+           - Uses ease-in-out for short, smooth transitions during approach/reveal.
+           - Runs continuously and fills both states for stability on load.
+        */
+        animation-name: sun_shadow_arc-occlusion;
+        animation-duration: 6s;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: normal;
+        animation-fill-mode: both;
+    }
+
+    /* Occlusion timeline:
+       - Percentages chosen to match cloud_body/cloud_mask key times (15% = 0.9s, 30% = 1.8s, 50% = 3.0s, etc).
+       - Only mutates custom properties (tx1/op1/blur1) to remain compositor-friendly and avoid layout thrash.
+       - Behavior:
+         * 0%..15%: hidden
+         * 15%..30% (0.9s→1.8s): slide toward the cloud (~6px) and ramp to visible (0 → 0.55)
+         * 30%..43.333%: remain visible (peak contact)
+         * 43.333%..60% (2.6s→3.6s): fade toward 0 as cloud fully envelops sun
+         * 63.333%..80% (3.8s→4.8s): quick reappearance during depart
+         * 100%: return to hidden so next cycle starts cleanly
+    */
+    @keyframes sun_shadow_arc-occlusion {
+        0% {
+            --sun_shadow_arc-tx1: 0px;
+            --sun_shadow_arc-ty1: 0px;
+            --sun_shadow_arc-op1: 0;
+            --sun_shadow_arc-blur1: 0px;
+        }
+        15% { /* approach begins (≈0.9s) — small hint visible */
+            --sun_shadow_arc-tx1: 2px;
+            --sun_shadow_arc-op1: 0.12;
+        }
+        30% { /* approach ends / contact peak (≈1.8s) — slide ~6px and brighten to mid opacity */
+            --sun_shadow_arc-tx1: 6px;
+            --sun_shadow_arc-op1: 0.55;
+            --sun_shadow_arc-blur1: 0px;
+        }
+        43.333% { /* start of envelope (≈2.6s) — begin fade as cloud covers */
+            --sun_shadow_arc-tx1: 6px;
+            --sun_shadow_arc-op1: 0.30;
+            --sun_shadow_arc-blur1: 0.2px;
+        }
+        60% { /* fully enveloped (≈3.6s) — arc nearly gone */
+            --sun_shadow_arc-tx1: 6px;
+            --sun_shadow_arc-op1: 0;
+            --sun_shadow_arc-blur1: 0px;
+        }
+        63.333% { /* quick re-appearance as cloud departs (≈3.8s) — snap back in with a shorter ramp */
+            --sun_shadow_arc-tx1: 4px;
+            --sun_shadow_arc-op1: 0.40;
+            --sun_shadow_arc-blur1: 0px;
+        }
+        80% { /* depart reveal peak (≈4.8s) — again near peak slide/opacity */
+            --sun_shadow_arc-tx1: 6px;
+            --sun_shadow_arc-op1: 0.55;
+        }
+        100% { /* return to hidden before new cycle */
+            --sun_shadow_arc-tx1: 0px;
+            --sun_shadow_arc-ty1: 0px;
+            --sun_shadow_arc-op1: 0;
+            --sun_shadow_arc-blur1: 0px;
+        }
+    }
+
+    /* Coherence notes:
+       - Timeline and key percentages mirror cloud_body/cloud_mask (6s) so the arc's appearance aligns precisely with the overlap windows.
+       - Only custom properties are animated so the compositor handles transforms/opacity (GPU-friendly).
+       - Amplitudes are small (6px slide, max opacity 0.55) to stay subtle and avoid visual conflict with the main cloud/sun shapes.
+    */
+/* CSS code will be added here */
+  </style>
+ </head>
+ <body>
+  <svg height="800px" version="1.1" viewbox="0 0 64 64" width="800px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
+   <style type="text/css">
+    .st0{fill:#4F5D73;}
+	.st1{opacity:0.2;}
+	.st2{fill:#231F20;}
+	.st3{fill:#E0995E;}
+	.st4{fill:#FFFFFF;}
+   </style>
+   <g class="group" id="Layer_1">
+    <g class="sky_circle_background" id="target_element_3091771683152">
+     <circle class="st0" cx="32" cy="32" r="32">
+     </circle>
+    </g>
+    <g class="st1 group" id="target_element_3091771676272">
+     <circle class="st2 sun_disk" cx="22" cy="24" id="target_element_3091771675792" r="10">
+     </circle>
+    </g>
+    <g class="sun_disk" id="target_element_3091771673872">
+     <circle class="st3" cx="22" cy="22" r="10">
+     </circle>
+    </g>
+    <g class="st1 group" id="target_element_3091771680512">
+     <path class="st2 cloud_body" d="M48.7,36c0-7.7-6.6-14-14.7-14c-6.9,0-12.6,4.5-14.2,10.6c-4.4,0.6-7.8,4.3-7.8,8.6c0,4.8,4.1,8.8,9.2,8.8    h27.5c4.1,0,7.3-3.1,7.3-7S52.7,36,48.7,36z" id="target_element_3091771676912">
+     </path>
+    </g>
+    <g class="sun_shadow_arc" id="target_element_3091771677872">
+     <g class="st1">
+      <path class="st2" d="M32,22c0-1-0.2-2-0.4-2.9c-6.2,0.6-11.3,4.9-12.8,10.5c-0.8,0.1-1.6,0.4-2.4,0.7C18,31.4,19.9,32,22,32     C27.5,32,32,27.5,32,22z">
+      </path>
+     </g>
+    </g>
+    <g class="cloud_body" id="target_element_3091771680032">
+     <path class="st4" d="M48.7,34c0-7.7-6.6-14-14.7-14c-6.9,0-12.6,4.5-14.2,10.6c-4.4,0.6-7.8,4.3-7.8,8.6c0,4.8,4.1,8.8,9.2,8.8    h27.5c4.1,0,7.3-3.1,7.3-7S52.7,34,48.7,34z">
+     </path>
+    </g>
+   </g>
+   <g class="cloud_body" id="Layer_2">
+   </g>
+  </svg>
+ </body>
+</html>

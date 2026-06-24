@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   SVG Animation
+  </title>
+  <style>
+   /* 
+      face_base animation lanes (added once). We declare the custom properties that will be
+      be animated in @keyframes so the browser can interpolate them smoothly.
+      These lanes follow the required naming convention and are used only for this element's motion.
+      Note: Some browsers may not apply cx/cy to gradients via CSS — an inline SMIL <animate> fallback
+      can be used if precise gradient-center animation is required. The transform on .face_base
+      references the custom props (no transform is written inside @keyframes to avoid collisions).
+    */
+    @property --face_base-tx1 {
+        syntax: "<length>";
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --face_base-ty1 {
+        syntax: "<length>";
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --face_base-rot1 {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: true;
+    }
+    @property --face_base-sx1 {
+        syntax: "<number>";
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --face_base-sy1 {
+        syntax: "<number>";
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --face_base-bright1 {
+        /* used as an intensity factor for slight gradient brightness nudges */
+        syntax: "<number>";
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --face_base-gcx {
+        /* gradient center X as percentage */
+        syntax: "<percentage>";
+        initial-value: 50%;
+        inherits: true;
+    }
+    @property --face_base-gcy {
+        /* gradient center Y as percentage */
+        syntax: "<percentage>";
+        initial-value: 45%;
+        inherits: true;
+    }
+
+    /* Composer rule: this ties the lanes into the actual rendered transform and visual tweaks.
+       We use transform-origin at the center of the circle. will-change hints improve performance.
+       The radial gradient target is #paint0_radial (as declared in the SVG). We attempt to push
+       cx/cy and a slight scale/translate via CSS. If the browser ignores gradient cx/cy via CSS,
+       the visual result still benefits from the subtle shape yaw via non-uniform scaling.
+    */
+    .face_base {
+        /* ensure this selector hits the <path class="face_base"> in the inline SVG */
+        transform-origin: 50% 50%;
+        /* compose transform from the animated lanes (no transform in keyframes) */
+        transform: translate(var(--face_base-tx1), var(--face_base-ty1)) rotate(var(--face_base-rot1)) scale(var(--face_base-sx1), var(--face_base-sy1));
+        will-change: transform, filter;
+        /* single animation that drives the lanes; animation-* longhand used per requirement */
+        animation-name: face_base_morph;
+        animation-duration: 3.6s;
+        animation-timing-function: linear; /* segment-specific easing is declared inside keyframes */
+        animation-iteration-count: infinite;
+        animation-direction: normal;
+        animation-fill-mode: both;
+    }
+
+    /*
+      Try to move the radial gradient center via CSS. Some renderers accept these presentation
+      attributes as CSS properties (cx/cy on gradient). This is intentionally compact and
+      coordinated with the transform animation above.
+      We also nudge the stop colors' brightness using a tiny feColorMatrix-style approach by
+      scaling opacity on the gradient stops via a CSS filter (not changing the original stops).
+    */
+    #paint0_radial {
+        /* set gradient coordinates from the animated lanes */
+        cx: var(--face_base-gcx);
+        cy: var(--face_base-gcy);
+        /* fallback: slightly scale the gradient to emphasize the highlight shift */
+        gradientTransform: scale(calc(1 + (var(--face_base-bright1) - 1) * 0.05));
+        /* hint: browsers that don't support gradientTransform via CSS will still show the scale via transform on the path */
+    }
+
+    /*
+      Keyframes: follow the timeline and easing prescribed in the animation plan.
+      Percentages correspond to the timeline steps:
+       - 0% -> 12% : center -> left (0.9s) ease-out
+       - 12% -> 24%: hold-left (0.45s) constant
+       - 24% -> 48%: left -> right (1.2s) ease-in-out
+       - 48% -> 60%: hold-right (0.45s) constant
+       - 60% ->100%: right -> center (0.6s) ease-in
+      We only change custom properties (lanes) here — transform is applied by the composer rule above.
+    */
+    @keyframes face_base_morph {
+        /* 0% : neutral center */
+        0% {
+            --face_base-tx1: 0px;           /* no lateral offset */
+            --face_base-ty1: 0px;
+            --face_base-rot1: 0deg;
+            --face_base-sx1: 1;            /* circular */
+            --face_base-sy1: 1;
+            --face_base-gcx: 50%;
+            --face_base-gcy: 45%;
+            --face_base-bright1: 1;
+            /* easing used from 0% -> 12% */
+            animation-timing-function: cubic-bezier(.22,.9,.31,1); /* ease-out-ish */
+        }
+
+        /* 12% : turned-left (end of first motion) */
+        12% {
+            --face_base-tx1: -1.6px;        /* small left shift (subtle) */
+            --face_base-ty1: 0.6px;         /* tiny vertical lift as it yaws */
+            --face_base-rot1: -0.9deg;
+            --face_base-sx1: 0.96;          /* slight X flatten */
+            --face_base-sy1: 1.02;          /* compensate Y */
+            --face_base-gcx: 40%;
+            --face_base-gcy: 46%;
+            --face_base-bright1: 1.02;      /* very subtle highlight bump */
+            /* hold 12% -> 24% with a flat interpolation (keeps the same values) */
+            animation-timing-function: linear;
+        }
+
+        /* 24% : hold-left (unchanged from 12%) */
+        24% {
+            --face_base-tx1: -1.6px;
+            --face_base-ty1: 0.6px;
+            --face_base-rot1: -0.9deg;
+            --face_base-sx1: 0.96;
+            --face_base-sy1: 1.02;
+            --face_base-gcx: 40%;
+            --face_base-gcy: 46%;
+            --face_base-bright1: 1.02;
+            /* next segment uses ease-in-out */
+            animation-timing-function: cubic-bezier(.65,0,.35,1); /* ease-in-out curve */
+        }
+
+        /* 48% : passing through (right turn end) */
+        48% {
+            --face_base-tx1: 1.6px;         /* small right shift */
+            --face_base-ty1: 0.6px;
+            --face_base-rot1: 0.9deg;
+            --face_base-sx1: 0.96;
+            --face_base-sy1: 1.02;
+            --face_base-gcx: 60%;
+            --face_base-gcy: 44%;
+            --face_base-bright1: 0.98;      /* subtle dim as highlight moves */
+            /* hold 48% -> 60% linear (flat) */
+            animation-timing-function: linear;
+        }
+
+        /* 60% : hold-right (unchanged from 48%) */
+        60% {
+            --face_base-tx1: 1.6px;
+            --face_base-ty1: 0.6px;
+            --face_base-rot1: 0.9deg;
+            --face_base-sx1: 0.96;
+            --face_base-sy1: 1.02;
+            --face_base-gcx: 60%;
+            --face_base-gcy: 44%;
+            --face_base-bright1: 0.98;
+            /* final return to center uses ease-in */
+            animation-timing-function: cubic-bezier(.42,0,1,1); /* ease-in */
+        }
+
+        /* 100% : return to center */
+        100% {
+            --face_base-tx1: 0px;
+            --face_base-ty1: 0px;
+            --face_base-rot1: 0deg;
+            --face_base-sx1: 1;
+            --face_base-sy1: 1;
+            --face_base-gcx: 50%;
+            --face_base-gcy: 45%;
+            --face_base-bright1: 1;
+        }
+    }
+
+    /* Minor performance-friendly touch: limit pointer events on decorative element */
+    .face_base,
+    #paint0_radial {
+        pointer-events: none;
+    }
+
+    /* 
+      Coherence notes:
+      - The non-uniform scaling simulates the yaw / slight squash of the circular face without changing the path 'd'.
+      - cx/cy and a tiny gradient scale are animated to make the specular highlight sweep across the cheek.
+      - The sunglasses and mouth are above the face path in the SVG stack; because we only scale/translate
+        by small amounts and use transform-origin: center, the silhouette alignment remains stable.
+      - If you require exact path morphing (perfect silhouette changes), use an inline <animate> on the path 'd'
+        with matching point counts — this CSS delivers a smooth, cheap alternative suitable for most web UIs.
+    */
+
+/*
+      head_contour_left animation lanes
+      - Declared once so the browser can interpolate numeric/angle/length custom properties.
+      - We follow the required lane naming convention. Only these custom props are mutated
+        inside @keyframes; the actual transform/opacity/filters are composed in the rule below.
+    */
+    @property --head_contour_left-tx1 {
+        syntax: "<length>";
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --head_contour_left-ty1 {
+        syntax: "<length>";
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --head_contour_left-rot1 {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: true;
+    }
+    @property --head_contour_left-sx1 {
+        syntax: "<number>";
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --head_contour_left-sy1 {
+        syntax: "<number>";
+        initial-value: 1;
+        inherits: true;
+    }
+
+    /* secondary lane placeholders (kept for future lanes / collision-free convention) */
+    @property --head_contour_left-tx2 {
+        syntax: "<length>";
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --head_contour_left-ty2 {
+        syntax: "<length>";
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --head_contour_left-rot2 {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: true;
+    }
+    @property --head_contour_left-sx2 {
+        syntax: "<number>";
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --head_contour_left-sy2 {
+        syntax: "<number>";
+        initial-value: 1;
+        inherits: true;
+    }
+
+    /* visual lanes */
+    @property --head_contour_left-op1 {
+        syntax: "<number>";
+        initial-value: 0;
+        inherits: true;
+    }
+    @property --head_contour_left-op2 {
+        syntax: "<number>";
+        initial-value: 0;
+        inherits: true;
+    }
+
+    @property --head_contour_left-blur1 {
+        syntax: "<length>";
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --head_contour_left-blur2 {
+        syntax: "<length>";
+        initial-value: 0px;
+        inherits: true;
+    }
+
+    @property --head_contour_left-stroke1 {
+        /* stroke width as a length so it can be applied directly */
+        syntax: "<length>";
+        initial-value: 0px;
+        inherits: true;
+    }
+    @property --head_contour_left-stroke2 {
+        syntax: "<length>";
+        initial-value: 0px;
+        inherits: true;
+    }
+
+    @property --head_contour_left-bright1 {
+        syntax: "<number>";
+        initial-value: 1;
+        inherits: true;
+    }
+    @property --head_contour_left-bright2 {
+        syntax: "<number>";
+        initial-value: 1;
+        inherits: true;
+    }
+
+    /*
+      Composer: apply the lanes to the rendered path.
+      - transform is composed here (never inside @keyframes).
+      - transform-origin is placed toward the left-side cheek region of the full face so
+        small translations/scales feel anchored to the silhouette rather than appear to 'float'.
+      - opacity, stroke-width and a small blur are also driven from lanes.
+    */
+    .head_contour_left {
+        transform-origin: 28% 42%; /* anchors near left-mid cheek relative to the path bbox */
+        transform: translate(var(--head_contour_left-tx1), var(--head_contour_left-ty1))
+                   rotate(var(--head_contour_left-rot1))
+                   scale(var(--head_contour_left-sx1), var(--head_contour_left-sy1));
+        opacity: calc(var(--head_contour_left-op1));
+        will-change: transform, opacity, filter, stroke-width;
+        /* subtle silhouette thickness controlled by lane */
+        stroke-width: var(--head_contour_left-stroke1);
+        /* softening while visible to blend with face; zero when hidden */
+        filter: blur(var(--head_contour_left-blur1));
+        /* decorative contour should not block UI */
+        pointer-events: none;
+
+        /* single animation driving the lanes for this element; duration chosen to match face_base cycle */
+        animation-name: head_contour_left_morph;
+        animation-duration: 3.6s; /* matches the face_base cycle so turns stay coherent */
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        animation-direction: normal;
+        animation-fill-mode: both;
+    }
+
+    /*
+      Keyframes timeline (percentages aligned with the face_base timeline):
+        - 0% : neutral center -> hidden (op 0)
+        - 0% -> 12% : fade-in to visible (op ~0.15) and slide outward as head yaws left
+            — easing: ease-out feel (set at 0% keyframe)
+        - 12% -> 24% : hold-left with a tiny breathing wobble (0.02 opacity oscillation)
+        - 24% -> 48% : remain visible while passing to other side (kept subtle)
+        - 48% -> ~58% : fade-out to 0 over ~0.35s (9.72% of 3.6s) so the contour disappears
+        - remaining: hidden until cycle repeats
+      Only custom properties are mutated; no transform is written here directly.
+    */
+    @keyframes head_contour_left_morph {
+        /* 0% : fully hidden */
+        0% {
+            --head_contour_left-tx1: 0px;
+            --head_contour_left-ty1: 0px;
+            --head_contour_left-rot1: 0deg;
+            --head_contour_left-sx1: 1;
+            --head_contour_left-sy1: 1;
+            --head_contour_left-op1: 0;
+            --head_contour_left-blur1: 0px;
+            --head_contour_left-stroke1: 0px;
+            --head_contour_left-bright1: 1;
+            /* start the first segment with an ease-out-ish feel so the visible edge appears naturally */
+            animation-timing-function: cubic-bezier(.22,.9,.31,1);
+        }
+
+        /* 12% : end of the turn-left moment — contour visible, slid slightly outward (viewer-right) */
+        12% {
+            --head_contour_left-tx1: 2.2px;   /* small slide to expose the cheek */
+            --head_contour_left-ty1: 0.4px;
+            --head_contour_left-rot1: -0.35deg; /* micro yaw to match face tilt */
+            --head_contour_left-sx1: 1.02;    /* tiny growth to read as an outer edge */
+            --head_contour_left-sy1: 0.99;
+            --head_contour_left-op1: 0.15;    /* visible but very subtle */
+            --head_contour_left-blur1: 0px;
+            --head_contour_left-stroke1: 0.8px;/* thin line */
+            --head_contour_left-bright1: 1;
+            /* hold/short breathing starts; the next segment will be linear so micro-oscillation looks natural */
+            animation-timing-function: linear;
+        }
+
+        /* 15% : tiny breathing bump (up) while held */
+        15% {
+            --head_contour_left-op1: 0.17;
+            --head_contour_left-tx1: 2.25px;
+        }
+
+        /* 18% : breathing settle (down) */
+        18% {
+            --head_contour_left-op1: 0.15;
+            --head_contour_left-tx1: 2.18px;
+        }
+
+        /* 24% : hold-left (slightly more visible per plan) */
+        24% {
+            --head_contour_left-tx1: 2.4px;
+            --head_contour_left-ty1: 0.45px;
+            --head_contour_left-rot1: -0.35deg;
+            --head_contour_left-sx1: 1.025;
+            --head_contour_left-sy1: 0.99;
+            --head_contour_left-op1: 0.18;    /* small lift while held */
+            --head_contour_left-blur1: 0px;
+            --head_contour_left-stroke1: 0.9px;
+            --head_contour_left-bright1: 1;
+            /* next larger motion (to passing right) uses ease-in-out for a gentle transition */
+            animation-timing-function: cubic-bezier(.65,0,.35,1);
+        }
+
+        /* 48% : still visible while traveling toward the passing point */
+        48% {
+            --head_contour_left-tx1: 1.8px;   /* slight relax as head moves */
+            --head_contour_left-ty1: 0.3px;
+            --head_contour_left-rot1: -0.15deg;
+            --head_contour_left-sx1: 1.01;
+            --head_contour_left-sy1: 0.995;
+            --head_contour_left-op1: 0.18;
+            --head_contour_left-blur1: 0px;
+            --head_contour_left-stroke1: 0.85px;
+            --head_contour_left-bright1: 1;
+            /* start the fade-out segment linearly */
+            animation-timing-function: linear;
+        }
+
+        /* ~58% : fade-out complete (48% + ~9.72% ≈ 58%) */
+        58% {
+            --head_contour_left-tx1: 0px;     /* return to neutral placement while hidden */
+            --head_contour_left-ty1: 0px;
+            --head_contour_left-rot1: 0deg;
+            --head_contour_left-sx1: 1;
+            --head_contour_left-sy1: 1;
+            --head_contour_left-op1: 0;      /* fully hidden */
+            --head_contour_left-blur1: 0px;
+            --head_contour_left-stroke1: 0px;
+            --head_contour_left-bright1: 1;
+            /* keep linear to avoid popping when reset */
+            animation-timing-function: linear;
+        }
+
+        /* 100% : remain hidden for the remainder of cycle */
+        100% {
+            --head_contour_left-tx1: 0px;
+            --head_contour_left-ty1: 0px;
+            --head_contour_left-rot1: 0deg;
+            --head_contour_left-sx1: 1;
+            --head_contour_left-sy1: 1;
+            --head_contour_left-op1: 0;
+            --head_contour_left-blur1: 0px;
+            --head_contour_left-stroke1: 0px;
+            --head_contour_left-bright1: 1;
+        }
+    }
+
+    /* small accessibility/performance note:
+       silhouette is decorative and should never capture pointer events; keeping stroke/blur small
+       reduces GPU rasterization overhead and keeps this animation cheap even when the SVG scales.
+    */
+
+/* head_contour_right lanes - declared once so the UA can interpolate numeric/angle/length values */
+@property --head_contour_right-tx1 {
+    syntax: "<length>";
+    initial-value: 0px;
+    inherits: true;
+}
+@property --head_contour_right-ty1 {
+    syntax: "<length>";
+    initial-value: 0px;
+    inherits: true;
+}
+@property --head_contour_right-rot1 {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: true;
+}
+@property --head_contour_right-sx1 {
+    syntax: "<number>";
+    initial-value: 1;
+    inherits: true;
+}
+@property --head_contour_right-sy1 {
+    syntax: "<number>";
+    initial-value: 1;
+    inherits: true;
+}
+
+/* secondary lanes reserved (keeps the lane namespace free for future expansions) */
+@property --head_contour_right-tx2 {
+    syntax: "<length>";
+    initial-value: 0px;
+    inherits: true;
+}
+@property --head_contour_right-ty2 {
+    syntax: "<length>";
+    initial-value: 0px;
+    inherits: true;
+}
+@property --head_contour_right-rot2 {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: true;
+}
+@property --head_contour_right-sx2 {
+    syntax: "<number>";
+    initial-value: 1;
+    inherits: true;
+}
+@property --head_contour_right-sy2 {
+    syntax: "<number>";
+    initial-value: 1;
+    inherits: true;
+}
+
+/* visual lanes */
+@property --head_contour_right-op1 {
+    syntax: "<number>";
+    initial-value: 0;
+    inherits: true;
+}
+@property --head_contour_right-blur1 {
+    syntax: "<length>";
+    initial-value: 0px;
+    inherits: true;
+}
+@property --head_contour_right-stroke1 {
+    syntax: "<length>";
+    initial-value: 0px;
+    inherits: true;
+}
+@property --head_contour_right-bright1 {
+    syntax: "<number>";
+    initial-value: 1;
+    inherits: true;
+}
+
+/* Composer: apply lanes to the rendered path.
+   transform is composed from lanes (never inside @keyframes).
+   transform-origin placed toward the right-side cheek to anchor the subtle reveal there.
+   Opacity, stroke-width and a small blur are driven by lanes.
+   This element should sit above the face base but behind the sunglasses in the SVG stack;
+   no z-index here — SVG stacking order controls that.
+*/
+.head_contour_right {
+    transform-origin: 72% 42%; /* anchor near right-mid cheek relative to the path bbox */
+    transform: translate(var(--head_contour_right-tx1), var(--head_contour_right-ty1))
+               rotate(var(--head_contour_right-rot1))
+               scale(var(--head_contour_right-sx1), var(--head_contour_right-sy1));
+    opacity: calc(var(--head_contour_right-op1));
+    will-change: transform, opacity, filter, stroke-width;
+    stroke-width: var(--head_contour_right-stroke1);
+    filter: blur(var(--head_contour_right-blur1));
+    pointer-events: none; /* decorative only */
+
+    /* single animation driving the lanes; durations/timing chosen to harmonize with existing cycles */
+    animation-name: head_contour_right_morph;
+    animation-duration: 3.6s; /* matches face_base & head_contour_left so turns stay coherent */
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+    animation-fill-mode: both;
+}
+
+/* Keyframes: timings aligned with the existing face/head timeline.
+   Timeline summary (percent of 3.6s):
+    - 0%..48% : hidden (op 0)
+    - 48% -> ~58% (≈0.35s) : gentle ease-in to subtle visibility (0.18)
+    - 58% -> 60% : small settle to 0.20
+    - 60% -> 84% : hold visible (0.20)
+    - 84% -> 100% : ease-out fade to hidden
+   Only custom properties are mutated here; transform is composed by the composer rule above.
+*/
+@keyframes head_contour_right_morph {
+    /* start hidden */
+    0% {
+        --head_contour_right-tx1: 0px;
+        --head_contour_right-ty1: 0px;
+        --head_contour_right-rot1: 0deg;
+        --head_contour_right-sx1: 1;
+        --head_contour_right-sy1: 1;
+        --head_contour_right-op1: 0;
+        --head_contour_right-blur1: 0px;
+        --head_contour_right-stroke1: 0px;
+        --head_contour_right-bright1: 1;
+        /* initial segment uses an ease-out-ish feel to match other subtle reveals */
+        animation-timing-function: cubic-bezier(.22,.9,.31,1);
+    }
+
+    /* keep hidden through the initial left-turn window (safety hold) */
+    12% {
+        --head_contour_right-op1: 0;
+        /* keep other lanes neutral so we don't pop into view */
+        --head_contour_right-tx1: 0px;
+        --head_contour_right-ty1: 0px;
+        --head_contour_right-rot1: 0deg;
+        --head_contour_right-sx1: 1;
+        --head_contour_right-sy1: 1;
+        --head_contour_right-blur1: 0px;
+        --head_contour_right-stroke1: 0px;
+        --head_contour_right-bright1: 1;
+        animation-timing-function: linear;
+    }
+
+    /* 48% : start the gentle fade-in (still effectively invisible at this instant) */
+    48% {
+        --head_contour_right-op1: 0;
+        --head_contour_right-tx1: 0px; /* will begin to slide outward as it becomes visible */
+        --head_contour_right-ty1: 0.3px;
+        --head_contour_right-rot1: 0.15deg;
+        --head_contour_right-sx1: 1.01;
+        --head_contour_right-sy1: 0.995;
+        --head_contour_right-blur1: 0px;
+        --head_contour_right-stroke1: 0.8px;
+        --head_contour_right-bright1: 1;
+        /* next segment uses ease-in-out for natural emergence */
+        animation-timing-function: cubic-bezier(.65,0,.35,1);
+    }
+
+    /* ~58% : fade-in complete (48% + ~9.72% ≈ 57.7%) to a gentle presence */
+    58% {
+        --head_contour_right-op1: 0.18; /* match visual weight of opposite contour */
+        --head_contour_right-tx1: -2.2px; /* slide outward to viewer-left (inverse of left contour) */
+        --head_contour_right-ty1: 0.45px;
+        --head_contour_right-rot1: 0.35deg;
+        --head_contour_right-sx1: 1.02;
+        --head_contour_right-sy1: 0.99;
+        --head_contour_right-blur1: 0px;
+        --head_contour_right-stroke1: 0.9px;
+        --head_contour_right-bright1: 1;
+        animation-timing-function: linear;
+    }
+
+    /* 60% : tiny settle into a slightly stronger hold */
+    60% {
+        --head_contour_right-op1: 0.20;
+        --head_contour_right-tx1: -2.4px;
+        --head_contour_right-ty1: 0.48px;
+        --head_contour_right-rot1: 0.35deg;
+        --head_contour_right-sx1: 1.025;
+        --head_contour_right-sy1: 0.99;
+        --head_contour_right-blur1: 0px;
+        --head_contour_right-stroke1: 0.95px;
+        --head_contour_right-bright1: 1;
+        /* hold uses a relaxed ease to avoid micro-jitter when held */
+        animation-timing-function: cubic-bezier(.65,0,.35,1);
+    }
+
+    /* 84% : remain visible and steady until the planned fade-out window */
+    84% {
+        --head_contour_right-op1: 0.20;
+        --head_contour_right-tx1: -2.25px; /* subtle breathing relax */
+        --head_contour_right-ty1: 0.45px;
+        --head_contour_right-rot1: 0.30deg;
+        --head_contour_right-sx1: 1.02;
+        --head_contour_right-sy1: 0.99;
+        --head_contour_right-blur1: 0px;
+        --head_contour_right-stroke1: 0.9px;
+        --head_contour_right-bright1: 1;
+        /* prepare for an ease-in fade-out */
+        animation-timing-function: cubic-bezier(.42,0,1,1);
+    }
+
+    /* 100% : fully hidden again to complete the cycle (fade-out from 84% -> 100%) */
+    100% {
+        --head_contour_right-op1: 0;
+        --head_contour_right-tx1: 0px;
+        --head_contour_right-ty1: 0px;
+        --head_contour_right-rot1: 0deg;
+        --head_contour_right-sx1: 1;
+        --head_contour_right-sy1: 1;
+        --head_contour_right-blur1: 0px;
+        --head_contour_right-stroke1: 0px;
+        --head_contour_right-bright1: 1;
+    }
+}
+
+/* Coherence notes:
+   - Timing and easing were selected to pair with the existing face_base and head_contour_left cycles:
+     fade-in aligns with the opposite contour's fade-out so the silhouette reads like a single 3D turn.
+   - Transforms are small non-uniform scales and micro-translations anchored at the right cheek region
+     so the contour reads as newly revealed geometry rather than a floating object.
+   - Only custom properties are animated in keyframes; the composer composes the final transform for
+     better performance and to avoid transform collisions.
+*/
+
+/* sunglass_left animation lanes - declared once so the UA can interpolate numeric/angle/length values.
+   These lanes follow the lane naming convention requested. Only these custom props are mutated
+   inside @keyframes; the rendered transform is composed in the composer rules below (never inside keyframes).
+*/
+@property --sunglass_left-tx1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_left-ty1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_left-rot1 { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+@property --sunglass_left-sx1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --sunglass_left-sy1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --sunglass_left-skx1 { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+
+/* secondary lane(s) for the internal highlight (keeps lanes separate from main lens transform) */
+@property --sunglass_left-tx2 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_left-ty2 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_left-sx2 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --sunglass_left-sy2 { syntax: "<number>"; initial-value: 1; inherits: true; }
+
+/* visual lanes */
+@property --sunglass_left-op1 { syntax: "<number>"; initial-value: 0.45; inherits: true; } /* highlight opacity */
+@property --sunglass_left-op2 { syntax: "<number>"; initial-value: 1; inherits: true; }    /* lens occlusion opacity */
+@property --sunglass_left-blur1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_left-stroke1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_left-bright1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+
+/* Composer for the main sunglass_left elements:
+   - transform composed from lanes to avoid writing transform inside keyframes.
+   - transform-origin chosen to sit near the left-lens center relative to the SVG viewport.
+     Using percentage origin so the subtle skew/scale reads anchored to the lens rather than floating.
+   - will-change hints to improve performance.
+*/
+.sunglass_left {
+    transform-origin: 16% 16%; /* anchored roughly at left-lens center (based on the provided SVG layout) */
+    transform: translate(var(--sunglass_left-tx1), var(--sunglass_left-ty1))
+               rotate(var(--sunglass_left-rot1))
+               skewX(var(--sunglass_left-skx1))
+               scale(var(--sunglass_left-sx1), var(--sunglass_left-sy1));
+    will-change: transform, opacity, filter;
+    /* subtle occlusion simulated by reducing overall element opacity; keep pointer-events off (decorative) */
+    opacity: calc(var(--sunglass_left-op2));
+    filter: blur(var(--sunglass_left-blur1));
+    stroke-width: var(--sunglass_left-stroke1);
+    pointer-events: none;
+
+    /* single main animation drives the lens-perspective/scale/position lanes.
+       The timing/duration are aligned to the face_base cycle so head and glasses remain coherent.
+    */
+    animation-name: sunglass_left_morph;
+    animation-duration: 3.6s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+    animation-fill-mode: both;
+}
+
+/* Composer for the internal highlight specifically (the second .sunglass_left path in the provided SVG).
+   We apply the secondary transform lane so the highlight can slide slightly independently and control its opacity
+   without changing the main lens geometry. We select by path position matching the supplied SVG structure:
+   the highlight is the later .sunglass_left path (5th path overall in the SVG). If the SVG structure changes,
+   this selector may need adjustment.
+*/
+svg > path.sunglass_left:nth-of-type(5) {
+    /* apply lens-group transform as well so the highlight moves with the whole sunglass,
+       then compose a small independent translate for micro-slide using the secondary lanes */
+    transform-origin: 16% 16%;
+    transform: translate(var(--sunglass_left-tx1), var(--sunglass_left-ty1))
+               rotate(var(--sunglass_left-rot1))
+               skewX(var(--sunglass_left-skx1))
+               scale(var(--sunglass_left-sx1), var(--sunglass_left-sy1))
+               translate(var(--sunglass_left-tx2), var(--sunglass_left-ty2))
+               scale(var(--sunglass_left-sx2), var(--sunglass_left-sy2));
+    will-change: transform, opacity;
+    /* expose highlight opacity lane as the fill opacity so only the highlight is visually affected */
+    fill-opacity: calc(var(--sunglass_left-op1));
+    pointer-events: none;
+
+    /* two animations: the main morph (keeps it synced with lens), plus a highlight micro animation
+       that settles faster for the specular/slide behavior. Both run continuously and are aligned to 3.6s
+       so their keyframe percentages map directly to the shared head-turn timeline.
+    */
+    animation-name: sunglass_left_morph, sunglass_left_highlight;
+    animation-duration: 3.6s, 3.6s; /* durations aligned; highlight keyframes contain short segments (~0.3s equivalent) */
+    animation-timing-function: linear, linear;
+    animation-iteration-count: infinite, infinite;
+    animation-direction: normal, normal;
+    animation-fill-mode: both, both;
+}
+
+/* Keyframes for main lens perspective / position / occlusion.
+   Timeline alignment (percentages mirror face_base plan):
+    - 0% -> 12% : center -> left (0.9s) ease-out
+    - 12% -> 24%: hold-left
+    - 24% -> 48%: left -> right (1.2s) ease-in-out
+    - 48% -> 60%: hold-right
+    - 60% ->100%: right -> center (0.6s) ease-in
+   Only custom properties (lanes) are mutated here to avoid transform collisions.
+*/
+@keyframes sunglass_left_morph {
+    0% {
+        --sunglass_left-tx1: 0px;
+        --sunglass_left-ty1: 0px;
+        --sunglass_left-rot1: 0deg;
+        --sunglass_left-sx1: 1;
+        --sunglass_left-sy1: 1;
+        --sunglass_left-skx1: 0deg;
+        --sunglass_left-op2: 1;       /* fully visible */
+        --sunglass_left-blur1: 0px;
+        --sunglass_left-stroke1: 0px;
+        --sunglass_left-bright1: 1;
+        animation-timing-function: cubic-bezier(.22,.9,.31,1); /* ease-out-ish for first segment */
+    }
+
+    12% {
+        /* left-turn: foreshortened, shifts toward the face midline (rightward positive) */
+        --sunglass_left-tx1: 6px;
+        --sunglass_left-ty1: 0.6px;
+        --sunglass_left-rot1: -0.7deg;
+        --sunglass_left-sx1: 0.86;    /* width -14% */
+        --sunglass_left-sy1: 1.02;    /* slight vertical compensation */
+        --sunglass_left-skx1: -6deg;  /* perspective skew (foreshortening) */
+        --sunglass_left-op2: 0.92;    /* subtle occlusion (edge tucked behind cheek) */
+        --sunglass_left-blur1: 0.18px;
+        --sunglass_left-stroke1: 0px;
+        --sunglass_left-bright1: 0.98;
+        animation-timing-function: linear; /* hold */
+    }
+
+    24% {
+        /* hold-left — tiny breathing effect is avoided on the lens itself; keep values steady */
+        --sunglass_left-tx1: 6px;
+        --sunglass_left-ty1: 0.6px;
+        --sunglass_left-rot1: -0.7deg;
+        --sunglass_left-sx1: 0.86;
+        --sunglass_left-sy1: 1.02;
+        --sunglass_left-skx1: -6deg;
+        --sunglass_left-op2: 0.92;
+        --sunglass_left-blur1: 0.18px;
+        --sunglass_left-stroke1: 0px;
+        --sunglass_left-bright1: 0.98;
+        animation-timing-function: cubic-bezier(.65,0,.35,1); /* ease-in-out into the traveling segment */
+    }
+
+    48% {
+        /* right-turn extreme: slightly wider and shifted outward (left) to simulate exposed lens */
+        --sunglass_left-tx1: -8px;
+        --sunglass_left-ty1: 0.6px;
+        --sunglass_left-rot1: 0.8deg;
+        --sunglass_left-sx1: 1.08;    /* width +8% */
+        --sunglass_left-sy1: 0.99;
+        --sunglass_left-skx1: 4deg;   /* inverse skew for outward-facing lens */
+        --sunglass_left-op2: 1;       /* fully visible */
+        --sunglass_left-blur1: 0px;
+        --sunglass_left-stroke1: 0px;
+        --sunglass_left-bright1: 1.02;
+        animation-timing-function: linear; /* hold start */
+    }
+
+    60% {
+        /* hold-right */
+        --sunglass_left-tx1: -8px;
+        --sunglass_left-ty1: 0.6px;
+        --sunglass_left-rot1: 0.8deg;
+        --sunglass_left-sx1: 1.08;
+        --sunglass_left-sy1: 0.99;
+        --sunglass_left-skx1: 4deg;
+        --sunglass_left-op2: 1;
+        --sunglass_left-blur1: 0px;
+        --sunglass_left-stroke1: 0px;
+        --sunglass_left-bright1: 1.02;
+        animation-timing-function: cubic-bezier(.42,0,1,1); /* ease-in for return to center */
+    }
+
+    100% {
+        /* return to neutral center */
+        --sunglass_left-tx1: 0px;
+        --sunglass_left-ty1: 0px;
+        --sunglass_left-rot1: 0deg;
+        --sunglass_left-sx1: 1;
+        --sunglass_left-sy1: 1;
+        --sunglass_left-skx1: 0deg;
+        --sunglass_left-op2: 1;
+        --sunglass_left-blur1: 0px;
+        --sunglass_left-stroke1: 0px;
+        --sunglass_left-bright1: 1;
+    }
+}
+
+/* Keyframes for the highlight micro-animation:
+   - highlight slides and changes opacity a bit faster to read as a specular/inner reflection.
+   - highlights use short segments (≈0.3s equivalent within the 3.6s cycle -> ≈8.3% of cycle).
+   - percentages are placed to create snappy settles at 12%/48% transitions without altering the main lens timing.
+*/
+@keyframes sunglass_left_highlight {
+    0% {
+        --sunglass_left-op1: 0.45;    /* base highlight visibility */
+        --sunglass_left-ty2: 0px;
+        --sunglass_left-tx2: 0px;
+        animation-timing-function: cubic-bezier(.22,.9,.31,1);
+    }
+
+    /* quick settle into left-turn micro-state (fast ~0.3s window mapped to 8.33% of cycle) */
+    10% {
+        --sunglass_left-op1: 0.40;
+        --sunglass_left-ty2: 0.9px;  /* slides down a touch as lens foreshortens */
+        --sunglass_left-tx2: -0.6px; /* slight internal slide */
+    }
+    12% {
+        --sunglass_left-op1: 0.35;    /* dim slightly when lens tucks toward midline */
+        --sunglass_left-ty2: 1.6px;
+        --sunglass_left-tx2: -1px;
+        animation-timing-function: linear;
+    }
+
+    /* hold-left */
+    24% {
+        --sunglass_left-op1: 0.35;
+        --sunglass_left-ty2: 1.6px;
+        --sunglass_left-tx2: -1px;
+        animation-timing-function: cubic-bezier(.65,0,.35,1);
+    }
+
+    /* quick transition toward right-turn highlight posture (fast micro-settle) */
+    44% {
+        --sunglass_left-op1: 0.47;
+        --sunglass_left-ty2: 0.0px;
+        --sunglass_left-tx2: 0.6px;
+    }
+
+    48% {
+        --sunglass_left-op1: 0.50;    /* highlight becomes a touch stronger when lens faces outward */
+        --sunglass_left-ty2: -1.0px;  /* slight upward slide for specular shift */
+        --sunglass_left-tx2: 1.2px;
+        animation-timing-function: linear;
+    }
+
+    /* hold-right with micro breathing */
+    60% {
+        --sunglass_left-op1: 0.50;
+        --sunglass_left-ty2: -1.0px;
+        --sunglass_left-tx2: 1.2px;
+        animation-timing-function: cubic-bezier(.42,0,1,1);
+    }
+
+    /* return to neutral quickly so overall cycle feels snappy */
+    96% {
+        --sunglass_left-op1: 0.46;
+        --sunglass_left-ty2: 0.2px;
+        --sunglass_left-tx2: 0px;
+    }
+
+    100% {
+        --sunglass_left-op1: 0.45;
+        --sunglass_left-ty2: 0px;
+        --sunglass_left-tx2: 0px;
+    }
+}
+
+/* Small coherence/performance note:
+   - Transforms are small and anchored to the left-lens region so the sunglasses remain visually locked to the face.
+   - We avoid changing the SVG path 'd' in CSS (not broadly supported). The combined non-uniform scale + skewX
+     convincingly simulates perspective foreshortening. If a precise path morph is required later, add an inline
+     <animate> on the path 'd' (with matching point counts) to complement the CSS lanes.
+   - All keyframes mutate only custom properties (no 'transform' inside @keyframes) to avoid collisions with other animations.
+   - The highlight micro-animation runs on the highlight path only (selector uses the structure present in the supplied SVG).
+*/
+
+/* sunglass_right animation lanes - declared once for UA interpolation.
+   Follows the lane naming convention; keyframes will only mutate these custom props.
+*/
+@property --sunglass_right-tx1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_right-ty1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_right-rot1 { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+@property --sunglass_right-sx1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --sunglass_right-sy1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --sunglass_right-skx1 { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+
+/* secondary lanes for micro-highlight/internal slide */
+@property --sunglass_right-tx2 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_right-ty2 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_right-sx2 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --sunglass_right-sy2 { syntax: "<number>"; initial-value: 1; inherits: true; }
+
+/* visual lanes */
+@property --sunglass_right-op1 { syntax: "<number>"; initial-value: 0.45; inherits: true; } /* highlight opacity */
+@property --sunglass_right-op2 { syntax: "<number>"; initial-value: 1; inherits: true; }    /* lens overall opacity */
+@property --sunglass_right-blur1 { syntax: "<length>"; initial-value: 0px; inherits: true; } /* far-edge atmospheric blur */
+@property --sunglass_right-stroke1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_right-bright1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+
+/* Composer: apply lanes to the rendered right-lens path.
+   transform-origin chosen to align with the right-lens center in the provided SVG.
+   (Left lens used ~16% origin; right lens is placed more toward the right/top area.)
+*/
+.sunglass_right {
+    transform-origin: 64% 16%; /* anchors at right-lens center relative to the SVG bbox */
+    transform: translate(var(--sunglass_right-tx1), var(--sunglass_right-ty1))
+               rotate(var(--sunglass_right-rot1))
+               skewX(var(--sunglass_right-skx1))
+               scale(var(--sunglass_right-sx1), var(--sunglass_right-sy1));
+    will-change: transform, opacity, filter;
+    opacity: calc(var(--sunglass_right-op2)); /* occlusion / overall lens visibility */
+    filter: blur(var(--sunglass_right-blur1));
+    stroke-width: var(--sunglass_right-stroke1);
+    pointer-events: none;
+
+    /* two animations:
+       - main morph (perspective/position/occlusion)
+       - highlight micro-animation (internal specular slide / opacity)
+       Both are aligned to the 3.6s head-turn cycle used elsewhere.
+    */
+    animation-name: sunglass_right_morph, sunglass_right_highlight;
+    animation-duration: 3.6s, 3.6s;
+    animation-timing-function: linear, linear;
+    animation-iteration-count: infinite, infinite;
+    animation-direction: normal, normal;
+    animation-fill-mode: both, both;
+}
+
+/* If the highlight is represented by the same element (no separate path available),
+   expose the highlight lane as a fill-opacity to subtly modulate the specular.
+   This keeps the highlight independent without touching the main transform lanes.
+*/
+.sunglass_right {
+    /* apply highlight opacity by using fill-opacity where supported */
+    fill-opacity: calc(var(--sunglass_right-op1));
+}
+
+/* Keyframes: main morph for right lens.
+   Timeline mirrors sunglass_left but uses the inverse values specified in the plan.
+   Percent mapping:
+    - 0% -> 12% : center -> left-turn (0.9s) ease-out
+    - 12% -> 24%: hold-left
+    - 24% -> 48%: left -> right (1.2s) ease-in-out
+    - 48% -> 60%: hold-right
+    - 60% ->100%: right -> center (0.6s) ease-in
+   Only custom properties are changed here (no transform).
+*/
+@keyframes sunglass_right_morph {
+    0% {
+        --sunglass_right-tx1: 0px;
+        --sunglass_right-ty1: 0px;
+        --sunglass_right-rot1: 0deg;
+        --sunglass_right-sx1: 1;
+        --sunglass_right-sy1: 1;
+        --sunglass_right-skx1: 0deg;
+        --sunglass_right-op2: 1;
+        --sunglass_right-blur1: 0px;
+        --sunglass_right-stroke1: 0px;
+        --sunglass_right-bright1: 1;
+        /* first segment ease-out-ish to mirror left's feel */
+        animation-timing-function: cubic-bezier(.22,.9,.31,1);
+    }
+
+    /* 12% : head turns left - right lens comes slightly forward (wider +10%) and shifts left (-10px).
+       highlight opacity increases per plan (handled by highlight keyframes as well, but base occlusion set here).
+    */
+    12% {
+        --sunglass_right-tx1: -10px;   /* shift left when this lens dominates */
+        --sunglass_right-ty1: 0.6px;
+        --sunglass_right-rot1: -0.6deg;
+        --sunglass_right-sx1: 1.10;    /* width +10% */
+        --sunglass_right-sy1: 0.98;    /* slight vertical compensation */
+        --sunglass_right-skx1: -5deg;  /* slight foreshortening skew */
+        --sunglass_right-op2: 1;       /* fully visible when forward */
+        --sunglass_right-blur1: 0px;   /* sharp when forward */
+        --sunglass_right-stroke1: 0px;
+        --sunglass_right-bright1: 1.06;/* a touch brighter when facing the viewer */
+        animation-timing-function: linear; /* hold */
+    }
+
+    /* 24% : hold-left (steady present) */
+    24% {
+        --sunglass_right-tx1: -10px;
+        --sunglass_right-ty1: 0.6px;
+        --sunglass_right-rot1: -0.6deg;
+        --sunglass_right-sx1: 1.10;
+        --sunglass_right-sy1: 0.98;
+        --sunglass_right-skx1: -5deg;
+        --sunglass_right-op2: 1;
+        --sunglass_right-blur1: 0px;
+        --sunglass_right-stroke1: 0px;
+        --sunglass_right-bright1: 1.06;
+        /* ease into the traveling segment */
+        animation-timing-function: cubic-bezier(.65,0,.35,1);
+    }
+
+    /* 48% : right-turn extreme — lens foreshortens / recedes: width -16%, shift right +6px,
+       add a subtle atmospheric blur on the far edge to imply depth.
+    */
+    48% {
+        --sunglass_right-tx1: 6px;     /* shifted outward when that side recedes */
+        --sunglass_right-ty1: 0.6px;
+        --sunglass_right-rot1: 0.9deg;
+        --sunglass_right-sx1: 0.84;    /* width -16% */
+        --sunglass_right-sy1: 1.01;
+        --sunglass_right-skx1: 5deg;   /* inverse skew */
+        --sunglass_right-op2: 0.92;    /* slight occlusion as it recedes */
+        --sunglass_right-blur1: 0.5px; /* atmospheric softening on far edge */
+        --sunglass_right-stroke1: 0px;
+        --sunglass_right-bright1: 0.96;/* slight dim */
+        animation-timing-function: linear;
+    }
+
+    /* 60% : hold-right */
+    60% {
+        --sunglass_right-tx1: 6px;
+        --sunglass_right-ty1: 0.6px;
+        --sunglass_right-rot1: 0.9deg;
+        --sunglass_right-sx1: 0.84;
+        --sunglass_right-sy1: 1.01;
+        --sunglass_right-skx1: 5deg;
+        --sunglass_right-op2: 0.92;
+        --sunglass_right-blur1: 0.5px;
+        --sunglass_right-stroke1: 0px;
+        --sunglass_right-bright1: 0.96;
+        /* ease-in for return to center to match other elements */
+        animation-timing-function: cubic-bezier(.42,0,1,1);
+    }
+
+    /* 100% : back to neutral center */
+    100% {
+        --sunglass_right-tx1: 0px;
+        --sunglass_right-ty1: 0px;
+        --sunglass_right-rot1: 0deg;
+        --sunglass_right-sx1: 1;
+        --sunglass_right-sy1: 1;
+        --sunglass_right-skx1: 0deg;
+        --sunglass_right-op2: 1;
+        --sunglass_right-blur1: 0px;
+        --sunglass_right-stroke1: 0px;
+        --sunglass_right-bright1: 1;
+    }
+}
+
+/* Highlight micro-animation:
+   - Faster micro-settles to read as a specular shift inside the lens.
+   - Uses the secondary lanes (tx2/ty2/sx2/sy2) and op1 for direct highlight control.
+   - Timings mirror the sunglass_left_highlight but biased so the right highlight reads slightly stronger
+     when the right lens faces forward (12% window).
+*/
+@keyframes sunglass_right_highlight {
+    0% {
+        --sunglass_right-op1: 0.45; /* base highlight */
+        --sunglass_right-ty2: 0px;
+        --sunglass_right-tx2: 0px;
+        --sunglass_right-sx2: 1;
+        --sunglass_right-sy2: 1;
+        animation-timing-function: cubic-bezier(.22,.9,.31,1);
+    }
+
+    /* quick settle as head yaws left (this lens forward) -> highlight grows slightly */
+    10% {
+        --sunglass_right-op1: 0.56;
+        --sunglass_right-ty2: -0.6px; /* subtle upward slide */
+        --sunglass_right-tx2: -0.8px;
+    }
+    12% {
+        --sunglass_right-op1: 0.60; /* specified stronger highlight when forward */
+        --sunglass_right-ty2: -1.2px;
+        --sunglass_right-tx2: -1.4px;
+        animation-timing-function: linear;
+    }
+
+    /* hold-left */
+    24% {
+        --sunglass_right-op1: 0.60;
+        --sunglass_right-ty2: -1.2px;
+        --sunglass_right-tx2: -1.4px;
+        animation-timing-function: cubic-bezier(.65,0,.35,1);
+    }
+
+    /* quick transition toward right-turn highlight posture (becomes subtler when receding) */
+    44% {
+        --sunglass_right-op1: 0.38;
+        --sunglass_right-ty2: 0.4px;
+        --sunglass_right-tx2: 0.6px;
+    }
+
+    48% {
+        --sunglass_right-op1: 0.34; /* dimmer when lens recedes */
+        --sunglass_right-ty2: 0.8px;
+        --sunglass_right-tx2: 1.2px;
+        animation-timing-function: linear;
+    }
+
+    /* hold-right with small breathing */
+    60% {
+        --sunglass_right-op1: 0.34;
+        --sunglass_right-ty2: 0.8px;
+        --sunglass_right-tx2: 1.2px;
+        animation-timing-function: cubic-bezier(.42,0,1,1);
+    }
+
+    /* snap back quickly towards the cycle end so overall loop feels snappy */
+    96% {
+        --sunglass_right-op1: 0.47;
+        --sunglass_right-ty2: 0.2px;
+        --sunglass_right-tx2: 0px;
+    }
+
+    100% {
+        --sunglass_right-op1: 0.45;
+        --sunglass_right-ty2: 0px;
+        --sunglass_right-tx2: 0px;
+    }
+}
+
+/* Coherence notes:
+   - All transforms are composed in the .sunglass_right rule; keyframes only animate custom properties to avoid transform collisions.
+   - Timing, duration and easing are chosen to harmonize with existing face_base, head_contour and sunglass_left cycles (3.6s total).
+   - The small blur on receding frames gives a lightweight depth cue without forcing expensive rasterization.
+   - fill-opacity modulation is used for highlight control when there's no separate highlight path available.
+   - pointer-events remain off and will-change hints are present to improve rendering performance.
+*/
+
+/* sunglass_bridge animation lanes (declared once so UA can interpolate numeric/angle/length values).
+   Lane names follow the required convention. Keyframes will only mutate these custom properties;
+   final transform/visuals are composed in the composer rule below (no transforms inside keyframes).
+*/
+@property --sunglass_bridge-tx1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_bridge-ty1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_bridge-rot1 { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+@property --sunglass_bridge-sx1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --sunglass_bridge-sy1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+
+/* secondary motion lanes for micro offsets (keeps main positioning separate) */
+@property --sunglass_bridge-tx2 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_bridge-ty2 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_bridge-rot2 { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+@property --sunglass_bridge-sx2 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --sunglass_bridge-sy2 { syntax: "<number>"; initial-value: 1; inherits: true; }
+
+/* visual lanes */
+@property --sunglass_bridge-op1 { syntax: "<number>"; initial-value: 1; inherits: true; }      /* overall opacity */
+@property --sunglass_bridge-op2 { syntax: "<number>"; initial-value: 0; inherits: true; }      /* shadow / inner-edge strength (0..1) */
+@property --sunglass_bridge-blur1 { syntax: "<length>"; initial-value: 0px; inherits: true; }  /* subtle blur on whole bridge */
+@property --sunglass_bridge-blur2 { syntax: "<length>"; initial-value: 0px; inherits: true; }  /* inner-shadow spread indicator */
+@property --sunglass_bridge-stroke1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --sunglass_bridge-bright1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+
+/* Composer: apply the lanes to the rendered bridge path.
+   transform-origin chosen to sit near the sunglasses' top-center between lenses (approx mid-point).
+   We compose main lanes then apply micro lanes so both can be animated independently.
+   Will-change hints and pointer-events:none keep this decorative element cheap and non-blocking.
+*/
+.sunglass_bridge {
+    transform-origin: 40% 16%; /* aligns bridge with lens centers used elsewhere (16% top row), ~40% mid X */
+    transform: translate(var(--sunglass_bridge-tx1), var(--sunglass_bridge-ty1))
+               rotate(var(--sunglass_bridge-rot1))
+               scale(var(--sunglass_bridge-sx1), var(--sunglass_bridge-sy1))
+               translate(var(--sunglass_bridge-tx2), var(--sunglass_bridge-ty2))
+               rotate(var(--sunglass_bridge-rot2))
+               scale(var(--sunglass_bridge-sx2), var(--sunglass_bridge-sy2));
+    will-change: transform, opacity, filter;
+    opacity: calc(var(--sunglass_bridge-op1));
+    /* subtle blur + a small drop-shadow used as an inner-edge/edge-shadow cue; shadow opacity is driven by --sunglass_bridge-op2 */
+    filter: blur(var(--sunglass_bridge-blur1)) drop-shadow(0px 1px 0px rgba(0,0,0,var(--sunglass_bridge-op2)));
+    stroke-width: var(--sunglass_bridge-stroke1);
+    pointer-events: none;
+
+    /* two coordinated animations:
+       - main morph for position/rotation/opacity (synchronized to 3.6s head-turn cycle)
+       - a faster occlusion/shadow micro-animation that emphasizes inner-edge changes during occlusion windows
+       Both durations align to the shared 3.6s cycle so percentage keyframes map to the same moments used elsewhere.
+    */
+    animation-name: sunglass_bridge_morph, sunglass_bridge_occlusion;
+    animation-duration: 3.6s, 3.6s;
+    animation-timing-function: linear, linear;
+    animation-iteration-count: infinite, infinite;
+    animation-direction: normal, normal;
+    animation-fill-mode: both, both;
+}
+
+/* Keyframes: main morph
+   Timeline follows the established face/sunglass schedule:
+    - 0% -> 12% : center -> left-turn (0.9s) ease-out
+    - 12% -> 24%: hold-left
+    - 24% -> 48%: left -> right (1.2s) ease-in-out
+    - 48% -> 60%: hold-right
+    - 60% ->100%: right -> center (0.6s) ease-in
+   Only custom properties are changed here (no transform inside keyframes).
+*/
+@keyframes sunglass_bridge_morph {
+    0% {
+        --sunglass_bridge-tx1: 0px;
+        --sunglass_bridge-ty1: 0px;
+        --sunglass_bridge-rot1: 0deg;
+        --sunglass_bridge-sx1: 1;
+        --sunglass_bridge-sy1: 1;
+        --sunglass_bridge-tx2: 0px;
+        --sunglass_bridge-ty2: 0px;
+        --sunglass_bridge-rot2: 0deg;
+        --sunglass_bridge-sx2: 1;
+        --sunglass_bridge-sy2: 1;
+        --sunglass_bridge-op1: 1;        /* fully visible when centered */
+        --sunglass_bridge-op2: 0;        /* shadow neutral */
+        --sunglass_bridge-blur1: 0px;
+        --sunglass_bridge-blur2: 0px;
+        --sunglass_bridge-stroke1: 0px;
+        --sunglass_bridge-bright1: 1;
+        /* start the first segment with an ease-out-ish feel */
+        animation-timing-function: cubic-bezier(.22,.9,.31,1);
+    }
+
+    /* 12% : left-turn (bridge moves slightly right toward the midline and tilts -6deg).
+       Also subtly reduce opacity to read as partially tucked and boost inner-edge shadow so it reads attached under silhouette.
+    */
+    12% {
+        --sunglass_bridge-tx1: 5px;      /* small rightward slide (toward face midline) */
+        --sunglass_bridge-ty1: 0.6px;
+        --sunglass_bridge-rot1: -6deg;   /* tilt left-turn */
+        --sunglass_bridge-sx1: 0.98;
+        --sunglass_bridge-sy1: 1.02;
+        --sunglass_bridge-op1: 0.95;     /* tiny opacity dip to avoid overlay popping */
+        --sunglass_bridge-op2: 0.30;     /* inner-edge shadow strength increases */
+        --sunglass_bridge-blur1: 0.12px;
+        --sunglass_bridge-blur2: 0.8px;
+        --sunglass_bridge-stroke1: 0px;
+        --sunglass_bridge-bright1: 0.98; /* micro dim as it yaws */
+        /* hold */
+        animation-timing-function: linear;
+    }
+
+    /* 24% : hold-left (small settle / breathing) */
+    24% {
+        --sunglass_bridge-tx1: 5.6px;
+        --sunglass_bridge-ty1: 0.6px;
+        --sunglass_bridge-rot1: -5.5deg;
+        --sunglass_bridge-sx1: 0.975;
+        --sunglass_bridge-sy1: 1.02;
+        --sunglass_bridge-op1: 0.96;
+        --sunglass_bridge-op2: 0.28;
+        --sunglass_bridge-blur1: 0.10px;
+        --sunglass_bridge-blur2: 0.75px;
+        --sunglass_bridge-bright1: 0.99;
+        animation-timing-function: cubic-bezier(.65,0,.35,1); /* ease-in-out into traveling segment */
+    }
+
+    /* 48% : right-turn extreme — bridge shifts left and rotates +6deg to follow perspective.
+       Because contours swap, we drop opacity slightly more to 0.85 and strengthen inner shadow briefly so the bridge reads behind the new silhouette.
+    */
+    48% {
+        --sunglass_bridge-tx1: -8px;     /* shift left when the right side becomes exposed */
+        --sunglass_bridge-ty1: 0.6px;
+        --sunglass_bridge-rot1: 6deg;
+        --sunglass_bridge-sx1: 1.02;
+        --sunglass_bridge-sy1: 0.98;
+        --sunglass_bridge-op1: 0.85;     /* temporary occlusion */
+        --sunglass_bridge-op2: 0.42;     /* stronger inner-edge shadow while occluded */
+        --sunglass_bridge-blur1: 0.18px;
+        --sunglass_bridge-blur2: 1.0px;
+        --sunglass_bridge-bright1: 1.02; /* micro bright when exposed */
+        animation-timing-function: linear; /* hold start */
+    }
+
+    /* 60% : hold-right (settle) */
+    60% {
+        --sunglass_bridge-tx1: -8px;
+        --sunglass_bridge-ty1: 0.6px;
+        --sunglass_bridge-rot1: 5.5deg;
+        --sunglass_bridge-sx1: 1.018;
+        --sunglass_bridge-sy1: 0.985;
+        --sunglass_bridge-op1: 0.88;     /* slightly recovered while held */
+        --sunglass_bridge-op2: 0.36;
+        --sunglass_bridge-blur1: 0.12px;
+        --sunglass_bridge-blur2: 0.9px;
+        --sunglass_bridge-bright1: 1.015;
+        animation-timing-function: cubic-bezier(.42,0,1,1); /* ease-in return */
+    }
+
+    /* 100% : return to center */
+    100% {
+        --sunglass_bridge-tx1: 0px;
+        --sunglass_bridge-ty1: 0px;
+        --sunglass_bridge-rot1: 0deg;
+        --sunglass_bridge-sx1: 1;
+        --sunglass_bridge-sy1: 1;
+        --sunglass_bridge-tx2: 0px;
+        --sunglass_bridge-ty2: 0px;
+        --sunglass_bridge-rot2: 0deg;
+        --sunglass_bridge-sx2: 1;
+        --sunglass_bridge-sy2: 1;
+        --sunglass_bridge-op1: 1;
+        --sunglass_bridge-op2: 0;
+        --sunglass_bridge-blur1: 0px;
+        --sunglass_bridge-blur2: 0px;
+        --sunglass_bridge-stroke1: 0px;
+        --sunglass_bridge-bright1: 1;
+    }
+}
+
+/* Occlusion / inner-shadow micro-animation:
+   - Runs alongside the main morph and provides quick, snappy shadow/edge changes to emphasize
+     the bridge reading as going behind or in front of contours. Timings are mapped to the same 3.6s
+     so moments (12% / 48%) align with contour visibility.
+   - Only visual lanes are modified here (no transforms).
+*/
+@keyframes sunglass_bridge_occlusion {
+    0% {
+        --sunglass_bridge-op2: 0;
+        --sunglass_bridge-blur2: 0px;
+        /* a tiny micro-offset to avoid perfectly static edges */
+        --sunglass_bridge-tx2: 0px;
+        --sunglass_bridge-ty2: 0px;
+        animation-timing-function: cubic-bezier(.22,.9,.31,1);
+    }
+
+    /* quick micro-shadow as head starts to turn left (12% window) */
+    10% {
+        --sunglass_bridge-op2: 0.18;
+        --sunglass_bridge-blur2: 0.45px;
+        --sunglass_bridge-tx2: 0.2px;
+        --sunglass_bridge-ty2: 0.1px;
+    }
+    12% {
+        --sunglass_bridge-op2: 0.30;  /* stronger inner-edge during occlusion */
+        --sunglass_bridge-blur2: 0.85px;
+        --sunglass_bridge-tx2: 0.3px;
+        --sunglass_bridge-ty2: 0.2px;
+        animation-timing-function: linear;
+    }
+
+    /* return shadow to a softer value while holding left */
+    24% {
+        --sunglass_bridge-op2: 0.22;
+        --sunglass_bridge-blur2: 0.72px;
+        --sunglass_bridge-tx2: 0.22px;
+        --sunglass_bridge-ty2: 0.14px;
+        animation-timing-function: cubic-bezier(.65,0,.35,1);
+    }
+
+    /* micro-shift toward the other occlusion window before right-turn (fast settle) */
+    44% {
+        --sunglass_bridge-op2: 0.10;
+        --sunglass_bridge-blur2: 0.4px;
+        --sunglass_bridge-tx2: -0.25px;
+        --sunglass_bridge-ty2: 0.12px;
+    }
+
+    /* peak occlusion/shadow when contours swap around 48% */
+    48% {
+        --sunglass_bridge-op2: 0.42;
+        --sunglass_bridge-blur2: 1.0px;
+        --sunglass_bridge-tx2: -0.4px;
+        --sunglass_bridge-ty2: 0.18px;
+        animation-timing-function: linear;
+    }
+
+    /* soften while held on the right */
+    60% {
+        --sunglass_bridge-op2: 0.30;
+        --sunglass_bridge-blur2: 0.78px;
+        --sunglass_bridge-tx2: -0.32px;
+        --sunglass_bridge-ty2: 0.16px;
+        animation-timing-function: cubic-bezier(.42,0,1,1);
+    }
+
+    /* quick reset near cycle end so the loop feels snappy */
+    96% {
+        --sunglass_bridge-op2: 0.08;
+        --sunglass_bridge-blur2: 0.2px;
+        --sunglass_bridge-tx2: 0px;
+        --sunglass_bridge-ty2: 0px;
+    }
+    100% {
+        --sunglass_bridge-op2: 0;
+        --sunglass_bridge-blur2: 0px;
+        --sunglass_bridge-tx2: 0px;
+        --sunglass_bridge-ty2: 0px;
+    }
+}
+
+/* Coherence notes:
+   - Transform values are small and anchored so the bridge stays visually locked between the lenses.
+   - All keyframes mutate only custom properties (no transform declarations inside keyframes) to avoid collisions with other animations.
+   - The occlusion animation is separate so shadow/edge strength can snap faster than the larger transform motion for a convincing 3D read.
+   - Using a tiny drop-shadow + small blur keeps the inner-edge cue inexpensive; avoid large blur/drop-shadow values to reduce rasterization.
+   - Animation durations and percentages match the existing 3.6s head/sunglass cycles so the bridge stays coherent with lens and contour timing.
+*/
+
+/* mouth animation lanes (declared once so the UA can interpolate numeric/angle/length values).
+   Follows the lane naming convention required by the project.
+*/
+@property --mouth-tx1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --mouth-ty1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --mouth-rot1 { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+@property --mouth-sx1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --mouth-sy1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+
+/* small parallax / micro-offset lane (keeps primary lane clear for main motion) */
+@property --mouth-tx2 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --mouth-ty2 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+
+/* visual lanes */
+@property --mouth-op1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --mouth-blur1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --mouth-stroke1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --mouth-bright1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+
+/* clip lanes used to faux-wrap the mouth against the cheek (animated clip-path inset).
+   This is used to subtly cut the near-edge during extreme yaws so the mouth appears wrapped.
+*/
+@property --mouth-clipL { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --mouth-clipR { syntax: "<length>"; initial-value: 0px; inherits: true; }
+
+/* Composer rule for the mouth.
+   - transform-origin chosen from the SVG coordinates (mouth ~ x:27 y:40 in a 82x82 viewBox -> ~33% 49%).
+   - All transforms are composed from lanes (no 'transform' inside keyframes per project constraint).
+   - clip-path uses inset() with lanes to implement the small occlusion mask; inset() works on inline SVG in modern UAs.
+   - A small brightness lane is applied via CSS filter to emulate slight tonality shifts when the mouth rotates toward/away.
+*/
+.mouth {
+    transform-origin: 34% 49%;
+    transform: translate(var(--mouth-tx1), var(--mouth-ty1))
+               rotate(var(--mouth-rot1))
+               scale(var(--mouth-sx1), var(--mouth-sy1))
+               translate(var(--mouth-tx2), var(--mouth-ty2));
+    will-change: transform, filter, opacity, clip-path;
+    opacity: calc(var(--mouth-op1));
+    filter: blur(var(--mouth-blur1)) brightness(var(--mouth-bright1));
+    stroke-width: var(--mouth-stroke1);
+    pointer-events: none;
+
+    /* clip-path: inset(top right bottom left) - we only animate left / right insets to slice edges.
+       Using px lengths keeps the cut local and stable across scale because the SVG is small and anchored.
+    */
+    clip-path: inset(0 var(--mouth-clipR) 0 var(--mouth-clipL));
+
+    /* Two coordinated animations:
+       - mouth_morph: main parallax / scale / yaw lanes (keeps in sync with other 3.6s cycles)
+       - mouth_occlusion: a faster, snappy mask/opacity micro-cycle that cuts appropriate edge when mouth tucks
+       Both run continuously and are self-contained so the mouth animates on page load.
+    */
+    animation-name: mouth_morph, mouth_occlusion;
+    animation-duration: 3.6s, 3.6s; /* main cycle aligns with other 3.6s elements for coherence */
+    animation-timing-function: linear, linear;
+    animation-iteration-count: infinite, infinite;
+    animation-direction: normal, normal;
+    animation-fill-mode: both, both;
+}
+
+/* Keyframes for main mouth morph (composed lanes only).
+   Timeline uses the requested anchor percentages so the mouth movement reads with the head/sunglass timing:
+     - 0%  : neutral center
+     - 12% : left-turn (mouth shifts right 6px, foreshortens via scaleX)
+     - 24% : hold-left
+     - 48% : right-turn (mouth shifts left 8px, scaleX slightly different, opposite side shortened)
+     - 60% : hold-right
+     - 100%: return to neutral center
+   We keep the motion subtle — path 'd' is not changed in CSS; foreshortening is simulated with non-uniform scale + clip.
+*/
+@keyframes mouth_morph {
+    /* neutral */
+    0% {
+        --mouth-tx1: 0px;
+        --mouth-ty1: 0px;
+        --mouth-rot1: 0deg;
+        --mouth-sx1: 1;
+        --mouth-sy1: 1;
+        --mouth-tx2: 0px;
+        --mouth-ty2: 0px;
+        --mouth-op1: 1;
+        --mouth-blur1: 0px;
+        --mouth-stroke1: 0px;
+        --mouth-bright1: 1;
+        /* first move uses a snappy ease-in-out so the small expression change feels lively */
+        animation-timing-function: cubic-bezier(.42,0,.58,1);
+    }
+
+    /* left-turn (as specified: mouth shifts right to follow jaw) */
+    12% {
+        --mouth-tx1: 6px;          /* positive -> moves right on the face */
+        --mouth-ty1: 0.4px;        /* tiny vertical offset for depth */
+        --mouth-rot1: -0.8deg;     /* micro tilt to sell yaw */
+        --mouth-sx1: 0.90;         /* foreshortened horizontally */
+        --mouth-sy1: 1.02;         /* slight vertical compensation */
+        --mouth-tx2: -0.6px;       /* tiny internal parallax */
+        --mouth-ty2: 0.2px;
+        --mouth-op1: 1;
+        --mouth-blur1: 0px;
+        --mouth-stroke1: 0px;
+        --mouth-bright1: 0.98;     /* micro dim as highlight shifts */
+        /* hold the values for 12% -> 24% (use linear hold to avoid micro-jitter) */
+        animation-timing-function: linear;
+    }
+
+    /* hold-left (very subtle breathing) */
+    24% {
+        --mouth-tx1: 6.2px;
+        --mouth-ty1: 0.45px;
+        --mouth-rot1: -0.8deg;
+        --mouth-sx1: 0.905;
+        --mouth-sy1: 1.02;
+        --mouth-tx2: -0.55px;
+        --mouth-ty2: 0.25px;
+        --mouth-op1: 1;
+        --mouth-bright1: 0.99;
+        animation-timing-function: cubic-bezier(.65,0,.35,1); /* ease-in-out into traveling segment */
+    }
+
+    /* right-turn (opposite foreshortening: mouth shifts left and shortens the other side) */
+    48% {
+        --mouth-tx1: -8px;         /* moves left */
+        --mouth-ty1: 0.45px;
+        --mouth-rot1: 0.9deg;
+        --mouth-sx1: 0.88;         /* slightly narrower when receding on the other side */
+        --mouth-sy1: 1.03;
+        --mouth-tx2: 0.9px;        /* opposite micro parallax */
+        --mouth-ty2: 0.15px;
+        --mouth-op1: 1;
+        --mouth-blur1: 0px;
+        --mouth-stroke1: 0px;
+        --mouth-bright1: 1.02;     /* slight brighten when facing viewer */
+        animation-timing-function: linear;
+    }
+
+    /* hold-right */
+    60% {
+        --mouth-tx1: -7.6px;
+        --mouth-ty1: 0.48px;
+        --mouth-rot1: 0.85deg;
+        --mouth-sx1: 0.885;
+        --mouth-sy1: 1.03;
+        --mouth-tx2: 0.85px;
+        --mouth-ty2: 0.18px;
+        --mouth-op1: 1;
+        --mouth-bright1: 1.02;
+        animation-timing-function: cubic-bezier(.42,0,1,1); /* gentle ease-in for return */
+    }
+
+    /* back to neutral */
+    100% {
+        --mouth-tx1: 0px;
+        --mouth-ty1: 0px;
+        --mouth-rot1: 0deg;
+        --mouth-sx1: 1;
+        --mouth-sy1: 1;
+        --mouth-tx2: 0px;
+        --mouth-ty2: 0px;
+        --mouth-op1: 1;
+        --mouth-blur1: 0px;
+        --mouth-stroke1: 0px;
+        --mouth-bright1: 1;
+    }
+}
+
+/* Occlusion micro-animation: controls the clipping inset (left/right) so the mouth appears wrapped when the head yaws.
+   This runs alongside the main morph and contains faster, snappy segments that align to the same 3.6s timeline:
+     - quick increase of left-clip around the left-turn window (12%),
+     - quick increase of right-clip around the right-turn window (48%),
+     - resets elsewhere.
+   Only clip lanes and a tiny opacity nudge are changed here (no transforms).
+*/
+@keyframes mouth_occlusion {
+    0% {
+        --mouth-clipL: 0px;
+        --mouth-clipR: 0px;
+        --mouth-op1: 1;
+        /* fast initial settle for micro-shadow */
+        animation-timing-function: cubic-bezier(.22,.9,.31,1);
+    }
+
+    /* approach left-turn: cut the left edge slightly so the mouth looks tucked */
+    10% {
+        --mouth-clipL: 2.0px;
+        --mouth-clipR: 0px;
+        --mouth-op1: 0.995; /* tiny occlusion dim */
+    }
+    12% {
+        --mouth-clipL: 3.0px; /* peak clip while left-turn holds */
+        --mouth-clipR: 0px;
+        --mouth-op1: 0.99;
+        animation-timing-function: linear;
+    }
+
+    /* hold-left -> soften mask slightly while held */
+    24% {
+        --mouth-clipL: 2.2px;
+        --mouth-clipR: 0px;
+        --mouth-op1: 0.995;
+        animation-timing-function: cubic-bezier(.65,0,.35,1);
+    }
+
+    /* transition toward right-turn: reset left clip and prepare right clip */
+    44% {
+        --mouth-clipL: 0.6px;
+        --mouth-clipR: 0px;
+        --mouth-op1: 1;
+    }
+
+    /* right-turn occlusion peak */
+    48% {
+        --mouth-clipL: 0px;
+        --mouth-clipR: 3.2px; /* cut right edge so mouth appears wrapped behind cheek */
+        --mouth-op1: 0.99;
+        animation-timing-function: linear;
+    }
+
+    /* hold-right with slightly softer cut */
+    60% {
+        --mouth-clipL: 0px;
+        --mouth-clipR: 2.4px;
+        --mouth-op1: 0.995;
+        animation-timing-function: cubic-bezier(.42,0,1,1);
+    }
+
+    /* quick reset so the loop feels snappy */
+    96% {
+        --mouth-clipL: 0.4px;
+        --mouth-clipR: 0.4px;
+        --mouth-op1: 1;
+    }
+
+    100% {
+        --mouth-clipL: 0px;
+        --mouth-clipR: 0px;
+        --mouth-op1: 1;
+    }
+}
+
+/* Coherence notes:
+   - The mouth animation duration uses the same 3.6s cycle as the other elements so turns stay visually coherent.
+     The mouth's lanes are tuned to move more snappily within their segments (ease-in-out on short windows) to read as an expressive micro-change.
+   - We do not alter the path 'd' (not supported in CSS broadly). Non-uniform scaling (scaleX), micro-rotation and clip-path are combined to convincingly suggest foreshortening and edge occlusion.
+   - All keyframes mutate only custom properties (no 'transform' inside @keyframes) to avoid collisions with other animated layers.
+   - clip-path uses inset() with small px values to give a local mask that scales well at the SVG size shown; this avoids adding new SVG markup.
+   - pointer-events: none and small blur/stroke defaults keep the mouth animation cheap and non-blocking.
+*/
+
+/* shading_overlay animation lanes - declared once so the UA can interpolate smoothly.
+   Lanes follow the required naming convention. We also expose a small set of gradient-specific
+   lanes (gcx/gcy) to nudge the overlay's specular/soft-shadow center without touching the path 'd'.
+*/
+@property --shading_overlay-tx1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --shading_overlay-ty1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --shading_overlay-rot1 { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+@property --shading_overlay-sx1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --shading_overlay-sy1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+
+/* secondary micro lanes (keeps main lanes separate) */
+@property --shading_overlay-tx2 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --shading_overlay-ty2 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --shading_overlay-rot2 { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+@property --shading_overlay-sx2 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --shading_overlay-sy2 { syntax: "<number>"; initial-value: 1; inherits: true; }
+
+/* visual lanes */
+@property --shading_overlay-op1 { syntax: "<number>"; initial-value: 0.18; inherits: true; }    /* overall overlay opacity */
+@property --shading_overlay-op2 { syntax: "<number>"; initial-value: 0.12; inherits: true; }    /* lower rim shadow strength (used in drop-shadow alpha) */
+@property --shading_overlay-blur1 { syntax: "<length>"; initial-value: 0.35px; inherits: true; } /* slight softening */
+@property --shading_overlay-bright1 { syntax: "<number>"; initial-value: 1; inherits: true; }    /* subtle tint/brightness control */
+@property --shading_overlay-bright2 { syntax: "<number>"; initial-value: 0; inherits: true; }    /* warmth tint factor (0..~0.06) */
+
+/* gradient center lanes to move specular/shadow across the cheek (percentage so it maps to the gradient coordinate system) */
+@property --shading_overlay-gcx { syntax: "<percentage>"; initial-value: 50%; inherits: true; }
+@property --shading_overlay-gcy { syntax: "<percentage>"; initial-value: 52%; inherits: true; }
+
+/* Composer: apply the lanes to the rendered overlay.
+   - transform composed here (never inside @keyframes).
+   - transform-origin chosen to sit near the face center slightly above midline so horizontal movement reads as a sweep across cheek.
+   - fill-opacity & filter are driven by lanes; drop-shadow uses the op2 lane for a deeper lower shadow when head yaws.
+   - pointer-events none keeps the overlay decorative and non-blocking.
+*/
+.shading_overlay {
+    transform-origin: 50% 46%; /* anchored slightly above geometric center to align with cheek/head lighting */
+    transform: translate(var(--shading_overlay-tx1), var(--shading_overlay-ty1))
+               rotate(var(--shading_overlay-rot1))
+               scale(var(--shading_overlay-sx1), var(--shading_overlay-sy1))
+               translate(var(--shading_overlay-tx2), var(--shading_overlay-ty2));
+    will-change: transform, filter, opacity;
+    /* primary visual controls */
+    fill-opacity: calc(var(--shading_overlay-op1));
+    /* slight blur + drop-shadow that uses a lane-driven alpha so the lower shadow deepens subtly when turning */
+    filter: blur(var(--shading_overlay-blur1)) drop-shadow(0 3px 2px rgba(0,0,0,var(--shading_overlay-op2)))
+            /* tinting via micro-brightness + warm shift (uses small amounts to stay subtle) */
+            saturate(calc(1 + var(--shading_overlay-bright2))) brightness(var(--shading_overlay-bright1));
+    pointer-events: none;
+
+    /* two coordinated animations:
+       - main morph moves gradient center and opacity/soft-shadow for the 3.6s head-turn cycle
+       - tone micro-animation nudges a tiny warm tint factor so left-turn reads slightly warmer per design
+       Both durations are aligned to the existing 3.6s cycle so the overlay stays coherent with face_base and sunglasses.
+    */
+    animation-name: shading_overlay_morph, shading_overlay_tone;
+    animation-duration: 3.6s, 3.6s;
+    animation-timing-function: linear, linear;
+    animation-iteration-count: infinite, infinite;
+    animation-direction: normal, normal;
+    animation-fill-mode: both, both;
+}
+
+/* Try to nudge the gradient center on the (likely) radial/linear gradient used by this overlay.
+   Many UAs accept 'cx'/'cy' on gradients via CSS; this is a best-effort hint so the specular moves with our lanes.
+   If the renderer ignores these, the visual read will still be correct thanks to the transform + fill-opacity changes above.
+   We assume the SVG's next overlay gradient is paint2_radial (common generated id pattern). Adjust if different.
+*/
+#paint2_radial {
+    cx: var(--shading_overlay-gcx);
+    cy: var(--shading_overlay-gcy);
+    /* tiny gradientTransform scale to emphasize the subtle curvature change; driven by brightness lane for micro-response */
+    gradientTransform: scale(calc(1 + (var(--shading_overlay-bright2) * 0.02)));
+    pointer-events: none;
+}
+
+/* Keyframes: main morph - drives gradient center (gcx), slight horizontal slide (tx1),
+   overlay opacity (op1) and lower rim shadow strength (op2) to sell roundness as the head yaws.
+   Timeline matches the site's 3.6s cycle: 0% center, 12% left, 24% hold-left, 48% right, 60% hold-right, 100% center.
+   Only custom properties are mutated here (no transform inside keyframes).
+*/
+@keyframes shading_overlay_morph {
+    0% {
+        --shading_overlay-tx1: 0px;
+        --shading_overlay-ty1: 0px;
+        --shading_overlay-rot1: 0deg;
+        --shading_overlay-sx1: 1;
+        --shading_overlay-sy1: 1;
+
+        --shading_overlay-gcx: 50%;
+        --shading_overlay-gcy: 52%;
+        --shading_overlay-op1: 0.18;   /* center subtle overlay */
+        --shading_overlay-op2: 0.12;   /* soft lower shadow */
+        --shading_overlay-blur1: 0.35px;
+        --shading_overlay-bright1: 1;
+        /* first segment uses an ease-out-ish feel so the sweep reads natural */
+        animation-timing-function: cubic-bezier(.22,.9,.31,1);
+    }
+
+    /* 12% : left-turn - overlay center shifts left, opacity slightly increases and warm tint will be nudged by the tone animation */
+    12% {
+        --shading_overlay-tx1: -1.8px;      /* micro horizontal sweep left */
+        --shading_overlay-ty1: 0.45px;
+        --shading_overlay-rot1: -0.3deg;
+        --shading_overlay-sx1: 1.002;
+        --shading_overlay-sy1: 0.998;
+
+        --shading_overlay-gcx: 43%;
+        --shading_overlay-gcy: 51.5%;
+        --shading_overlay-op1: 0.20;        /* slightly stronger rim */
+        --shading_overlay-op2: 0.16;        /* deepen lower rim to sell roundness */
+        --shading_overlay-blur1: 0.42px;
+        --shading_overlay-bright1: 1.02;    /* tiny brighten as specular shifts */
+        animation-timing-function: linear;  /* hold */
+    }
+
+    /* 24% : hold-left */
+    24% {
+        --shading_overlay-tx1: -1.9px;
+        --shading_overlay-ty1: 0.48px;
+        --shading_overlay-rot1: -0.28deg;
+        --shading_overlay-sx1: 1.004;
+        --shading_overlay-sy1: 0.997;
+
+        --shading_overlay-gcx: 43%;
+        --shading_overlay-gcy: 51.5%;
+        --shading_overlay-op1: 0.20;
+        --shading_overlay-op2: 0.15;
+        --shading_overlay-blur1: 0.40px;
+        --shading_overlay-bright1: 1.015;
+        /* prepare for a smooth travel to the right-turn extreme */
+        animation-timing-function: cubic-bezier(.65,0,.35,1);
+    }
+
+    /* 48% : right-turn extreme - overlay center moves right, keep opacity elevated, lower rim deepens similarly */
+    48% {
+        --shading_overlay-tx1: 1.8px;
+        --shading_overlay-ty1: 0.45px;
+        --shading_overlay-rot1: 0.32deg;
+        --shading_overlay-sx1: 1.001;
+        --shading_overlay-sy1: 0.999;
+
+        --shading_overlay-gcx: 57%;
+        --shading_overlay-gcy: 52.5%;
+        --shading_overlay-op1: 0.20;
+        --shading_overlay-op2: 0.16;
+        --shading_overlay-blur1: 0.40px;
+        --shading_overlay-bright1: 0.98; /* tiny dim as the highlight shifts away */
+        animation-timing-function: linear;
+    }
+
+    /* 60% : hold-right */
+    60% {
+        --shading_overlay-tx1: 1.9px;
+        --shading_overlay-ty1: 0.48px;
+        --shading_overlay-rot1: 0.30deg;
+        --shading_overlay-sx1: 1.002;
+        --shading_overlay-sy1: 0.998;
+
+        --shading_overlay-gcx: 57%;
+        --shading_overlay-gcy: 52.5%;
+        --shading_overlay-op1: 0.20;
+        --shading_overlay-op2: 0.14;
+        --shading_overlay-blur1: 0.38px;
+        --shading_overlay-bright1: 0.985;
+        /* final return uses an ease-in to settle back to center */
+        animation-timing-function: cubic-bezier(.42,0,1,1);
+    }
+
+    /* 100% : return to neutral center */
+    100% {
+        --shading_overlay-tx1: 0px;
+        --shading_overlay-ty1: 0px;
+        --shading_overlay-rot1: 0deg;
+        --shading_overlay-sx1: 1;
+        --shading_overlay-sy1: 1;
+
+        --shading_overlay-gcx: 50%;
+        --shading_overlay-gcy: 52%;
+        --shading_overlay-op1: 0.18;
+        --shading_overlay-op2: 0.12;
+        --shading_overlay-blur1: 0.35px;
+        --shading_overlay-bright1: 1;
+    }
+}
+
+/* Tone micro-animation:
+   - Runs concurrently with the main morph and nudges a tiny warmth factor (bright2) so left-turn reads slightly warmer per plan.
+   - Uses short, subtle shifts to avoid any banding while still delivering the requested tint change.
+*/
+@keyframes shading_overlay_tone {
+    0% {
+        --shading_overlay-bright2: 0; /* neutral */
+        animation-timing-function: cubic-bezier(.22,.9,.31,1);
+    }
+
+    12% {
+        --shading_overlay-bright2: 0.045; /* small warm bump on left-turn */
+        animation-timing-function: linear;
+    }
+
+    24% {
+        --shading_overlay-bright2: 0.035; /* hold while left is held */
+        animation-timing-function: cubic-bezier(.65,0,.35,1);
+    }
+
+    48% {
+        --shading_overlay-bright2: 0.01;  /* cooler when right faces out */
+        animation-timing-function: linear;
+    }
+
+    60% {
+        --shading_overlay-bright2: 0.012; /* tiny settle */
+        animation-timing-function: cubic-bezier(.42,0,1,1);
+    }
+
+    100% {
+        --shading_overlay-bright2: 0;     /* back to neutral */
+    }
+}
+
+/* Coherence notes:
+   - Durations (3.6s) and percentage timing match the other head / sunglass cycles so the shading sweep reads with the yaw.
+   - Keyframes never set 'transform' directly — only custom properties are changed so there are no transform collisions with other animated layers.
+   - We attempt to animate the overlay's gradient center via #paint2_radial.cx/cy; if the UA ignores these presentation properties, the composition still produces the intended effect via the overlay's transform, opacity and filter lanes.
+   - All changes are intentionally tiny: the shading overlay should be subtle and cheap to render (small blurs, micro-translations). Pointer-events are suppressed because this is decorative.
+*/
+
+/* Coordinator lanes for .animation_timing_and_looping
+   - Declared once so the UA can interpolate numeric/angle/length values.
+   - These lanes are composed in the .animation_timing_and_looping composer rule (no 'transform' inside keyframes).
+   - Inherits: true so this coordinator can be attached to an SVG/group and pass subtle timing/stagger vars to descendants.
+*/
+@property --animation_timing_and_looping-tx1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --animation_timing_and_looping-ty1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --animation_timing_and_looping-rot1 { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+@property --animation_timing_and_looping-sx1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --animation_timing_and_looping-sy1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+
+/* secondary micro lanes (keeps main lane clean for the primary yaw) */
+@property --animation_timing_and_looping-tx2 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --animation_timing_and_looping-ty2 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --animation_timing_and_looping-rot2 { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+
+/* visual lanes for tiny global occlusion/softening that helps elements read together */
+@property --animation_timing_and_looping-op1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+@property --animation_timing_and_looping-op2 { syntax: "<number>"; initial-value: 0; inherits: true; }
+@property --animation_timing_and_looping-blur1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --animation_timing_and_looping-stroke1 { syntax: "<length>"; initial-value: 0px; inherits: true; }
+@property --animation_timing_and_looping-bright1 { syntax: "<number>"; initial-value: 1; inherits: true; }
+
+/* micro-stagger variables (static values inherited by children). These provide the requested
+   10–30ms offsets so related elements don't snap exactly at the same instant.
+   Adjusting these on the coordinator will shift all related element delays.
+*/
+@property --animation_timing_and_looping-stagger-sunglass-left { syntax: "<length>"; initial-value: 10ms; inherits: true; }
+@property --animation_timing_and_looping-stagger-sunglass-right { syntax: "<length>"; initial-value: 18ms; inherits: true; }
+@property --animation_timing_and_looping-stagger-bridge { syntax: "<length>"; initial-value: 22ms; inherits: true; }
+@property --animation_timing_and_looping-stagger-mouth { syntax: "<length>"; initial-value: 26ms; inherits: true; }
+@property --animation_timing_and_looping-stagger-contour-left { syntax: "<length>"; initial-value: 14ms; inherits: true; }
+@property --animation_timing_and_looping-stagger-contour-right { syntax: "<length>"; initial-value: 20ms; inherits: true; }
+@property --animation_timing_and_looping-stagger-shading { syntax: "<length>"; initial-value: 12ms; inherits: true; }
+
+/* Composer: apply the lanes to the coordinator element (attach this class to the outer svg or a wrapper group).
+   - transform-origin placed near the face center (slightly above midline) so tiny translator/rotation feels natural.
+   - transform composed here. Keyframes only change the custom properties above (no transform inside keyframes).
+   - The coordinator applies small global motion; most heavy-lifting remains on element-specific animations already present.
+*/
+.animation_timing_and_looping {
+    transform-origin: 50% 46%;
+    transform: translate(var(--animation_timing_and_looping-tx1), var(--animation_timing_and_looping-ty1))
+               rotate(var(--animation_timing_and_looping-rot1))
+               scale(var(--animation_timing_and_looping-sx1), var(--animation_timing_and_looping-sy1))
+               translate(var(--animation_timing_and_looping-tx2), var(--animation_timing_and_looping-ty2))
+               rotate(var(--animation_timing_and_looping-rot2));
+    will-change: transform, filter, opacity;
+
+    /* small global opacity/blur lanes available for coordinated occlusion cues */
+    opacity: calc(var(--animation_timing_and_looping-op1));
+    filter: blur(var(--animation_timing_and_looping-blur1));
+
+    /* expose the stagger amounts to descendants via inherited custom properties (declared above).
+       Start the coordinator animation immediately on load; duration matches the design (3.6s loop).
+    */
+    animation-name: animation_timing_and_looping_morph;
+    animation-duration: 3.6s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+    animation-fill-mode: both;
+    pointer-events: none; /* decorative coordinator should not intercept pointer events */
+}
+
+/* Keyframes: primary coordinator morph
+   - Percentages match the global plan:
+       0% -> 12% : center -> left (0.9s) ease-out
+       12% -> 24%: hold-left (0.45s)
+       24% -> 48%: left -> right (1.2s) ease-in-out
+       48% -> 60%: hold-right (0.45s)
+       60% ->100%: right -> center (0.6s) ease-in
+   - Only custom properties (lanes) are changed; transforms are composed in the composer rule above.
+   - Values are intentionally tiny: coordinator nudges to unify phase/easing across element-specific animations without overpowering them.
+*/
+@keyframes animation_timing_and_looping_morph {
+    0% {
+        --animation_timing_and_looping-tx1: 0px;
+        --animation_timing_and_looping-ty1: 0px;
+        --animation_timing_and_looping-rot1: 0deg;
+        --animation_timing_and_looping-sx1: 1;
+        --animation_timing_and_looping-sy1: 1;
+
+        --animation_timing_and_looping-tx2: 0px;
+        --animation_timing_and_looping-ty2: 0px;
+        --animation_timing_and_looping-rot2: 0deg;
+
+        --animation_timing_and_looping-op1: 1;
+        --animation_timing_and_looping-op2: 0;
+        --animation_timing_and_looping-blur1: 0px;
+        --animation_timing_and_looping-stroke1: 0px;
+        --animation_timing_and_looping-bright1: 1;
+
+        /* easing for the first segment */
+        animation-timing-function: cubic-bezier(.22,.9,.31,1);
+    }
+
+    /* 12% : subtle yaw toward left (coordinator nudges everyone slightly leftward, matching element-specific lanes) */
+    12% {
+        --animation_timing_and_looping-tx1: -1.4px;
+        --animation_timing_and_looping-ty1: 0.6px;
+        --animation_timing_and_looping-rot1: -0.7deg;
+        --animation_timing_and_looping-sx1: 0.995;
+        --animation_timing_and_looping-sy1: 1.005;
+
+        --animation_timing_and_looping-tx2: -0.4px;
+        --animation_timing_and_looping-ty2: 0.2px;
+        --animation_timing_and_looping-rot2: -0.2deg;
+
+        --animation_timing_and_looping-op1: 0.995;
+        --animation_timing_and_looping-op2: 0.02;
+        --animation_timing_and_looping-blur1: 0.08px;
+        --animation_timing_and_looping-bright1: 1.02;
+
+        /* hold segment should feel natural */
+        animation-timing-function: linear;
+    }
+
+    /* 24% : hold-left with a very small breathing wobble baked into the coordinator lanes */
+    24% {
+        --animation_timing_and_looping-tx1: -1.55px;
+        --animation_timing_and_looping-ty1: 0.62px;
+        --animation_timing_and_looping-rot1: -0.68deg;
+        --animation_timing_and_looping-sx1: 0.994;
+        --animation_timing_and_looping-sy1: 1.006;
+
+        --animation_timing_and_looping-tx2: -0.38px;
+        --animation_timing_and_looping-ty2: 0.22px;
+        --animation_timing_and_looping-rot2: -0.18deg;
+
+        --animation_timing_and_looping-op1: 0.995;
+        --animation_timing_and_looping-op2: 0.03;
+        --animation_timing_and_looping-blur1: 0.085px;
+        --animation_timing_and_looping-bright1: 1.018;
+
+        animation-timing-function: cubic-bezier(.65,0,.35,1); /* ease-in-out into the traveling segment */
+    }
+
+    /* 48% : right-turn extreme — invert the micro-yaw so elements read as having passed through center */
+    48% {
+        --animation_timing_and_looping-tx1: 1.45px;
+        --animation_timing_and_looping-ty1: 0.6px;
+        --animation_timing_and_looping-rot1: 0.7deg;
+        --animation_timing_and_looping-sx1: 0.996;
+        --animation_timing_and_looping-sy1: 1.004;
+
+        --animation_timing_and_looping-tx2: 0.45px;
+        --animation_timing_and_looping-ty2: 0.18px;
+        --animation_timing_and_looping-rot2: 0.2deg;
+
+        --animation_timing_and_looping-op1: 0.995;
+        --animation_timing_and_looping-op2: 0.02;
+        --animation_timing_and_looping-blur1: 0.09px;
+        --animation_timing_and_looping-bright1: 0.98;
+
+        animation-timing-function: linear;
+    }
+
+    /* 60% : hold-right (pause window) — subtle settle so scene feels organic */
+    60% {
+        --animation_timing_and_looping-tx1: 1.55px;
+        --animation_timing_and_looping-ty1: 0.62px;
+        --animation_timing_and_looping-rot1: 0.68deg;
+        --animation_timing_and_looping-sx1: 0.995;
+        --animation_timing_and_looping-sy1: 1.005;
+
+        --animation_timing_and_looping-tx2: 0.4px;
+        --animation_timing_and_looping-ty2: 0.2px;
+        --animation_timing_and_looping-rot2: 0.18deg;
+
+        --animation_timing_and_looping-op1: 0.996;
+        --animation_timing_and_looping-op2: 0.025;
+        --animation_timing_and_looping-blur1: 0.085px;
+        --animation_timing_and_looping-bright1: 0.985;
+
+        animation-timing-function: cubic-bezier(.42,0,1,1); /* ease-in to return */
+    }
+
+    /* 100% : return to neutral center */
+    100% {
+        --animation_timing_and_looping-tx1: 0px;
+        --animation_timing_and_looping-ty1: 0px;
+        --animation_timing_and_looping-rot1: 0deg;
+        --animation_timing_and_looping-sx1: 1;
+        --animation_timing_and_looping-sy1: 1;
+
+        --animation_timing_and_looping-tx2: 0px;
+        --animation_timing_and_looping-ty2: 0px;
+        --animation_timing_and_looping-rot2: 0deg;
+
+        --animation_timing_and_looping-op1: 1;
+        --animation_timing_and_looping-op2: 0;
+        --animation_timing_and_looping-blur1: 0px;
+        --animation_timing_and_looping-stroke1: 0px;
+        --animation_timing_and_looping-bright1: 1;
+    }
+}
+
+/* Stagger application: use the inherited stagger variables to nudge element-specific animation-delay values.
+   - We set comma-separated delays for elements that run multiple animations so both (or all) animation layers
+     get the same micro-offset, keeping their internal timing relative to each other.
+   - These rules do not replace existing animation definitions; they only add the requested micro-delays.
+   - Using small ms values keeps everything synchronous while avoiding a mechanical 'snap'.
+*/
+
+/* left lens (single main animation) */
+.sunglass_left {
+    animation-delay: var(--animation_timing_and_looping-stagger-sunglass-left);
+}
+
+/* highlight path for left lens (this selector matches the structure used in the provided SVG).
+   It runs two animations there; we provide two comma-separated delays (main, highlight micro).
+*/
+svg > path.sunglass_left:nth-of-type(5) {
+    animation-delay: var(--animation_timing_and_looping-stagger-sunglass-left),
+                     calc(var(--animation_timing_and_looping-stagger-sunglass-left) + 8ms);
+}
+
+/* right lens runs two animations (morph + highlight) — give both the same base stagger */
+.sunglass_right {
+    animation-delay: var(--animation_timing_and_looping-stagger-sunglass-right),
+                     calc(var(--animation_timing_and_looping-stagger-sunglass-right) + 8ms);
+}
+
+/* bridge has two coordinated animations (morph + occlusion) */
+.sunglass_bridge {
+    animation-delay: var(--animation_timing_and_looping-stagger-bridge),
+                     calc(var(--animation_timing_and_looping-stagger-bridge) + 6ms);
+}
+
+/* mouth has two animations (morph + occlusion) */
+.mouth {
+    animation-delay: var(--animation_timing_and_looping-stagger-mouth),
+                     calc(var(--animation_timing_and_looping-stagger-mouth) + 6ms);
+}
+
+/* contours (single-animation elements) */
+.head_contour_left {
+    animation-delay: var(--animation_timing_and_looping-stagger-contour-left);
+}
+.head_contour_right {
+    animation-delay: var(--animation_timing_and_looping-stagger-contour-right);
+}
+
+/* shading overlay runs two animations (morph + tone) so we provide two delays */
+.shading_overlay {
+    animation-delay: var(--animation_timing_and_looping-stagger-shading),
+                     calc(var(--animation_timing_and_looping-stagger-shading) + 10ms);
+}
+
+/* Coherence notes:
+   - This coordinator is intentionally subtle: primary element-specific keyframes (already present in the SVG/CSS)
+     remain the authoritative source of per-element motion. The coordinator nudges the whole scene and exposes
+     consistent micro-staggers so related components animate with small offsets (10–30ms) to feel organic.
+   - All keyframes mutate only custom properties; no 'transform' rules appear inside @keyframes to avoid collisions with other animations.
+   - The coordinator's transform will compose with child transforms (ancestor transform multiplies child transforms), which is intended:
+     small global yaw/translate helps unify per-part motion without changing per-element silhouette timing.
+   - Stagger variables are inherited; attach .animation_timing_and_looping to the outer SVG or an enclosing <g> so all face parts receive the values.
+   - For performance: motions are micro in magnitude, will-change is limited to transform/filter/opacity, and blurs are very small to reduce rasterization overhead.
+*/
+/* CSS code will be added here */
+  </style>
+ </head>
+ <body>
+  <svg fill="none" height="800px" viewbox="0 0 82 82" width="800px" xmlns="http://www.w3.org/2000/svg">
+   <path class="face_base" clip-rule="evenodd" d="M40.8586 0C18.4183 0 0.227539 18.1908 0.227539 40.6301C0.227539 63.0704 18.4183 81.2612 40.8586 81.2612C63.2979 81.2612 81.4887 63.0704 81.4887 40.6301C81.4887 18.1908 63.2979 0 40.8586 0V0Z" fill="url(#paint0_radial)" fill-rule="evenodd" id="target_element_1872254199552">
+   </path>
+   <path class="sunglass_left" clip-rule="evenodd" d="M11.7234 35.7064C22.5206 36.4316 28.2416 25.9462 28.4689 19.842C28.5122 18.0879 31.1755 18.281 30.8587 20.0472C30.2069 26.2057 33.87 36.9103 44.2408 38.2742C57.3141 39.9931 62.8067 25.1486 59.8658 19.4276C58.1248 16.0411 3.4719 12.4182 2.19857 14.4057C-1.72102 20.5219 -1.43235 34.8223 11.7234 35.7064Z" fill="url(#paint1_linear)" fill-rule="evenodd" id="target_element_1872254198192">
+   </path>
+   <path class="mouth" d="M22.9599 42.6751C22.4188 43.179 21.5699 43.1488 21.066 42.6067C20.5621 42.0645 20.5922 41.2167 21.1344 40.7117C22.6622 39.2845 24.6104 38.2113 26.7356 37.8845C28.6094 37.5968 30.6099 37.8885 32.5712 39.019C33.2119 39.3871 33.4322 40.2048 33.0651 40.8455C32.697 41.4852 31.8793 41.7065 31.2386 41.3384C29.8586 40.5428 28.4515 40.3376 27.1349 40.5398C25.5749 40.7791 24.1196 41.5908 22.9599 42.6751V42.6751Z" fill="#2B2A29" id="target_element_1872254571424">
+   </path>
+   <path class="sunglass_right" d="M51.4894 29.3722C51.9823 28.822 52.8281 28.7747 53.3783 29.2666C53.9285 29.7594 53.9758 30.6053 53.4829 31.1554C52.0859 32.7154 50.2412 33.9566 48.1562 34.4685C46.3086 34.9232 44.2879 34.8115 42.2391 33.861C41.5672 33.5513 41.2736 32.7547 41.5833 32.0828C41.8941 31.4099 42.6907 31.1162 43.3626 31.427C44.813 32.0999 46.2301 32.1814 47.5155 31.8655C49.0534 31.4884 50.4313 30.552 51.4894 29.3722V29.3722Z" fill="#444545" id="target_element_1872254569104">
+   </path>
+   <path class="sunglass_left" d="M18.8575 26.2734C19.278 25.6649 20.1118 25.512 20.7203 25.9325C21.3288 26.3529 21.4817 27.1867 21.0612 27.7952C19.8664 29.5171 18.1877 30.9785 16.1811 31.7439C14.4069 32.4218 12.3883 32.5596 10.2328 31.8687C9.52879 31.6424 9.14156 30.888 9.36686 30.184C9.59316 29.4799 10.3475 29.0927 11.0516 29.318C12.5693 29.8048 13.9855 29.7092 15.2266 29.2355C16.7041 28.6712 17.9553 27.5739 18.8575 26.2734Z" fill="#444545" id="target_element_1872254568544">
+   </path>
+   <defs>
+    <radialgradient cx="0" cy="0" gradienttransform="translate(38.3921 23.6091) rotate(180) scale(128.792)" gradientunits="userSpaceOnUse" id="paint0_radial" r="1">
+     <stop stop-color="#FFE28E">
+     </stop>
+     <stop offset="1" stop-color="#F9B86C">
+     </stop>
+    </radialgradient>
+    <lineargradient gradientunits="userSpaceOnUse" id="paint1_linear" x1="25.6668" x2="32.2588" y1="59.1193" y2="9.55575">
+     <stop stop-color="#1E1E20">
+     </stop>
+     <stop offset="1" stop-color="#3B3B3B">
+     </stop>
+    </lineargradient>
+   </defs>
+  </svg>
+ </body>
+</html>

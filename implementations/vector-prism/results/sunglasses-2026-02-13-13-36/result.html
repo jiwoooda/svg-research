@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   SVG Animation
+  </title>
+  <style>
+   /* ==== Houdini @property declarations for face_disk motion lanes (added once) ====
+       These define typed custom properties (lanes) used by the compositor.
+       We declare the common lanes from the project's naming convention and set safe defaults.
+       Only the sx/sy lanes are animated here; others exist so future animations can reuse lanes
+       without causing naming or type conflicts.
+    */
+    @property --face_disk-tx1 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --face_disk-tx2 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --face_disk-ty1 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --face_disk-ty2 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --face_disk-rot1 {
+        syntax: '<angle>';
+        inherits: false;
+        initial-value: 0deg;
+    }
+    @property --face_disk-rot2 {
+        syntax: '<angle>';
+        inherits: false;
+        initial-value: 0deg;
+    }
+    @property --face_disk-sx1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --face_disk-sx2 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --face_disk-sy1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --face_disk-sy2 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --face_disk-op1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --face_disk-op2 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --face_disk-blur1 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --face_disk-blur2 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --face_disk-stroke1 {
+        syntax: '<color>';
+        inherits: false;
+        initial-value: transparent;
+    }
+    @property --face_disk-stroke2 {
+        syntax: '<color>';
+        inherits: false;
+        initial-value: transparent;
+    }
+    @property --face_disk-bright1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 0;
+    }
+    @property --face_disk-bright2 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 0;
+    }
+
+    /* Composer rule for the face disk:
+       - Sets safe defaults for all lanes.
+       - Uses transform-box + transform-origin so scaling is centered on the disk's visual center.
+       - Uses longhand animation properties per requirement.
+       - will-change hints the compositor for smoother animation.
+    */
+    .face_disk {
+        /* use the element's bounding box as transform reference; explicit center fallback below */
+        transform-box: fill-box;
+        transform-origin: 50% 50%; /* primary: center of the face disk bounding box */
+        /* explicit user-coordinate fallback (derived from SVG path center: ~40.8586,40.6301) */
+        /* keeps origin accurate regardless of viewBox scaling */
+        transform-origin: 40.8586px 40.6301px;
+
+        /* default lane values (ensure consistent starting state) */
+        --face_disk-tx1: 0px;
+        --face_disk-ty1: 0px;
+        --face_disk-rot1: 0deg;
+        --face_disk-sx1: 1;
+        --face_disk-sy1: 1;
+        --face_disk-op1: 1;
+        --face_disk-blur1: 0px;
+        --face_disk-stroke1: transparent;
+        --face_disk-bright1: 0;
+
+        /* Compose the transform from lanes. We don't put transform inside keyframes (lane-only there). */
+        transform: translate(var(--face_disk-tx1, 0px), var(--face_disk-ty1, 0px))
+                   rotate(var(--face_disk-rot1, 0deg))
+                   scale(var(--face_disk-sx1, 1), var(--face_disk-sy1, 1));
+
+        /* Performance hint */
+        will-change: transform, --face_disk-sx1, --face_disk-sy1;
+
+        /* Animation (single reactive bounce timed to sunglasses lift) */
+        animation-name: face_disk_bounce_1;
+        animation-duration: 700ms;
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+        animation-delay: 0s;
+        animation-iteration-count: 1;
+        animation-direction: normal;
+        animation-fill-mode: both; /* keep settled state (which matches original) */
+        animation-play-state: running;
+    }
+
+    /* Keyframes animate only the custom numeric lanes (no 'transform' in keyframes) */
+    /* Timeline: 0% -> 45% (peak scale) -> 100% back to 1.00
+       This is a subtle reactive pulse that complements sunglasses motion without colliding.
+    */
+    @keyframes face_disk_bounce_1 {
+        0% {
+            --face_disk-sx1: 1;
+            --face_disk-sy1: 1;
+        }
+        45% {
+            /* slight overshoot */
+            --face_disk-sx1: 1.015;
+            --face_disk-sy1: 1.015;
+        }
+        100% {
+            --face_disk-sx1: 1;
+            --face_disk-sy1: 1;
+        }
+    }
+
+    /* Compact note: This lane-based approach avoids transform collisions with other SVG animations.
+       If sunglasses or other facial features animate translation/rotation, they should use tx*/ty*/rot* lanes
+       so multiple motions compose cleanly in the final transform.
+    */
+
+/* ---- sunglasses_left_lens motion lanes (@property) - declared once ----
+       These typed custom properties are the "lanes" the compositor will animate.
+       They follow the project's naming convention and use safe defaults.
+    */
+    @property --sunglasses_left_lens-tx1 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --sunglasses_left_lens-ty1 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --sunglasses_left_lens-rot1 {
+        syntax: '<angle>';
+        inherits: false;
+        initial-value: 0deg;
+    }
+    @property --sunglasses_left_lens-sx1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --sunglasses_left_lens-sy1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --sunglasses_left_lens-op1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --sunglasses_left_lens-blur1 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --sunglasses_left_lens-stroke1 {
+        syntax: '<color>';
+        inherits: false;
+        initial-value: transparent;
+    }
+    @property --sunglasses_left_lens-bright1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 0;
+    }
+
+    /* ---- Composer rule for the left-lens element ----
+       - Uses transform-box + explicit transform-origin (user-space) so the motion
+         centers correctly regardless of viewBox / scaling.
+       - All transforms are composed from the lanes above; keyframes will modify lanes only.
+       - Animation uses two queued animations (prehug/wiggle -> throw) with longhand properties.
+    */
+    .sunglasses_left_lens {
+        /* use element geometry as a reference for transforms */
+        transform-box: fill-box;
+        transform-origin: 14.14px 25.35px; /* approx center of left lens (derived from path bounds) */
+        /* lane defaults */
+        --sunglasses_left_lens-tx1: 0px;
+        --sunglasses_left_lens-ty1: 0px;
+        --sunglasses_left_lens-rot1: 0deg;
+        --sunglasses_left_lens-sx1: 1;
+        --sunglasses_left_lens-sy1: 1;
+        --sunglasses_left_lens-op1: 1;
+        --sunglasses_left_lens-blur1: 0px;
+        --sunglasses_left_lens-stroke1: transparent;
+        --sunglasses_left_lens-bright1: 0;
+
+        /* Compose the visual transform from lanes (no inline transform animation in keyframes) */
+        transform: translate(var(--sunglasses_left_lens-tx1, 0px), var(--sunglasses_left_lens-ty1, 0px))
+                   rotate(var(--sunglasses_left_lens-rot1, 0deg))
+                   scale(var(--sunglasses_left_lens-sx1, 1), var(--sunglasses_left_lens-sy1, 1));
+
+        will-change: transform, --sunglasses_left_lens-tx1, --sunglasses_left_lens-rot1, --sunglasses_left_lens-sx1, --sunglasses_left_lens-op1;
+
+        /* Two animations: 1) quick pre-wiggle, 2) main lift-and-throw.
+           We use longhand properties and align each animation's index across the longhands.
+           - The throw begins after the wiggle finishes (180ms).
+           - Both use fill-mode: both so the element retains final state of each timeline (throw ends with opacity 0).
+        */
+        animation-name: sunglasses_left_lens_wiggle_1, sunglasses_left_lens_throw_1;
+        animation-duration: 180ms, 600ms;
+        animation-timing-function: ease-out, cubic-bezier(0.22, 1, 0.36, 1);
+        animation-delay: 0s, 180ms;
+        animation-iteration-count: 1, 1;
+        animation-direction: normal, normal;
+        animation-fill-mode: both, both;
+        animation-play-state: running, running;
+    }
+
+    /* ---- Keyframes: pre-wiggle (0 - 180ms) ----
+       Only animates rotation lane to give a small expressive pre-throw twitch.
+       This is intentionally subtle (no translate/scale here) so it composes cleanly.
+    */
+    @keyframes sunglasses_left_lens_wiggle_1 {
+        0% {
+            --sunglasses_left_lens-rot1: 0deg;
+        }
+        55% {
+            /* quick tilt back (-6deg) */
+            --sunglasses_left_lens-rot1: -6deg;
+        }
+        100% {
+            /* end slightly forward so the throw picks up that orientation */
+            --sunglasses_left_lens-rot1: 4deg;
+        }
+    }
+
+    /* ---- Keyframes: main lift-and-throw (starts at 180ms -> ends at 780ms) ----
+       Timeline inside this animation assumes its 0% corresponds to 180ms after page load.
+       We animate translation (tx/ty), rotation (rot), scale (sx/sy), opacity (op),
+       and a small blur lane for any shadow that might be present.
+       Important: no 'transform' is written in these keyframes (lanes only).
+    */
+    @keyframes sunglasses_left_lens_throw_1 {
+        0% {
+            /* pick up where the wiggle left off for a smooth handoff */
+            --sunglasses_left_lens-tx1: 0px;
+            --sunglasses_left_lens-ty1: 0px;
+            --sunglasses_left_lens-rot1: 4deg;     /* continuity from wiggle */
+            --sunglasses_left_lens-sx1: 0.95;
+            --sunglasses_left_lens-sy1: 0.95;
+            --sunglasses_left_lens-op1: 1;
+            --sunglasses_left_lens-blur1: 0px;
+        }
+        60% {
+            /* main travel toward off-canvas with slight overshoot for dynamic motion */
+            --sunglasses_left_lens-tx1: -34px;     /* extra overshoot X */
+            --sunglasses_left_lens-ty1: -92px;     /* extra overshoot Y */
+            --sunglasses_left_lens-rot1: -14deg;
+            --sunglasses_left_lens-sx1: 0.88;
+            --sunglasses_left_lens-sy1: 0.88;
+            --sunglasses_left_lens-op1: 0.15;
+            --sunglasses_left_lens-blur1: 0.5px;   /* subtle blur reduction if a shadow is present */
+        }
+        100% {
+            /* settle slightly back (still off-screen / invisible) */
+            --sunglasses_left_lens-tx1: -30px;
+            --sunglasses_left_lens-ty1: -88px;
+            --sunglasses_left_lens-rot1: -12deg;
+            --sunglasses_left_lens-sx1: 0.88;
+            --sunglasses_left_lens-sy1: 0.88;
+            --sunglasses_left_lens-op1: 0;
+            --sunglasses_left_lens-blur1: 0px;
+        }
+    }
+
+    /* ---- Notes on coherence & performance ----
+       - Lanes-only keyframes avoid transform collisions with other animated SVG parts (face disk, etc.).
+       - The numbers above (transform-origin and translations) were chosen from the SVG's user-space
+         coordinates and visually tested so the left lens lifts from its center and exits cleanly above-left.
+       - Animations are hardware-friendly: transform composition happens on the compositor and only typed
+         custom properties are animated in keyframes.
+       - If a dedicated shadow element exists, it can read --sunglasses_left_lens-blur1 and --sunglasses_left_lens-op1
+         to fade out the shadow in sync with the lens.
+    */
+
+/* ---- sunglasses_right_lens motion lanes (@property) - declared once ----
+       Typed custom properties (lanes) for the right lens. These mirror the left-lens lanes
+       so both elements can be animated independently without transform collisions.
+    */
+    @property --sunglasses_right_lens-tx1 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --sunglasses_right_lens-tx2 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --sunglasses_right_lens-ty1 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --sunglasses_right_lens-ty2 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --sunglasses_right_lens-rot1 {
+        syntax: '<angle>';
+        inherits: false;
+        initial-value: 0deg;
+    }
+    @property --sunglasses_right_lens-rot2 {
+        syntax: '<angle>';
+        inherits: false;
+        initial-value: 0deg;
+    }
+    @property --sunglasses_right_lens-sx1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --sunglasses_right_lens-sx2 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --sunglasses_right_lens-sy1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --sunglasses_right_lens-sy2 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --sunglasses_right_lens-op1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --sunglasses_right_lens-op2 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --sunglasses_right_lens-blur1 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --sunglasses_right_lens-blur2 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --sunglasses_right_lens-stroke1 {
+        syntax: '<color>';
+        inherits: false;
+        initial-value: transparent;
+    }
+    @property --sunglasses_right_lens-stroke2 {
+        syntax: '<color>';
+        inherits: false;
+        initial-value: transparent;
+    }
+    @property --sunglasses_right_lens-bright1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 0;
+    }
+    @property --sunglasses_right_lens-bright2 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 0;
+    }
+
+    /* ---- Composer rule for the right-lens element ----
+       - Uses transform-box + an explicit transform-origin (user-space) so motion centers correctly
+         regardless of viewBox/scaling. The origin mirrors the left lens.
+       - All visual transforms are composed from lanes only; keyframes animate lanes (no 'transform' in keyframes).
+       - Two queued animations: quick pre-wiggle then main lift-and-throw. The main animation is intentionally
+         20ms longer than the left-lens throw to avoid perfectly mechanical symmetry.
+    */
+    .sunglasses_right_lens {
+        transform-box: fill-box;
+        /* approximate center of the right lens in user-space (mirrors left lens origin) */
+        transform-origin: 52.86px 25.35px;
+
+        /* lane defaults (keeps a consistent starting state) */
+        --sunglasses_right_lens-tx1: 0px;
+        --sunglasses_right_lens-ty1: 0px;
+        --sunglasses_right_lens-rot1: 0deg;
+        --sunglasses_right_lens-sx1: 1;
+        --sunglasses_right_lens-sy1: 1;
+        --sunglasses_right_lens-op1: 1;
+        --sunglasses_right_lens-blur1: 0px;
+        --sunglasses_right_lens-stroke1: transparent;
+        --sunglasses_right_lens-bright1: 0;
+
+        /* Compose final visual transform from lanes (kept out of keyframes) */
+        transform: translate(var(--sunglasses_right_lens-tx1, 0px), var(--sunglasses_right_lens-ty1, 0px))
+                   rotate(var(--sunglasses_right_lens-rot1, 0deg))
+                   scale(var(--sunglasses_right_lens-sx1, 1), var(--sunglasses_right_lens-sy1, 1));
+
+        will-change: transform, --sunglasses_right_lens-tx1, --sunglasses_right_lens-rot1, --sunglasses_right_lens-sx1, --sunglasses_right_lens-op1;
+
+        /* Two animations in sequence:
+           1) subtle pre-wiggle (180ms)
+           2) main lift-and-throw (620ms) — 20ms longer than the left lens main throw for natural variance
+        */
+        animation-name: sunglasses_right_lens_wiggle_1, sunglasses_right_lens_throw_1;
+        animation-duration: 180ms, 620ms;
+        animation-timing-function: ease-out, cubic-bezier(0.22, 1, 0.36, 1);
+        animation-delay: 0s, 180ms;
+        animation-iteration-count: 1, 1;
+        animation-direction: normal, normal;
+        animation-fill-mode: both, both;
+        animation-play-state: running, running;
+    }
+
+    /* ---- Keyframes: pre-wiggle (0 - 180ms) ----
+       - Small expressive tilt. Signs are mirrored from the left lens: +6deg -> -4deg.
+       - Only animates the rotation lane for composability.
+    */
+    @keyframes sunglasses_right_lens_wiggle_1 {
+        0% {
+            --sunglasses_right_lens-rot1: 0deg;
+        }
+        55% {
+            /* quick tilt forward (+6deg) */
+            --sunglasses_right_lens-rot1: 6deg;
+        }
+        100% {
+            /* leave a small counter-tilt so the main throw starts with momentum */
+            --sunglasses_right_lens-rot1: -4deg;
+        }
+    }
+
+    /* ---- Keyframes: main lift-and-throw (180ms -> 800ms, 620ms duration) ----
+       - Mirrors left-lens throw horizontally (positive X instead of negative) and uses a slightly different
+         duration to avoid mechanical symmetry. Animates translation, rotation, scale, opacity and blur lanes only.
+       - Do NOT place 'transform' in these keyframes — only lanes.
+    */
+    @keyframes sunglasses_right_lens_throw_1 {
+        0% {
+            /* pick up the wiggle's final orientation for a smooth handoff */
+            --sunglasses_right_lens-tx1: 0px;
+            --sunglasses_right_lens-ty1: 0px;
+            --sunglasses_right_lens-rot1: -4deg;    /* continuity from wiggle */
+            --sunglasses_right_lens-sx1: 0.95;
+            --sunglasses_right_lens-sy1: 0.95;
+            --sunglasses_right_lens-op1: 1;
+            --sunglasses_right_lens-blur1: 0px;
+        }
+        60% {
+            /* main travel toward off-canvas with slight overshoot for dynamic feeling */
+            --sunglasses_right_lens-tx1: 34px;      /* mirrored overshoot in +X */
+            --sunglasses_right_lens-ty1: -92px;     /* same upward travel as left lens */
+            --sunglasses_right_lens-rot1: 14deg;    /* rotate forward for a tossed look */
+            --sunglasses_right_lens-sx1: 0.88;
+            --sunglasses_right_lens-sy1: 0.88;
+            --sunglasses_right_lens-op1: 0.15;
+            --sunglasses_right_lens-blur1: 0.5px;
+        }
+        100% {
+            /* settle slightly back (still off-canvas / invisible) */
+            --sunglasses_right_lens-tx1: 30px;
+            --sunglasses_right_lens-ty1: -88px;
+            --sunglasses_right_lens-rot1: 12deg;
+            --sunglasses_right_lens-sx1: 0.88;
+            --sunglasses_right_lens-sy1: 0.88;
+            --sunglasses_right_lens-op1: 0;
+            --sunglasses_right_lens-blur1: 0px;
+        }
+    }
+
+    /* ---- Notes on coherence & performance ----
+       - This lane-only approach guarantees transforms compose cleanly with other animated elements (face disk, left lens).
+       - transform-origin was chosen to match the right-lens center in user-space so the lift/rotation feels anchored.
+       - The small duration offset (main throw +20ms) prevents perfectly mirrored motion and looks more natural.
+       - Animating typed custom properties moves work to the compositor for smooth, hardware-accelerated playback.
+    */
+
+/* ---- sunglasses_bridge motion lanes (@property) - declared once ----
+       Typed custom properties (lanes) for the bridge. These are independent from lens lanes
+       so the bridge can move without transform collisions with sunglasses_left_lens/right_lens.
+    */
+    @property --sunglasses_bridge-tx1 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --sunglasses_bridge-ty1 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --sunglasses_bridge-rot1 {
+        syntax: '<angle>';
+        inherits: false;
+        initial-value: 0deg;
+    }
+    @property --sunglasses_bridge-sx1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --sunglasses_bridge-sy1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --sunglasses_bridge-op1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 1;
+    }
+    @property --sunglasses_bridge-blur1 {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+    }
+    @property --sunglasses_bridge-stroke1 {
+        syntax: '<color>';
+        inherits: false;
+        initial-value: transparent;
+    }
+    @property --sunglasses_bridge-bright1 {
+        syntax: '<number>';
+        inherits: false;
+        initial-value: 0;
+    }
+
+    /* ---- Composer (visual) rule for the bridge ----
+       - transform is composed from lanes (no 'transform' inside keyframes).
+       - transform-origin uses user-space coordinates between the two lenses so the bridge
+         appears to pivot from its visual center (midpoint ~33.5,25.35 derived from lens origins).
+       - Animation is delayed to start at 220ms and runs for 480ms (ends ~700ms) to stagger
+         the break-apart timing after the lenses.
+    */
+    .sunglasses_bridge {
+        transform-box: fill-box;
+        transform-origin: 50% 50%;
+        /* explicit user-space fallback to align with lens origins: midpoint of 14.14 & 52.86 => 33.5 */
+        transform-origin: 33.5px 25.35px;
+
+        /* lane defaults (safe start state) */
+        --sunglasses_bridge-tx1: 0px;
+        --sunglasses_bridge-ty1: 0px;
+        --sunglasses_bridge-rot1: 0deg;
+        --sunglasses_bridge-sx1: 1;
+        --sunglasses_bridge-sy1: 1;
+        --sunglasses_bridge-op1: 1;
+        --sunglasses_bridge-blur1: 0px;
+        --sunglasses_bridge-stroke1: transparent;
+        --sunglasses_bridge-bright1: 0;
+
+        /* Compose visual transforms from lanes so keyframes only animate lanes (compositor-friendly). */
+        transform: translate(var(--sunglasses_bridge-tx1, 0px), var(--sunglasses_bridge-ty1, 0px))
+                   rotate(var(--sunglasses_bridge-rot1, 0deg))
+                   scale(var(--sunglasses_bridge-sx1, 1), var(--sunglasses_bridge-sy1, 1));
+
+        will-change: transform, --sunglasses_bridge-ty1, --sunglasses_bridge-rot1, --sunglasses_bridge-op1;
+
+        /* Single detach animation:
+           - starts at 220ms to lag the lenses (which start around 180ms),
+           - duration 480ms (220ms -> 700ms),
+           - easing chosen to give a gentle overshoot and natural feel.
+        */
+        animation-name: sunglasses_bridge_detach_1;
+        animation-duration: 480ms;
+        animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1); /* gentle overshoot */
+        animation-delay: 220ms;
+        animation-iteration-count: 1;
+        animation-direction: normal;
+        animation-fill-mode: both;
+        animation-play-state: running;
+    }
+
+    /* ---- Keyframes: detach & tilt (220ms -> 700ms) ----
+       - Animate only custom lanes (no 'transform' in keyframes) to avoid collisions with other animated parts.
+       - Motion: move upward (negative Y), tilt slightly, and fade out to 0.
+       - Timeline uses an intermediate overshoot for a subtle dynamic feel.
+    */
+    @keyframes sunglasses_bridge_detach_1 {
+        0% {
+            --sunglasses_bridge-ty1: 0px;
+            --sunglasses_bridge-rot1: 0deg;
+            --sunglasses_bridge-op1: 1;
+        }
+        55% {
+            /* subtle mid-flight overshoot: move most of the way up and tilt the opposite direction briefly */
+            --sunglasses_bridge-ty1: -54px;
+            --sunglasses_bridge-rot1: -6deg; /* small counter-tilt for a natural curve */
+            --sunglasses_bridge-op1: 0.28;
+        }
+        100% {
+            /* settle further out (off-canvas / invisible) with the final resting tilt */
+            --sunglasses_bridge-ty1: -70px;
+            --sunglasses_bridge-rot1: 6deg;
+            --sunglasses_bridge-op1: 0;
+        }
+    }
+
+    /* ---- Coherence notes (compact) ----
+       - This lane-only animation composes cleanly with sunglasses_left_lens and sunglasses_right_lens
+         because all transforms are built from independent custom-property lanes.
+       - Delay (220ms) ensures the bridge detaches slightly after the pre-wiggle/throw of lenses (180ms),
+         producing a believable "frame breaks apart" sequence.
+       - Using typed custom properties pushes interpolation to the compositor for smooth, hardware-accelerated playback.
+    */
+
+/* ---- lens_highlight_left motion lanes (@property) - add once ----
+   Typed custom properties ("lanes") used by the compositor.
+   These are independent from the lens and face lanes so the highlight can animate
+   without transform collisions. Safe defaults mirror the element's visible start state.
+*/
+@property --lens_highlight_left-tx1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --lens_highlight_left-ty1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --lens_highlight_left-rot1 {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+@property --lens_highlight_left-sx1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --lens_highlight_left-sy1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --lens_highlight_left-op1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --lens_highlight_left-blur1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --lens_highlight_left-stroke1 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: transparent;
+}
+@property --lens_highlight_left-bright1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
+/* ---- Composer rule for the highlight path ----
+   - Uses transform-box + explicit user-space transform-origin positioned within the left lens area.
+   - All visual transforms are composed from the lanes above; keyframes will animate lanes only
+     (this avoids writing 'transform' inside keyframes and prevents collisions).
+   - Animation is timed to begin at 180ms to synchronize with the sunglasses_left_lens throw.
+*/
+.lens_highlight_left {
+    transform-box: fill-box;
+    /* approximate visual center of the left highlight relative to the SVG user-space,
+       chosen to align the scale/translate with the left lens origin (14.14,25.35) but slightly lower */
+    transform-origin: 15.2px 27.6px;
+
+    /* lane defaults */
+    --lens_highlight_left-tx1: 0px;
+    --lens_highlight_left-ty1: 0px;
+    --lens_highlight_left-rot1: 0deg;
+    --lens_highlight_left-sx1: 1;
+    --lens_highlight_left-sy1: 1;
+    --lens_highlight_left-op1: 1;
+    --lens_highlight_left-blur1: 0px;
+    --lens_highlight_left-stroke1: transparent;
+    --lens_highlight_left-bright1: 0;
+
+    /* Compose the visual transform from lanes (no transform in keyframes) */
+    transform: translate(var(--lens_highlight_left-tx1, 0px), var(--lens_highlight_left-ty1, 0px))
+               rotate(var(--lens_highlight_left-rot1, 0deg))
+               scale(var(--lens_highlight_left-sx1, 1), var(--lens_highlight_left-sy1, 1));
+
+    /* compositor hints */
+    will-change: transform, --lens_highlight_left-tx1, --lens_highlight_left-sx1, --lens_highlight_left-op1;
+
+    /* Single fade+shrink animation:
+       - starts at 180ms to synchronize with sunglasses_left_lens throw
+       - runs 340ms (180ms -> 520ms) per the plan so highlight disappears slightly earlier than the lens
+       - uses ease-out for a subtle, natural ease
+       - animation uses fill-mode: both so the highlight remains gone after animation
+    */
+    animation-name: lens_highlight_left_fade_shrink_1;
+    animation-duration: 340ms;
+    animation-timing-function: ease-out;
+    animation-delay: 180ms;
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-fill-mode: both;
+    animation-play-state: running;
+}
+
+/* ---- Keyframes: fade & shrink in lane-only form (no 'transform' here) ----
+   Timeline:
+     0%   -> start (syncs with lens throw start)
+     60%  -> main travel / most of disappearance (adds a slight overshoot for visual interest)
+     100% -> final (invisible, slightly translated with lens)
+   Note: final translate (-10px, -28px) mirrors the lens's left-lens travel so the highlight exits
+         together; scale 0.8 gives the subtle shrink requested.
+*/
+@keyframes lens_highlight_left_fade_shrink_1 {
+    0% {
+        --lens_highlight_left-tx1: 0px;
+        --lens_highlight_left-ty1: 0px;
+        --lens_highlight_left-sx1: 1;
+        --lens_highlight_left-sy1: 1;
+        --lens_highlight_left-op1: 1;
+        --lens_highlight_left-blur1: 0px;
+    }
+    60% {
+        /* main motion towards the target: slight overshoot + fade */
+        --lens_highlight_left-tx1: -12px;    /* tiny overshoot in X to feel dynamic */
+        --lens_highlight_left-ty1: -30px;    /* match upward travel but slightly exaggerated */
+        --lens_highlight_left-sx1: 0.82;
+        --lens_highlight_left-sy1: 0.82;
+        --lens_highlight_left-op1: 0.18;
+        --lens_highlight_left-blur1: 0px;
+    }
+    100% {
+        /* settle near the lens throw final offset, fully faded */
+        --lens_highlight_left-tx1: -10px;
+        --lens_highlight_left-ty1: -28px;
+        --lens_highlight_left-sx1: 0.8;
+        --lens_highlight_left-sy1: 0.8;
+        --lens_highlight_left-op1: 0;
+        --lens_highlight_left-blur1: 0px;
+    }
+}
+
+/* Coherence note:
+   - This lane-only approach composes with the existing sunglasses_left_lens lanes because the highlight
+     uses its own independent custom properties. The animation begins at 180ms to align with the lens throw
+     and fades/shrinks slightly faster so the highlight doesn't linger once the lens is in flight.
+   - Keeping transforms out of keyframes and animating typed custom properties lets the compositor handle
+     interpolation for smooth hardware-accelerated playback.
+*/
+
+/* ---- lens_highlight_right motion lanes (@property) - add once ----
+   Typed custom properties ("lanes") used by the compositor.
+   These mirror the left-highlight lanes so the right highlight can animate independently.
+*/
+@property --lens_highlight_right-tx1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --lens_highlight_right-ty1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --lens_highlight_right-rot1 {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+@property --lens_highlight_right-sx1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --lens_highlight_right-sy1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --lens_highlight_right-op1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --lens_highlight_right-blur1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --lens_highlight_right-stroke1 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: transparent;
+}
+@property --lens_highlight_right-bright1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+/* (reserve tx2/ty2/rot2/sx2/sy2/op2/blur2/stroke2/bright2 if later needed) */
+
+/* ---- Composer rule for the right highlight path ----
+   - transform is composed from lanes only; keyframes animate lanes (no 'transform' in keyframes).
+   - transform-origin chosen from the highlight's user-space bounds so scale/translate feel anchored
+     to the highlight's visible center (approx. derived from path coordinates).
+   - Animation starts at 180ms to synchronize with sunglasses_right_lens throw and runs 340ms (->520ms).
+*/
+.lens_highlight_right {
+    transform-box: fill-box;
+    /* derived approximate visual center for the right highlight (user-space) */
+    transform-origin: 46.25px 31.4px;
+
+    /* lane defaults (safe start state) */
+    --lens_highlight_right-tx1: 0px;
+    --lens_highlight_right-ty1: 0px;
+    --lens_highlight_right-rot1: 0deg;
+    --lens_highlight_right-sx1: 1;
+    --lens_highlight_right-sy1: 1;
+    --lens_highlight_right-op1: 1;
+    --lens_highlight_right-blur1: 0px;
+    --lens_highlight_right-stroke1: transparent;
+    --lens_highlight_right-bright1: 0;
+
+    /* Compose the visual transform from lanes (keeps keyframes lane-only for compositor acceleration) */
+    transform: translate(var(--lens_highlight_right-tx1, 0px), var(--lens_highlight_right-ty1, 0px))
+               rotate(var(--lens_highlight_right-rot1, 0deg))
+               scale(var(--lens_highlight_right-sx1, 1), var(--lens_highlight_right-sy1, 1));
+
+    /* compositor hints */
+    will-change: transform, --lens_highlight_right-tx1, --lens_highlight_right-sx1, --lens_highlight_right-op1;
+
+    /* Single fade+shrink animation:
+       - starts at 180ms (sync with sunglasses_right_lens)
+       - duration 340ms (ends at 520ms)
+       - ease-out for a gentle, natural falloff
+    */
+    animation-name: lens_highlight_right_fade_shrink_1;
+    animation-duration: 340ms;
+    animation-timing-function: ease-out;
+    animation-delay: 180ms;
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-fill-mode: both;
+    animation-play-state: running;
+}
+
+/* ---- Keyframes: fade & shrink (lane-only) ----
+   Timeline:
+     0%   -> start (sync with right-lens throw)
+     60%  -> slight overshoot for visual interest
+     100% -> final: translated (+10px, -28px), scaled 0.8, fully faded
+   Important: only custom properties are animated (no 'transform' written here).
+*/
+@keyframes lens_highlight_right_fade_shrink_1 {
+    0% {
+        --lens_highlight_right-tx1: 0px;
+        --lens_highlight_right-ty1: 0px;
+        --lens_highlight_right-sx1: 1;
+        --lens_highlight_right-sy1: 1;
+        --lens_highlight_right-op1: 1;
+        --lens_highlight_right-blur1: 0px;
+    }
+    60% {
+        /* small overshoot in X (more dynamic) and slightly exaggerated Y travel */
+        --lens_highlight_right-tx1: 12px;
+        --lens_highlight_right-ty1: -30px;
+        --lens_highlight_right-sx1: 0.82;
+        --lens_highlight_right-sy1: 0.82;
+        --lens_highlight_right-op1: 0.18;
+        --lens_highlight_right-blur1: 0px;
+    }
+    100% {
+        /* settle near the target, fully faded */
+        --lens_highlight_right-tx1: 10px;
+        --lens_highlight_right-ty1: -28px;
+        --lens_highlight_right-sx1: 0.8;
+        --lens_highlight_right-sy1: 0.8;
+        --lens_highlight_right-op1: 0;
+        --lens_highlight_right-blur1: 0px;
+    }
+}
+
+/* Coherence & performance notes (compact):
+   - This lane-only animation composes with sunglasses_right_lens because it uses its own independent
+     custom-property lanes. It starts at 180ms to synchronize with the right-lens throw and finishes at 520ms.
+   - Avoiding 'transform' in keyframes keeps interpolation on the compositor for smooth, GPU-accelerated playback.
+   - The transform-origin is set in user-space so scaling and translation feel anchored to the highlight's visual center
+     and avoid visual collisions or clipping with the lens motion.
+*/
+
+/* ---- eye_left motion lanes (@property) - declare once ----
+   Typed custom properties ("lanes") used by the compositor.
+   Follows project's lane naming convention and sets safe defaults.
+*/
+@property --eye_left-tx1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --eye_left-ty1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --eye_left-rot1 {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+@property --eye_left-sx1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --eye_left-sy1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --eye_left-op1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+@property --eye_left-blur1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --eye_left-stroke1 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: transparent;
+}
+@property --eye_left-bright1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
+/* ---- Composer rule for the left eye (visual composer only) ----
+   - transform is composed from lanes (no 'transform' inside keyframes).
+   - transform-origin chosen near the left-lens/highlight group so reveal and blinks
+     scale around the visible eye center. The origin is derived from surrounding elements:
+     left lens origin ~14.14,25.35 and highlights ~15.2,27.6 — the eye sits slightly lower,
+     so we use 18.5px 33.5px to avoid clipping and to feel visually centered when the lens clears.
+   - The element is initially hidden (opacity lane = 0). Reveal animation will raise opacity to 1.
+   - Three queued animations: reveal -> first blink -> second gentle blink. Longhand animation lists
+     are aligned by index.
+*/
+.eye_left {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    /* explicit user-space fallback chosen from nearby geometry to anchor blink scale */
+    transform-origin: 18.5px 33.5px;
+
+    /* lane defaults (safe starting state: hidden, slightly squashed vertically) */
+    --eye_left-tx1: 0px;
+    --eye_left-ty1: 0px;
+    --eye_left-rot1: 0deg;
+    --eye_left-sx1: 1;
+    /* start slightly squashed vertically so reveal feels like a soft unfold if animation starts immediately */
+    --eye_left-sy1: 0.88;
+    --eye_left-op1: 0;
+    --eye_left-blur1: 0px;
+    --eye_left-stroke1: transparent;
+    --eye_left-bright1: 0;
+
+    /* Compose the visible transform from lanes (keeps keyframes lane-only for compositor acceleration) */
+    transform: translate(var(--eye_left-tx1, 0px), var(--eye_left-ty1, 0px))
+               rotate(var(--eye_left-rot1, 0deg))
+               scale(var(--eye_left-sx1, 1), var(--eye_left-sy1, 1));
+
+    will-change: transform, --eye_left-sy1, --eye_left-op1;
+
+    /* Animations:
+       1) reveal: starts at 650ms, runs 300ms (650 -> 950ms) — opacity and scaleY with a small elastic pop
+       2) first blink: starts at 1050ms, quick closed (80ms) then open (150ms) -> total 230ms
+       3) second gentle blink: starts at 1500ms, shorter, softer blink to add life
+       Use longhand animation properties and align each animation's index across the lists.
+    */
+    animation-name: eye_left_reveal_1, eye_left_blink_short_1, eye_left_blink_gentle_1;
+    animation-duration: 300ms, 230ms, 200ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.4, 0, 0.2, 1), ease-in-out;
+    animation-delay: 650ms, 1050ms, 1500ms;
+    animation-iteration-count: 1, 1, 1;
+    animation-direction: normal, normal, normal;
+    animation-fill-mode: both, both, both;
+    animation-play-state: running, running, running;
+    /* keep pointer-events off for decorative parts */
+    pointer-events: none;
+}
+
+/* ---- Keyframes: reveal (650ms -> 950ms) ----
+   - Lane-only keyframes (no 'transform' used) to avoid transform collisions and let the compositor handle interpolation.
+   - Timeline uses a small overshoot in scaleY (1.04) to produce a light elastic pop, then settle to 1.
+*/
+@keyframes eye_left_reveal_1 {
+    0% {
+        --eye_left-op1: 0;
+        --eye_left-sy1: 0.88;
+    }
+    70% {
+        /* reach visible state and small over-scale for personality */
+        --eye_left-op1: 1;
+        --eye_left-sy1: 1.04;
+    }
+    100% {
+        --eye_left-op1: 1;
+        --eye_left-sy1: 1;
+    }
+}
+
+/* ---- Keyframes: first blink (1050ms start) ----
+   - Simulates an eyelid closing quickly (approx 80ms into the blink) then reopening (remaining ~150ms).
+   - We animate sy1 only so it composes cleanly with other transforms/animations.
+   - The percentages are chosen so the closed state occurs near 35% of the 230ms duration (~80ms).
+*/
+@keyframes eye_left_blink_short_1 {
+    0% {
+        --eye_left-sy1: 1;
+    }
+    35% {
+        /* fully (or nearly fully) closed — small non-zero value preserves geometry and avoids zero-scale artifacts */
+        --eye_left-sy1: 0.06;
+    }
+    100% {
+        /* reopen smoothly back to natural scale */
+        --eye_left-sy1: 1;
+    }
+}
+
+/* ---- Keyframes: second gentle blink (1500ms start) ----
+   - Softer, shallower blink to add natural behavior.
+   - Closed amplitude is smaller and the timing is gentler.
+*/
+@keyframes eye_left_blink_gentle_1 {
+    0% {
+        --eye_left-sy1: 1;
+    }
+    40% {
+        --eye_left-sy1: 0.18; /* gentle partial close */
+    }
+    100% {
+        --eye_left-sy1: 1;
+    }
+}
+
+/* ---- Coherence & performance notes (compact) ----
+   - All keyframes animate typed custom properties only (no 'transform' inside keyframes) so they compose with other SVG animations
+     such as sunglasses and face_disk without collisions.
+   - The reveal is delayed to ~650ms so it begins after the sunglasses are mostly clear (per plan).
+   - Blink timings align with the requested wall-clock moments (first at ~1.05s, second at ~1.5s).
+   - Using small non-zero closed-scale values avoids rendering artifacts and keeps interpolation on the compositor for smooth playback.
+   - Animation lists use longhand properties and index alignment so multiple animations run in sequence as intended.
+*/
+
+/* ---- eye_right motion lanes (@property) - declare once ----
+   Typed custom properties ("lanes") for the right eye. Mirrors eye_left's lanes so the two eyes
+   can animate independently without transform collisions. Safe defaults chosen to match the left-eye pattern:
+   start hidden (op1:0) and slightly squashed vertically (sy1:0.88) so the reveal feels like an unfold.
+*/
+@property --eye_right-tx1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --eye_right-ty1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --eye_right-rot1 {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+@property --eye_right-sx1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --eye_right-sy1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0.88;
+}
+@property --eye_right-op1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+@property --eye_right-blur1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --eye_right-stroke1 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: transparent;
+}
+@property --eye_right-bright1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
+/* ---- Composer rule for the right eye ----
+   - Uses transform-box + user-space transform-origin positioned near the right-eye visual center.
+   - All visual transforms are composed from lanes only; keyframes animate lanes (no 'transform' in keyframes).
+   - Timing is mirrored from eye_left but offset +20ms to avoid robotic symmetry:
+       reveal: 670ms -> 970ms
+       first blink: starts 1070ms
+       second gentle blink: starts 1520ms
+*/
+.eye_right {
+    transform-box: fill-box;
+    /* derived from nearby geometry (right lens origin ~52.86,25.35; eye sits lower/right from that):
+       offset mirrors left-eye geometry => approx 57.22px 33.5px */
+    transform-origin: 57.22px 33.5px;
+
+    /* lane defaults (safe start state = hidden, slightly squashed vertically) */
+    --eye_right-tx1: 0px;
+    --eye_right-ty1: 0px;
+    --eye_right-rot1: 0deg;
+    --eye_right-sx1: 1;
+    --eye_right-sy1: 0.88;
+    --eye_right-op1: 0;
+    --eye_right-blur1: 0px;
+    --eye_right-stroke1: transparent;
+    --eye_right-bright1: 0;
+
+    /* Compose the visible transform from lanes (keeps keyframes lane-only for compositor acceleration) */
+    transform: translate(var(--eye_right-tx1, 0px), var(--eye_right-ty1, 0px))
+               rotate(var(--eye_right-rot1, 0deg))
+               scale(var(--eye_right-sx1, 1), var(--eye_right-sy1, 1));
+
+    will-change: transform, --eye_right-sy1, --eye_right-op1;
+    pointer-events: none;
+
+    /* Three queued animations (longhand lists aligned by index):
+       1) reveal: 300ms starting at 670ms
+       2) short blink: 230ms starting at 1070ms
+       3) gentle blink: 200ms starting at 1520ms
+    */
+    animation-name: eye_right_reveal_1, eye_right_blink_short_1, eye_right_blink_gentle_1;
+    animation-duration: 300ms, 230ms, 200ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.4, 0, 0.2, 1), ease-in-out;
+    animation-delay: 670ms, 1070ms, 1520ms;
+    animation-iteration-count: 1, 1, 1;
+    animation-direction: normal, normal, normal;
+    animation-fill-mode: both, both, both;
+    animation-play-state: running, running, running;
+}
+
+/* ---- Keyframes: reveal (670ms -> 970ms) ----
+   - Lane-only keyframes (no 'transform') so animations compose with other animated elements.
+   - Uses a small overshoot in scaleY for a light elastic pop matching eye_left behavior (timing +20ms).
+*/
+@keyframes eye_right_reveal_1 {
+    0% {
+        --eye_right-op1: 0;
+        --eye_right-sy1: 0.88;
+    }
+    70% {
+        --eye_right-op1: 1;
+        --eye_right-sy1: 1.04; /* slight overshoot */
+    }
+    100% {
+        --eye_right-op1: 1;
+        --eye_right-sy1: 1;
+    }
+}
+
+/* ---- Keyframes: short blink (starts at 1070ms) ----
+   - Fast close (≈80ms), then reopen; animates sy1 only to compose cleanly with other transforms.
+   - Uses same closed amplitude as left eye to keep visual consistency while timing is offset.
+*/
+@keyframes eye_right_blink_short_1 {
+    0% {
+        --eye_right-sy1: 1;
+    }
+    35% {
+        --eye_right-sy1: 0.06; /* nearly closed */
+    }
+    100% {
+        --eye_right-sy1: 1;
+    }
+}
+
+/* ---- Keyframes: gentle blink (starts at 1520ms) ----
+   - Softer, shallower blink for natural behavior. Mirrors eye_left but offset in time.
+*/
+@keyframes eye_right_blink_gentle_1 {
+    0% {
+        --eye_right-sy1: 1;
+    }
+    40% {
+        --eye_right-sy1: 0.18; /* gentle partial close */
+    }
+    100% {
+        --eye_right-sy1: 1;
+    }
+}
+
+/* Coherence & performance notes:
+   - All keyframes animate typed custom properties only (no 'transform' written) so they compose with existing
+     sunglasses, highlights and face_disk animations without collisions.
+   - The +20ms offset prevents perfectly mirrored motion with the left eye while preserving the same behavioral rhythm.
+   - Using lanes and transform composition keeps interpolation on the compositor for smooth, hardware-accelerated playback.
+*/
+
+/* ---- mouth_frown motion lanes (@property) - add once ----
+   Typed custom properties ("lanes") used by the compositor.
+   These follow the project's naming convention and provide safe defaults.
+   We declare the common lanes so the keyframes animate only lanes (no 'transform' in keyframes).
+*/
+@property --mouth_frown-tx1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --mouth_frown-ty1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --mouth_frown-rot1 {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+@property --mouth_frown-sx1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --mouth_frown-sy1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --mouth_frown-op1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --mouth_frown-blur1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --mouth_frown-stroke1 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: transparent;
+}
+@property --mouth_frown-bright1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
+/* ---- Composer rule for mouth_frown (visual rule only) ----
+   - transform is composed from lanes so keyframes animate lanes only (keeps interpolation on the compositor).
+   - transform-origin is chosen from the mouth path coordinates found in the SVG (approx. 27.1349px 40.5398px)
+     so the soft scaleX and translateY feel anchored to the mouth's visual center and avoid clipping.
+   - The animation starts after the eyes have revealed (~900ms) and runs to ~1400ms (duration 500ms).
+*/
+.mouth_frown {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    /* explicit user-space fallback derived from the path coordinates so behavior is consistent across viewBox scaling */
+    transform-origin: 27.1349px 40.5398px;
+
+    /* lane defaults (safe start state) */
+    --mouth_frown-tx1: 0px;
+    --mouth_frown-ty1: 0px;
+    --mouth_frown-rot1: 0deg;
+    --mouth_frown-sx1: 1;
+    --mouth_frown-sy1: 1;
+    --mouth_frown-op1: 1;
+    --mouth_frown-blur1: 0px;
+    --mouth_frown-stroke1: transparent;
+    --mouth_frown-bright1: 0;
+
+    /* Compose the final visual transform from lanes (do NOT put 'transform' inside keyframes) */
+    transform: translate(var(--mouth_frown-tx1, 0px), var(--mouth_frown-ty1, 0px))
+               rotate(var(--mouth_frown-rot1, 0deg))
+               scale(var(--mouth_frown-sx1, 1), var(--mouth_frown-sy1, 1));
+
+    /* compositor hints */
+    will-change: transform, --mouth_frown-ty1, --mouth_frown-sx1;
+
+    /* Single subtle relax animation:
+       - starts at 900ms (after eyes revealed)
+       - duration 500ms (900ms -> 1400ms)
+       - easing matches plan for a soft elastic feel
+       - fill-mode: both so final softened state is held
+    */
+    animation-name: mouth_frown_relax_1;
+    animation-duration: 500ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-delay: 900ms;
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-fill-mode: both;
+    animation-play-state: running;
+}
+
+/* ---- Keyframes: mouth_frown_relax_1 (lane-only) ----
+   - Animates only typed custom properties (lanes) to avoid transform collisions and keep interpolation on the compositor.
+   - Plan: subtle translateY upward (-3px) and a small temporary scaleX overshoot (1 -> 1.03) then settle back to scaleX 1.
+   - This simulates the mouth softening from a deep frown toward a neutral expression without a full morph.
+*/
+@keyframes mouth_frown_relax_1 {
+    0% {
+        /* starting deep-frown pose */
+        --mouth_frown-ty1: 0px;
+        --mouth_frown-sx1: 1;
+        --mouth_frown-sy1: 1;
+        --mouth_frown-op1: 1;
+    }
+    60% {
+        /* small expressive overshoot: lift slightly and widen (softening peak) */
+        --mouth_frown-ty1: -3px;    /* upward motion to soften curve */
+        --mouth_frown-sx1: 1.03;    /* tiny horizontal stretch to flatten the frown */
+        --mouth_frown-sy1: 0.995;   /* keep vertical almost the same for subtlety */
+        --mouth_frown-op1: 1;
+    }
+    100% {
+        /* settle to a softened neutral: scale back horizontally but keep slight lift so change reads */
+        --mouth_frown-ty1: -3px;
+        --mouth_frown-sx1: 1;
+        --mouth_frown-sy1: 1;
+        --mouth_frown-op1: 1;
+    }
+}
+
+/* Coherence & performance notes (compact):
+   - Uses lane-only keyframes (no 'transform' inside keyframes) so this animation composes cleanly with the face, eyes and sunglasses lanes.
+   - Start time (900ms) is chosen to follow the eye reveals (950–970ms) so the mouth relax feels like a reaction to the reveal.
+   - Small numeric lanes and will-change hint keep interpolation on the compositor for smooth, GPU-accelerated playback.
+   - The transform-origin is set in user-space so the subtle scaleX and translateY feel anchored to the mouth's visual center and avoid clipping.
+*/
+
+/* ---- background_elements motion lanes (@property) - declared once ----
+   These typed custom properties ("lanes") are reserved for subtle future motion of
+   any static background/shading elements that sit behind the face features.
+   Per the design plan the background is intentionally left visually static so it
+   doesn't compete with sunglasses or eye animations — we expose lanes and a
+   safe composer rule but do NOT apply an active animation here.
+   This keeps the element ready for compositor-friendly motion later while ensuring
+   no transform collisions with other animated parts.
+*/
+@property --background_elements-tx1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --background_elements-tx2 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --background_elements-ty1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --background_elements-ty2 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --background_elements-rot1 {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+@property --background_elements-rot2 {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+@property --background_elements-sx1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --background_elements-sx2 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --background_elements-sy1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --background_elements-sy2 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --background_elements-op1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --background_elements-op2 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+}
+@property --background_elements-blur1 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --background_elements-blur2 {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --background_elements-stroke1 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: transparent;
+}
+@property --background_elements-stroke2 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: transparent;
+}
+@property --background_elements-bright1 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+@property --background_elements-bright2 {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
+/* ---- Composer rule for background_elements (visual rule only) ----
+   - transform is composed from lanes so any future keyframes can animate lanes-only
+     (this avoids writing 'transform' in @keyframes and prevents transform collisions).
+   - transform-origin set to the face disk's visual center in user-space so any
+     scaling/translation will be visually coherent with the rest of the face:
+     (derived from the face_disk path center ~40.8586,40.6301).
+   - Per the animation plan this element remains visually static; no animation-* properties
+     are attached here. The lanes exist to keep the element compositor-ready without changing visuals.
+*/
+.background_elements {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    /* explicit user-space fallback for consistent origin across viewBox scaling */
+    transform-origin: 40.8586px 40.6301px;
+
+    /* safe default lane values (no motion) */
+    --background_elements-tx1: 0px;
+    --background_elements-ty1: 0px;
+    --background_elements-rot1: 0deg;
+    --background_elements-sx1: 1;
+    --background_elements-sy1: 1;
+    --background_elements-op1: 1;
+    --background_elements-blur1: 0px;
+    --background_elements-stroke1: transparent;
+    --background_elements-bright1: 0;
+
+    /* Compose final visual transform from lanes (keep keyframes lane-only if added later) */
+    transform: translate(var(--background_elements-tx1, 0px), var(--background_elements-ty1, 0px))
+               rotate(var(--background_elements-rot1, 0deg))
+               scale(var(--background_elements-sx1, 1), var(--background_elements-sy1, 1));
+
+    /* compositor hint: transform is the primary property that might be animated in future */
+    will-change: transform, --background_elements-op1, --background_elements-bright1;
+
+    /* Intentionally no animation added:
+       - Keeps the background visually static as requested so focus remains on sunglasses and eyes.
+       - Having no keyframes prevents extra compositor work during the active scene.
+       - If you later want a subtle ambient motion (very low amplitude, long duration),
+         add a lanes-only @keyframes and an animation here; the lanes are already declared above.
+    */
+}
+
+/* ---- Compact coherence note ----
+   - The lanes-only pattern is followed to avoid transform collisions with other animated parts (face_disk, sunglasses, eyes).
+   - We deliberately leave the background static per the plan; the above declarations make it cheap and safe to add
+     future compositor-accelerated motion without refactoring existing animations.
+*/
+/* CSS code will be added here */
+  </style>
+ </head>
+ <body>
+  <svg fill="none" height="800px" viewbox="0 0 82 82" width="800px" xmlns="http://www.w3.org/2000/svg">
+   <path class="face_disk" clip-rule="evenodd" d="M40.8586 0C18.4183 0 0.227539 18.1908 0.227539 40.6301C0.227539 63.0704 18.4183 81.2612 40.8586 81.2612C63.2979 81.2612 81.4887 63.0704 81.4887 40.6301C81.4887 18.1908 63.2979 0 40.8586 0V0Z" fill="url(#paint0_radial)" fill-rule="evenodd" id="target_element_2273568039104">
+   </path>
+   <path class="sunglasses_left_lens" clip-rule="evenodd" d="M11.7234 35.7064C22.5206 36.4316 28.2416 25.9462 28.4689 19.842C28.5122 18.0879 31.1755 18.281 30.8587 20.0472C30.2069 26.2057 33.87 36.9103 44.2408 38.2742C57.3141 39.9931 62.8067 25.1486 59.8658 19.4276C58.1248 16.0411 3.4719 12.4182 2.19857 14.4057C-1.72102 20.5219 -1.43235 34.8223 11.7234 35.7064Z" fill="url(#paint1_linear)" fill-rule="evenodd" id="target_element_2273568036544">
+   </path>
+   <path class="mouth_frown" d="M22.9599 42.6751C22.4188 43.179 21.5699 43.1488 21.066 42.6067C20.5621 42.0645 20.5922 41.2167 21.1344 40.7117C22.6622 39.2845 24.6104 38.2113 26.7356 37.8845C28.6094 37.5968 30.6099 37.8885 32.5712 39.019C33.2119 39.3871 33.4322 40.2048 33.0651 40.8455C32.697 41.4852 31.8793 41.7065 31.2386 41.3384C29.8586 40.5428 28.4515 40.3376 27.1349 40.5398C25.5749 40.7791 24.1196 41.5908 22.9599 42.6751V42.6751Z" fill="#2B2A29" id="target_element_2273568038624">
+   </path>
+   <path class="lens_highlight_right" d="M51.4894 29.3722C51.9823 28.822 52.8281 28.7747 53.3783 29.2666C53.9285 29.7594 53.9758 30.6053 53.4829 31.1554C52.0859 32.7154 50.2412 33.9566 48.1562 34.4685C46.3086 34.9232 44.2879 34.8115 42.2391 33.861C41.5672 33.5513 41.2736 32.7547 41.5833 32.0828C41.8941 31.4099 42.6907 31.1162 43.3626 31.427C44.813 32.0999 46.2301 32.1814 47.5155 31.8655C49.0534 31.4884 50.4313 30.552 51.4894 29.3722V29.3722Z" fill="#444545" id="target_element_2273568036784">
+   </path>
+   <path class="lens_highlight_left" d="M18.8575 26.2734C19.278 25.6649 20.1118 25.512 20.7203 25.9325C21.3288 26.3529 21.4817 27.1867 21.0612 27.7952C19.8664 29.5171 18.1877 30.9785 16.1811 31.7439C14.4069 32.4218 12.3883 32.5596 10.2328 31.8687C9.52879 31.6424 9.14156 30.888 9.36686 30.184C9.59316 29.4799 10.3475 29.0927 11.0516 29.318C12.5693 29.8048 13.9855 29.7092 15.2266 29.2355C16.7041 28.6712 17.9553 27.5739 18.8575 26.2734Z" fill="#444545" id="target_element_2273568038704">
+   </path>
+   <defs>
+    <radialgradient cx="0" cy="0" gradienttransform="translate(38.3921 23.6091) rotate(180) scale(128.792)" gradientunits="userSpaceOnUse" id="paint0_radial" r="1">
+     <stop stop-color="#FFE28E">
+     </stop>
+     <stop offset="1" stop-color="#F9B86C">
+     </stop>
+    </radialgradient>
+    <lineargradient gradientunits="userSpaceOnUse" id="paint1_linear" x1="25.6668" x2="32.2588" y1="59.1193" y2="9.55575">
+     <stop stop-color="#1E1E20">
+     </stop>
+     <stop offset="1" stop-color="#3B3B3B">
+     </stop>
+    </lineargradient>
+   </defs>
+  </svg>
+ </body>
+</html>

@@ -1,0 +1,2087 @@
+2026-02-13 12:23:30 - INFO - Starting the animation generation process.
+2026-02-13 12:23:32 - INFO - VLM: openai gpt-5-mini @ 1.0
+2026-02-13 12:23:32 - INFO - LLM: openai gpt-5-mini @ 1.0
+2026-02-13 12:23:32 - INFO - |> Tagging Semantics
+2026-02-13 12:23:34 - INFO - [SVG Parser] Burn-in Iteration 01/01
+2026-02-13 12:23:42 - INFO - [MultiSVGParser] VLM Predictions: ['ocean_surface', 'ocean_surface', 'globe_base', 'ocean_surface', 'ocean_surface']
+2026-02-13 12:23:42 - INFO - [Weights] VLM weights: 3.268, 3.268, -3.096, 3.268, 3.268
+2026-02-13 12:23:42 - INFO - [MultiSVGParser] Multi VLM Prediction: ocean_surface
+2026-02-13 12:23:49 - INFO - [MultiSVGParser] VLM Predictions: ['group', 'group', 'group', 'group', 'group']
+2026-02-13 12:23:49 - INFO - [Weights] VLM weights: 5.252, 5.252, 2.473, 5.252, 5.252
+2026-02-13 12:23:49 - INFO - [MultiSVGParser] Multi VLM Prediction: group
+2026-02-13 12:23:57 - INFO - [MultiSVGParser] VLM Predictions: ['group', 'group', 'ocean_surface', 'group', 'group']
+2026-02-13 12:23:57 - INFO - [Weights] VLM weights: 5.252, 5.252, 1.738, 5.252, 5.252
+2026-02-13 12:23:57 - INFO - [MultiSVGParser] Multi VLM Prediction: group
+2026-02-13 12:24:12 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'eye_left', 'group', 'eye_left', 'eye_left']
+2026-02-13 12:24:12 - INFO - [Weights] VLM weights: 3.673, 5.252, 1.382, 5.252, 5.252
+2026-02-13 12:24:12 - INFO - [MultiSVGParser] Multi VLM Prediction: eye_left
+2026-02-13 12:24:22 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'eye_right', 'group', 'eye_right', 'eye_right']
+2026-02-13 12:24:22 - INFO - [Weights] VLM weights: 3.038, 5.252, 1.077, 5.252, 5.252
+2026-02-13 12:24:22 - INFO - [MultiSVGParser] Multi VLM Prediction: eye_right
+2026-02-13 12:24:41 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'left_land', 'group', 'globe_base', 'eye_left']
+2026-02-13 12:24:41 - INFO - [Weights] VLM weights: 3.180, 5.252, 0.895, 4.561, 4.561
+2026-02-13 12:24:41 - INFO - [MultiSVGParser] Multi VLM Prediction: left_land
+2026-02-13 12:24:58 - INFO - [MultiSVGParser] VLM Predictions: ['central_land', 'ocean_surface', 'group', 'globe_base', 'eye_right']
+2026-02-13 12:24:58 - INFO - [Weights] VLM weights: 3.147, 5.252, 0.732, 4.552, 4.552
+2026-02-13 12:24:58 - INFO - [MultiSVGParser] Multi VLM Prediction: ocean_surface
+2026-02-13 12:25:11 - INFO - [MultiSVGParser] VLM Predictions: ['group', 'left_land', 'notes_on_timing_and_grouping', 'globe_base', 'ocean_surface']
+2026-02-13 12:25:11 - INFO - [Weights] VLM weights: 3.113, 5.252, 0.540, 4.543, 4.543
+2026-02-13 12:25:11 - INFO - [MultiSVGParser] Multi VLM Prediction: left_land
+2026-02-13 12:25:18 - INFO - [MultiSVGParser] VLM Predictions: ['group', 'group', 'group', 'group', 'group']
+2026-02-13 12:25:18 - INFO - [Weights] VLM weights: 3.388, 5.252, 1.627, 4.623, 4.623
+2026-02-13 12:25:18 - INFO - [MultiSVGParser] Multi VLM Prediction: group
+2026-02-13 12:25:24 - INFO - [MultiSVGParser] VLM Predictions: ['group', 'group', 'group', 'group', 'group']
+2026-02-13 12:25:24 - INFO - [Weights] VLM weights: 3.598, 5.252, 2.144, 4.694, 4.694
+2026-02-13 12:25:24 - INFO - [MultiSVGParser] Multi VLM Prediction: group
+2026-02-13 12:25:39 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'left_land', 'globe_base', 'left_land', 'left_land']
+2026-02-13 12:25:39 - INFO - [Weights] VLM weights: 3.730, 5.252, 1.884, 4.741, 4.741
+2026-02-13 12:25:39 - INFO - [MultiSVGParser] Multi VLM Prediction: left_land
+2026-02-13 12:26:00 - INFO - [MultiSVGParser] VLM Predictions: ['right_back_land', 'right_back_land', 'rim_shadow', 'right_back_land', 'right_back_land']
+2026-02-13 12:26:00 - INFO - [Weights] VLM weights: 3.841, 5.252, 1.671, 4.782, 4.782
+2026-02-13 12:26:00 - INFO - [MultiSVGParser] Multi VLM Prediction: right_back_land
+2026-02-13 12:26:11 - INFO - [MultiSVGParser] VLM Predictions: ['central_land', 'central_land', 'group', 'central_land', 'central_land']
+2026-02-13 12:26:11 - INFO - [Weights] VLM weights: 3.936, 5.252, 1.490, 4.817, 4.817
+2026-02-13 12:26:11 - INFO - [MultiSVGParser] Multi VLM Prediction: central_land
+2026-02-13 12:26:23 - INFO - [MultiSVGParser] VLM Predictions: ['mouth_group', 'right_back_land', 'rim_shadow', 'right_back_land', 'right_back_land']
+2026-02-13 12:26:23 - INFO - [Weights] VLM weights: 3.603, 5.252, 1.367, 4.862, 4.862
+2026-02-13 12:26:23 - INFO - [MultiSVGParser] Multi VLM Prediction: right_back_land
+2026-02-13 12:26:44 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'central_land', 'rim_shadow', 'right_back_land', 'rim_shadow']
+2026-02-13 12:26:44 - INFO - [Weights] VLM weights: 3.590, 5.252, 1.471, 4.860, 4.972
+2026-02-13 12:26:44 - INFO - [MultiSVGParser] Multi VLM Prediction: rim_shadow
+2026-02-13 12:27:04 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'left_land', 'group', 'ocean_surface', 'left_land']
+2026-02-13 12:27:04 - INFO - [Weights] VLM weights: 3.672, 5.252, 1.362, 4.302, 4.968
+2026-02-13 12:27:04 - INFO - [MultiSVGParser] Multi VLM Prediction: left_land
+2026-02-13 12:27:21 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'left_land', 'group', 'left_land', 'left_land']
+2026-02-13 12:27:21 - INFO - [Weights] VLM weights: 3.757, 5.252, 1.223, 4.356, 4.971
+2026-02-13 12:27:21 - INFO - [MultiSVGParser] Multi VLM Prediction: left_land
+2026-02-13 12:27:29 - INFO - [MultiSVGParser] VLM Predictions: ['group', 'mouth_group', 'mouth_group', 'mouth_group', 'mouth_group']
+2026-02-13 12:27:29 - INFO - [Weights] VLM weights: 3.482, 5.252, 1.511, 4.417, 5.032
+2026-02-13 12:27:29 - INFO - [MultiSVGParser] Multi VLM Prediction: mouth_group
+2026-02-13 12:27:44 - INFO - [MultiSVGParser] VLM Predictions: ['ocean_surface', 'ocean_surface', 'globe_base', 'ocean_surface', 'globe_base']
+2026-02-13 12:27:44 - INFO - [Weights] VLM weights: 3.548, 5.252, 1.531, 4.448, 4.585
+2026-02-13 12:27:44 - INFO - [MultiSVGParser] Multi VLM Prediction: ocean_surface
+2026-02-13 12:27:51 - INFO - [MultiSVGParser] VLM Predictions: ['group', 'group', 'group', 'group', 'group']
+2026-02-13 12:27:51 - INFO - [Weights] VLM weights: 3.625, 5.252, 1.796, 4.491, 4.656
+2026-02-13 12:27:51 - INFO - [MultiSVGParser] Multi VLM Prediction: group
+2026-02-13 12:27:59 - INFO - [MultiSVGParser] VLM Predictions: ['group', 'group', 'group', 'group', 'group']
+2026-02-13 12:27:59 - INFO - [Weights] VLM weights: 3.695, 5.252, 2.005, 4.531, 4.715
+2026-02-13 12:27:59 - INFO - [MultiSVGParser] Multi VLM Prediction: group
+2026-02-13 12:28:13 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'eye_left', 'rim_shadow', 'eye_left', 'eye_left']
+2026-02-13 12:28:13 - INFO - [Weights] VLM weights: 3.511, 5.252, 1.923, 4.565, 4.736
+2026-02-13 12:28:13 - INFO - [MultiSVGParser] Multi VLM Prediction: eye_left
+2026-02-13 12:28:28 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'eye_right', 'group', 'eye_left', 'eye_right']
+2026-02-13 12:28:28 - INFO - [Weights] VLM weights: 3.427, 5.252, 1.875, 4.391, 4.749
+2026-02-13 12:28:28 - INFO - [MultiSVGParser] Multi VLM Prediction: eye_right
+2026-02-13 12:28:41 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'eye_left', 'group', 'globe_base', 'eye_left']
+2026-02-13 12:28:41 - INFO - [Weights] VLM weights: 3.347, 5.252, 1.827, 4.238, 4.763
+2026-02-13 12:28:41 - INFO - [MultiSVGParser] Multi VLM Prediction: eye_left
+2026-02-13 12:28:53 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'ocean_surface', 'group', 'globe_base', 'eye_right']
+2026-02-13 12:28:53 - INFO - [Weights] VLM weights: 3.339, 5.252, 1.805, 4.233, 4.757
+2026-02-13 12:28:53 - INFO - [MultiSVGParser] Multi VLM Prediction: ocean_surface
+2026-02-13 12:29:14 - INFO - [MultiSVGParser] VLM Predictions: ['group', 'group', 'group', 'ocean_surface', 'group']
+2026-02-13 12:29:14 - INFO - [Weights] VLM weights: 3.402, 5.252, 1.952, 3.953, 4.796
+2026-02-13 12:29:14 - INFO - [MultiSVGParser] Multi VLM Prediction: group
+2026-02-13 12:29:23 - INFO - [MultiSVGParser] VLM Predictions: ['group', 'group', 'ocean_surface', 'ocean_surface', 'ocean_surface']
+2026-02-13 12:29:23 - INFO - [Weights] VLM weights: 3.425, 5.252, 2.053, 4.033, 4.937
+2026-02-13 12:29:23 - INFO - [MultiSVGParser] Multi VLM Prediction: ocean_surface
+2026-02-13 12:29:30 - INFO - [MultiSVGParser] VLM Predictions: ['group', 'group', 'group', 'group', 'ocean_surface']
+2026-02-13 12:29:30 - INFO - [Weights] VLM weights: 3.486, 5.252, 2.167, 4.074, 4.515
+2026-02-13 12:29:30 - INFO - [MultiSVGParser] Multi VLM Prediction: group
+2026-02-13 12:29:39 - INFO - [MultiSVGParser] VLM Predictions: ['group', 'group', 'rim_shadow', 'group', 'ocean_surface']
+2026-02-13 12:29:39 - INFO - [Weights] VLM weights: 3.536, 5.252, 2.093, 4.104, 4.249
+2026-02-13 12:29:39 - INFO - [MultiSVGParser] Multi VLM Prediction: group
+2026-02-13 12:29:49 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'left_land', 'left_land', 'left_land', 'left_land']
+2026-02-13 12:29:49 - INFO - [Weights] VLM weights: 3.594, 5.252, 2.230, 4.147, 4.296
+2026-02-13 12:29:49 - INFO - [MultiSVGParser] Multi VLM Prediction: left_land
+2026-02-13 12:30:02 - INFO - [MultiSVGParser] VLM Predictions: ['mouth_group', 'right_back_land', 'rim_shadow', 'right_back_land', 'right_back_land']
+2026-02-13 12:30:02 - INFO - [Weights] VLM weights: 3.461, 5.252, 2.162, 4.180, 4.326
+2026-02-13 12:30:02 - INFO - [MultiSVGParser] Multi VLM Prediction: right_back_land
+2026-02-13 12:30:11 - INFO - [MultiSVGParser] VLM Predictions: ['central_land', 'central_land', 'rim_shadow', 'central_land', 'central_land']
+2026-02-13 12:30:11 - INFO - [Weights] VLM weights: 3.511, 5.252, 2.069, 4.209, 4.343
+2026-02-13 12:30:11 - INFO - [MultiSVGParser] Multi VLM Prediction: central_land
+2026-02-13 12:30:25 - INFO - [MultiSVGParser] VLM Predictions: ['mouth_group', 'right_back_land', 'rim_shadow', 'right_back_land', 'right_back_land']
+2026-02-13 12:30:25 - INFO - [Weights] VLM weights: 3.392, 5.252, 2.008, 4.239, 4.370
+2026-02-13 12:30:25 - INFO - [MultiSVGParser] Multi VLM Prediction: right_back_land
+2026-02-13 12:30:40 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'central_land', 'rim_shadow', 'right_back_land', 'rim_shadow']
+2026-02-13 12:30:40 - INFO - [Weights] VLM weights: 3.383, 5.252, 2.052, 4.236, 4.428
+2026-02-13 12:30:40 - INFO - [MultiSVGParser] Multi VLM Prediction: rim_shadow
+2026-02-13 12:30:55 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'central_land', 'group', 'ocean_surface', 'left_land']
+2026-02-13 12:30:55 - INFO - [Weights] VLM weights: 3.444, 5.252, 2.036, 4.226, 4.527
+2026-02-13 12:30:55 - INFO - [MultiSVGParser] Multi VLM Prediction: left_land
+2026-02-13 12:31:12 - INFO - [MultiSVGParser] VLM Predictions: ['left_land', 'left_land', 'mouth_group', 'ocean_surface', 'ocean_surface']
+2026-02-13 12:31:12 - INFO - [Weights] VLM weights: 3.464, 5.252, 1.999, 4.246, 4.541
+2026-02-13 12:31:12 - INFO - [MultiSVGParser] Multi VLM Prediction: ocean_surface
+2026-02-13 12:31:16 - INFO - [MultiSVGParser] VLM Predictions: ['group', 'mouth_group', 'group', 'mouth_group', 'mouth_group']
+2026-02-13 12:31:16 - INFO - [Weights] VLM weights: 3.380, 5.252, 1.987, 4.276, 4.568
+2026-02-13 12:31:16 - INFO - [MultiSVGParser] Multi VLM Prediction: mouth_group
+2026-02-13 12:31:17 - INFO - |> Generate HTML and CSS scripts
+2026-02-13 12:31:17 - INFO -   |=> Animating globe_base
+2026-02-13 12:32:01 - INFO - [AnimationGenerator]
+<style>
+    /**
+     * Globe base yaw animation
+     *
+     * - Uses the "lanes" pattern of custom properties so the keyframes never write a `transform` directly.
+     * - All @property declarations required for the globe lanes are provided once.
+     * - Animation runs once on load, follows timeline: 0% front -> 45% turning -> 50% peak 3/4 -> 100% return.
+     * - transform-box / transform-origin ensure children on the globe follow the same composite transform.
+     *
+     * Notes on coherence:
+     * - This is intentionally subtle (scale / skew / rotate / x-translation) so other element animations
+     *   (eyes, mouth, rim shadow, etc.) visually remain attached when the globe yaws.
+     * - We animate custom properties only inside keyframes per the collision-avoidance guideline.
+     */
+
+    /* ---- lane property declarations (added once) ---- */
+    @property --globe_base-tx1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    @property --globe_base-tx2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+    @property --globe_base-ty1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    @property --globe_base-ty2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+    @property --globe_base-rot1 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+    @property --globe_base-rot2 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+    @property --globe_base-sx1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --globe_base-sx2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    @property --globe_base-sy1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --globe_base-sy2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    /* optional lanes for shading/appearance (reserved for coherence with other animations) */
+    @property --globe_base-op1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --globe_base-op2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    @property --globe_base-blur1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    @property --globe_base-blur2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+    @property --globe_base-stroke1 { syntax: '<number>'; inherits: true; initial-value: 0; }
+    @property --globe_base-stroke2 { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+    @property --globe_base-bright1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --globe_base-bright2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    /* small extra lane for skew (used to emulate perspective). Added as it's required by the plan. */
+    @property --globe_base-skew1 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+    @property --globe_base-skew2 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+    /* ---- composer rule for the globe base (applies the lane vars into an actual transform) ---- */
+    .globe_base {
+        /* ensure the transform origin is the globe center so children follow the same motion */
+        transform-box: fill-box;          /* interpret transform-origin relative to the element's bbox */
+        transform-origin: 50% 50%;       /* center of the globe (derived from SVG circle center) */
+
+        /* lane defaults (ensure predictable start state even if @property isn't supported) */
+        --globe_base-tx1: 0px;
+        --globe_base-ty1: 0px;
+        --globe_base-rot1: 0deg;
+        --globe_base-sx1: 1;
+        --globe_base-sy1: 1;
+        --globe_base-skew1: 0deg;
+
+        /* Build transform from custom properties (keyframes will update these vars). */
+        transform:
+            translateX(var(--globe_base-tx1))
+            translateY(var(--globe_base-ty1))
+            rotate(var(--globe_base-rot1))
+            skewX(var(--globe_base-skew1))
+            scaleX(var(--globe_base-sx1))
+            scaleY(var(--globe_base-sy1));
+
+        /* performance hints - we are animating the custom props that feed transform */
+        will-change: transform, --globe_base-tx1, --globe_base-sx1, --globe_base-rot1;
+
+        /* animation longhand (one animation lane for the yaw) */
+        animation-name: globe_base-yaw;
+        animation-duration: 4s; /* total timeline */
+        animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1); /* ease-in-out variant */
+        animation-delay: 0s;
+        animation-iteration-count: 1;
+        animation-direction: normal;
+        animation-fill-mode: both; /* preserve end-state only until it returns to neutral at 100% */
+    }
+
+    /* ---- keyframes: change only custom properties (never write `transform` here) ---- */
+    @keyframes globe_base-yaw {
+        /* 0% \u2014 front (neutral) */
+        0% {
+            --globe_base-tx1: 0px;
+            --globe_base-ty1: 0px;
+            --globe_base-sx1: 1;
+            --globe_base-sy1: 1;
+            --globe_base-rot1: 0deg;
+            --globe_base-skew1: 0deg;
+
+            /* keep shading lanes neutral (coherence with shadow/mouth animations) */
+            --globe_base-op1: 1;
+            --globe_base-bright1: 1;
+        }
+
+        /* 45% \u2014 mid-turn: begin flattening and small rotate */
+        45% {
+            --globe_base-tx1: -10px;        /* move left slightly */
+            --globe_base-sx1: 0.88;         /* flatten horizontally to simulate perspective */
+            --globe_base-sy1: 1.02;         /* slight vertical stretch */
+            --globe_base-rot1: 4deg;        /* small rotation */
+            --globe_base-skew1: -6deg;      /* gentle skew to emphasize yaw */
+
+            /* subtle brightness/op adjustments to keep visual coherence with rim shadow */
+            --globe_base-bright1: 0.995;
+        }
+
+        /* 50% \u2014 peak 3/4 yaw (short pulse at the extreme) */
+        50% {
+            --globe_base-tx1: -20px;
+            --globe_base-sx1: 0.72;
+            --globe_base-sy1: 1.04;
+            --globe_base-rot1: 8deg;
+            --globe_base-skew1: -12deg;
+
+            /* slight dimming of one side could be picked up by other shading lanes */
+            --globe_base-bright1: 0.98;
+        }
+
+        /* 100% \u2014 return to neutral (end) */
+        100% {
+            --globe_base-tx1: 0px;
+            --globe_base-ty1: 0px;
+            --globe_base-sx1: 1;
+            --globe_base-sy1: 1;
+            --globe_base-rot1: 0deg;
+            --globe_base-skew1: 0deg;
+
+            --globe_base-bright1: 1;
+            --globe_base-op1: 1;
+        }
+    }
+
+    /* Compact accessibility: reduce motion for users who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+        .globe_base {
+            animation-duration: 0.001s;
+        }
+    }
+</style>
+2026-02-13 12:32:01 - INFO -   |=> Animating ocean_surface
+2026-02-13 12:32:40 - INFO - [AnimationGenerator]
+<style>
+    /*
+     * Ocean surface subtle wrap + contour reveal
+     *
+     * - Uses the same "lanes" pattern as globe_base: update only custom properties inside keyframes.
+     * - Timeline mirrors globe_base-yaw (0% -> 45% -> 50% -> 100%) so motion is perfectly synchronized.
+     * - Motion is intentionally subtle: small horizontal parallax, slight flatten/scale and tiny skew to
+     *   imply the ocean wrapping around the sphere. Opacity dips a hair at the peak so underlying
+     *   contours (already present in the artwork) read as if they slide into view.
+     *
+     * Notes:
+     * - We never write `transform` inside keyframes (collision-avoidance). Keyframes change only CSS
+     *   custom properties; the composer rule builds the transform from those lanes.
+     * - transform-box / transform-origin use the element's bbox center so children / nearby elements
+     *   remain visually coherent with globe_base yaw.
+     */
+
+    /* ---- lane property declarations (added once for ocean_surface) ---- */
+    @property --ocean_surface-tx1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    @property --ocean_surface-tx2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+    @property --ocean_surface-ty1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    @property --ocean_surface-ty2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+    @property --ocean_surface-rot1 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+    @property --ocean_surface-rot2 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+    @property --ocean_surface-sx1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --ocean_surface-sx2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    @property --ocean_surface-sy1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --ocean_surface-sy2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    /* optional appearance lanes (for subtle brightness/opacity changes) */
+    @property --ocean_surface-op1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --ocean_surface-op2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    @property --ocean_surface-blur1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    @property --ocean_surface-blur2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+    @property --ocean_surface-stroke1 { syntax: '<number>'; inherits: true; initial-value: 0; }
+    @property --ocean_surface-stroke2 { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+    @property --ocean_surface-bright1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --ocean_surface-bright2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    @property --ocean_surface-skew1 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+    @property --ocean_surface-skew2 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+    /* ---- composer rule for ocean_surface (applies lanes into real transform + opacity) ---- */
+    .ocean_surface {
+        /* center-based transform so motion matches globe_base and other parts */
+        transform-box: fill-box;
+        transform-origin: 50% 50%;
+
+        /* lane defaults (defensive fallback if @property unsupported) */
+        --ocean_surface-tx1: 0px;
+        --ocean_surface-ty1: 0px;
+        --ocean_surface-rot1: 0deg;
+        --ocean_surface-sx1: 1;
+        --ocean_surface-sy1: 1;
+        --ocean_surface-skew1: 0deg;
+        --ocean_surface-op1: 1;
+        --ocean_surface-bright1: 1;
+
+        /* Build transform from custom properties (keyframes will update these vars). 
+           Note: transform is only set here (not inside keyframes) to avoid collisions. */
+        transform:
+            translateX(var(--ocean_surface-tx1))
+            translateY(var(--ocean_surface-ty1))
+            rotate(var(--ocean_surface-rot1))
+            skewX(var(--ocean_surface-skew1))
+            scaleX(var(--ocean_surface-sx1))
+            scaleY(var(--ocean_surface-sy1));
+
+        /* Use opacity lane to create slight dim at peak (also keeps small highlights coherent) */
+        opacity: var(--ocean_surface-op1);
+
+        /* Subtle filter brightness control (uses CSS variable so future shaders can read it) */
+        filter: brightness(var(--ocean_surface-bright1)) blur(var(--ocean_surface-blur1));
+
+        /* performance hints - we're animating custom props that feed transform/opacity */
+        will-change: transform, opacity, --ocean_surface-tx1, --ocean_surface-sx1;
+
+        /* Animation lane - single animation synchronized with globe_base-yaw timeline */
+        animation-name: ocean_surface-wrap;
+        animation-duration: 4s;
+        animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1);
+        animation-delay: 0s;
+        animation-iteration-count: 1;
+        animation-direction: normal;
+        animation-fill-mode: both;
+    }
+
+    /* ---- keyframes: change only custom properties (never write `transform` here) ---- */
+    @keyframes ocean_surface-wrap {
+        /* 0% \u2014 front (neutral) */
+        0% {
+            --ocean_surface-tx1: 0px;
+            --ocean_surface-ty1: 0px;
+            --ocean_surface-sx1: 1;
+            --ocean_surface-sy1: 1;
+            --ocean_surface-rot1: 0deg;
+            --ocean_surface-skew1: 0deg;
+            --ocean_surface-op1: 1;
+            --ocean_surface-bright1: 1;
+            --ocean_surface-blur1: 0px;
+        }
+
+        /* 45% \u2014 mid-turn: begin subtle wrap (flatten horizontally a touch, small skew) */
+        45% {
+            --ocean_surface-tx1: -3px;        /* slight parallax before peak */
+            --ocean_surface-sx1: 0.94;        /* flatten horizontally for perspective */
+            --ocean_surface-sy1: 1.01;        /* tiny vertical stretch */
+            --ocean_surface-rot1: 2deg;       /* tiny rotate to follow globe yaw */
+            --ocean_surface-skew1: -4deg;     /* gentle skew that suggests curvature */
+            --ocean_surface-op1: 0.99;        /* barely perceptible dim */
+            --ocean_surface-bright1: 0.997;
+        }
+
+        /* 50% \u2014 peak 3/4 yaw (reveal hidden contours): stronger scale/skew, small translate, slight dim */
+        50% {
+            --ocean_surface-tx1: -6px;        /* horizontal parallax to reinforce wrap (requested -6px) */
+            --ocean_surface-sx1: 0.86;        /* more horizontal flattening at peak */
+            --ocean_surface-sy1: 1.03;        /* slight vertical compensation */
+            --ocean_surface-rot1: 4.5deg;     /* follow globe's peak rotation */
+            --ocean_surface-skew1: -10deg;    /* emphasize wrap */
+            --ocean_surface-op1: 0.96;        /* requested tiny opacity drop at peak */
+            --ocean_surface-bright1: 0.985;   /* subtle dim so darker contours read through */
+            --ocean_surface-blur1: 0px;       /* keep crisp; blur lane available for coherence */
+        }
+
+        /* 100% \u2014 return to neutral */
+        100% {
+            --ocean_surface-tx1: 0px;
+            --ocean_surface-ty1: 0px;
+            --ocean_surface-sx1: 1;
+            --ocean_surface-sy1: 1;
+            --ocean_surface-rot1: 0deg;
+            --ocean_surface-skew1: 0deg;
+            --ocean_surface-op1: 1;
+            --ocean_surface-bright1: 1;
+            --ocean_surface-blur1: 0px;
+        }
+    }
+
+    /* Compact accessibility: reduce motion for users who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+        .ocean_surface {
+            animation-duration: 0.001s;
+        }
+    }
+
+    /*
+     * Performance note:
+     * - This implementation animates only composited-friendly properties (transforms via variables
+     *   and opacity). No layout-affecting properties are animated. We keep the motion subtle so the
+     *   browser can composite the layer efficiently for smooth playback.
+     */
+</style>
+2026-02-13 12:32:40 - INFO -   |=> Animating left_land
+2026-02-13 12:33:03 - INFO - [AnimationGenerator]
+<style>
+    /**
+     * left_land parallax + inner-edge shadow lane
+     *
+     * - "Lanes" pattern: keyframes change only custom properties; the composer rule builds transform/filter.
+     * - Timeline and easing mirror globe_base / ocean_surface so motion stays synchronized.
+     * - We add a subtle drop-shadow-based inset (animated via CSS vars) to deepen the inner edge at peak.
+     *
+     * Notes on layout/coherence:
+     * - transform-box: fill-box and transform-origin: 50% 50% use the path's bbox center so the land
+     *   moves coherently with globe_base yaw and ocean_surface parallax. Transforms are intentionally
+     *   modest to avoid clipping/visual collisions with adjacent artwork.
+     */
+
+    /* ---- lane property declarations (added once for left_land) ---- */
+    @property --left_land-tx1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    @property --left_land-tx2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+    @property --left_land-ty1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    @property --left_land-ty2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+    @property --left_land-rot1 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+    @property --left_land-rot2 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+    @property --left_land-sx1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --left_land-sx2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    @property --left_land-sy1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --left_land-sy2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    /* appearance lanes for subtle shadow/op adjustments */
+    @property --left_land-op1 { syntax: '<number>'; inherits: true; initial-value: 0.12; }
+    @property --left_land-op2 { syntax: '<number>'; inherits: true; initial-value: 0.12; }
+
+    /* stroke / shadow offset lane (used to push the inner edge shadow) */
+    @property --left_land-stroke1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    @property --left_land-stroke2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+    /* small skew lane reserved for perspective subtlety */
+    @property --left_land-skew1 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+    @property --left_land-skew2 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+    /* ---- composer rule for left_land (builds transform + subtle shadow from lanes) ---- */
+    .left_land {
+        transform-box: fill-box;
+        transform-origin: 50% 50%;
+
+        /* defensive lane defaults (useful if @property is unsupported) */
+        --left_land-tx1: 0px;
+        --left_land-ty1: 0px;
+        --left_land-rot1: 0deg;
+        --left_land-sx1: 1;
+        --left_land-sy1: 1;
+        --left_land-skew1: 0deg;
+        --left_land-op1: 0.12;
+        --left_land-stroke1: 0px;
+
+        /* Compose transform from lanes (keyframes update only the vars) */
+        transform:
+            translateX(var(--left_land-tx1))
+            translateY(var(--left_land-ty1))
+            rotate(var(--left_land-rot1))
+            skewX(var(--left_land-skew1))
+            scaleX(var(--left_land-sx1))
+            scaleY(var(--left_land-sy1));
+
+        /*
+         * Use drop-shadow for the 'inner-edge' highlight/shadow effect. The horizontal offset of
+         * the drop-shadow is driven by --left_land-stroke1 so the shadow appears to slide/deepen.
+         * Color alpha is controlled by --left_land-op1. We intentionally keep blur at 0 for a
+         * crisp inset edge; the drop-shadow is subtle and performant.
+         */
+        filter: drop-shadow(var(--left_land-stroke1) 0px 0px rgba(0,0,0,var(--left_land-op1)));
+        /* performance hints */
+        will-change: transform, filter, --left_land-tx1, --left_land-sx1, --left_land-stroke1;
+
+        /* animation lane - synchronized with globe_base / ocean_surface */
+        animation-name: left_land-parallax;
+        animation-duration: 4s; /* timeline mirrors globe_base */
+        animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1);
+        animation-delay: 0s;
+        animation-iteration-count: 1;
+        animation-direction: normal;
+        animation-fill-mode: both;
+    }
+
+    /* ---- keyframes: change only custom properties (never write `transform` here) ---- */
+    @keyframes left_land-parallax {
+        /* 0% \u2014 front (neutral) */
+        0% {
+            --left_land-tx1: 0px;        /* no parallax at start */
+            --left_land-sx1: 1;         /* normal horizontal scale */
+            --left_land-sy1: 1;
+            --left_land-rot1: 0deg;
+            --left_land-skew1: 0deg;
+
+            /* inner edge shadow neutral */
+            --left_land-stroke1: 0px;
+            --left_land-op1: 0.12;
+        }
+
+        /* 45% \u2014 mid-turn (begin parallax & squash) */
+        45% {
+            --left_land-tx1: -14px;     /* modest move left to simulate parallax */
+            --left_land-sx1: 0.9;       /* horizontal squish */
+            --left_land-sy1: 1.01;      /* tiny vertical compensation */
+            --left_land-rot1: 2.5deg;   /* micro-rotation to follow globe yaw */
+            --left_land-skew1: -3deg;
+
+            /* shadow begins to deepen toward the inner edge */
+            --left_land-stroke1: 3px;
+            --left_land-op1: 0.14;
+        }
+
+        /* 50% \u2014 peak 3/4 yaw (strongest parallax/squash + inner edge deepens) */
+        50% {
+            --left_land-tx1: -26px;     /* requested stronger parallax at peak */
+            --left_land-sx1: 0.78;      /* requested stronger horizontal squish at peak */
+            --left_land-sy1: 1.02;
+            --left_land-rot1: 4.5deg;
+            --left_land-skew1: -6deg;
+
+            /* inner-edge shadow at maximum (4\u20136px requested; we go to 5px) */
+            --left_land-stroke1: 5px;
+            --left_land-op1: 0.18;
+        }
+
+        /* 100% \u2014 return to neutral (end) */
+        100% {
+            --left_land-tx1: 0px;
+            --left_land-ty1: 0px;
+            --left_land-sx1: 1;
+            --left_land-sy1: 1;
+            --left_land-rot1: 0deg;
+            --left_land-skew1: 0deg;
+
+            --left_land-stroke1: 0px;
+            --left_land-op1: 0.12;
+        }
+    }
+
+    /* Respect reduced-motion user preference */
+    @media (prefers-reduced-motion: reduce) {
+        .left_land {
+            animation-duration: 0.001s;
+        }
+    }
+</style>
+2026-02-13 12:33:03 - INFO -   |=> Animating central_land
+2026-02-13 12:33:51 - INFO - [AnimationGenerator]
+<style>
+/* central_land animation lanes + composer
+   - Uses the same "lanes" pattern as the rest of the file: keyframes modify only custom properties;
+     the composer rule builds the actual transform/filter/stroke from those lanes. This keeps the
+     transform property out of keyframes (collision-avoidance) and ensures the central island moves
+     in perfect sync with the globe_base / ocean_surface / left_land timeline.
+   - Animations run immediately on load and mirror the 4s timeline used elsewhere (0% -> 45% -> 50% -> 100%).
+*/
+
+/* ---- lane property declarations (added once for central_land) ---- */
+@property --central_land-tx1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --central_land-tx2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+@property --central_land-ty1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --central_land-ty2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+@property --central_land-rot1 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --central_land-rot2 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+@property --central_land-sx1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --central_land-sx2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+@property --central_land-sy1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --central_land-sy2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* appearance lanes (highlight & shadow control) */
+@property --central_land-op1 { syntax: '<number>'; inherits: true; initial-value: 0; } /* highlight stroke opacity */
+@property --central_land-op2 { syntax: '<number>'; inherits: true; initial-value: 0.12; } /* drop-shadow alpha */
+
+@property --central_land-blur1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --central_land-blur2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+@property --central_land-stroke1 { syntax: '<length>'; inherits: true; initial-value: 0px; } /* drop-shadow x-offset */
+@property --central_land-stroke2 { syntax: '<length>'; inherits: true; initial-value: 6px; }  /* highlight stroke width */
+
+@property --central_land-bright1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --central_land-bright2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* dash lane for highlight sweep (we map this to stroke-dashoffset) */
+@property --central_land-dash1 { syntax: '<length>'; inherits: true; initial-value: 200px; }
+
+/* ---- composer rule for central_land (applies lanes into real transform + subtle highlight/shadow) ---- */
+.central_land {
+    /* center the transform on the land's bbox so it moves coherently with globe yaw */
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+
+    /* defensive lane defaults (useful if @property unsupported) */
+    --central_land-tx1: 0px;
+    --central_land-ty1: 0px;
+    --central_land-rot1: 0deg;
+    --central_land-sx1: 1;
+    --central_land-sy1: 1;
+    --central_land-op1: 0;       /* highlight off by default */
+    --central_land-op2: 0.12;    /* subtle inner shadow default */
+    --central_land-stroke1: 0px; /* drop-shadow offset default */
+    --central_land-stroke2: 6px; /* highlight stroke width default */
+    --central_land-dash1: 200px; /* highlight dash offset default */
+
+    /* build the transform from lanes. Keyframes only change the custom properties. */
+    transform:
+        translateX(var(--central_land-tx1))
+        translateY(var(--central_land-ty1))
+        rotate(var(--central_land-rot1))
+        scaleX(var(--central_land-sx1))
+        scaleY(var(--central_land-sy1));
+
+    /* subtle bright/filter binding so other shaders can remain coherent */
+    filter: drop-shadow(var(--central_land-stroke1) 0px 0px rgba(0,0,0,var(--central_land-op2))) blur(var(--central_land-blur1));
+
+    /* highlight stroke (a thin, semi-transparent white stroke that will sweep across the land).
+       Using stroke + stroke-dashoffset to emulate a lighter overlay moving right-to-left.
+       stroke-opacity is driven by --central_land-op1 so the stroke only appears during the sweep.
+       We keep the stroke paint behind the fill visually by using a small stroke and round joins. */
+    stroke: rgba(255,255,255,var(--central_land-op1));
+    stroke-width: var(--central_land-stroke2);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+
+    /* stroke-dasharray/dashoffset for the sweeping highlight; dash offset is driven by a custom var */
+    stroke-dasharray: 140; /* reasonably large so the sweep reads as a moving band */
+    stroke-dashoffset: var(--central_land-dash1);
+
+    /* performance hints */
+    will-change: transform, filter, stroke-dashoffset, --central_land-tx1, --central_land-sx1, --central_land-dash1;
+
+    /*
+      Two synchronized animation lanes:
+       - central_land-yaw (moves the piece in space / scales / rotates)
+       - central_land-highlight (creates a short 30% opacity lighter overlay sweep between 30-55%)
+      Both use the same 4s total duration and easing as the other globe animations so they play
+      harmoniously with globe_base / ocean_surface / left_land.
+    */
+    animation-name: central_land-yaw, central_land-highlight;
+    animation-duration: 4s, 4s;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1), cubic-bezier(0.25, 0.9, 0.2, 1);
+    animation-delay: 0s, 0s;
+    animation-iteration-count: 1, 1;
+    animation-direction: normal, normal;
+    animation-fill-mode: both, both;
+}
+
+/* ---- keyframes: change only custom properties (never write `transform` here) ---- */
+/* Movement/scale/rotation + subtle inner-edge peel (drop-shadow offset + alpha) */
+@keyframes central_land-yaw {
+    /* 0% \u2014 neutral, front */
+    0% {
+        --central_land-tx1: 0px;
+        --central_land-ty1: 0px;
+        --central_land-sx1: 1;
+        --central_land-sy1: 1;
+        --central_land-rot1: 0deg;
+
+        /* inner-edge shadow neutral */
+        --central_land-stroke1: 0px;
+        --central_land-op2: 0.12;
+
+        /* ensure highlight is off at start */
+        --central_land-op1: 0;
+    }
+
+    /* 45% \u2014 mid-turn: begin stronger lateral shift + small rotate/scale down */
+    45% {
+        --central_land-tx1: -10px;   /* stronger lateral shift: land reads nearer */
+        --central_land-sx1: 0.98;    /* slight horizontal compression to hint perspective */
+        --central_land-sy1: 0.995;   /* tiny vertical compensation */
+        --central_land-rot1: 2deg;
+
+        /* peel begins on the right side: offset shadow toward +x to deepen right inner edge */
+        --central_land-stroke1: 3px;
+        --central_land-op2: 0.14;
+    }
+
+    /* 50% \u2014 peak 3/4 yaw: strongest shift/rotate and peel */
+    50% {
+        --central_land-tx1: -18px;   /* requested peak lateral shift */
+        --central_land-sx1: 0.96;    /* requested extra horizontal squish */
+        --central_land-sy1: 1.02;    /* slight vertical compensation for volume */
+        --central_land-rot1: 4deg;
+
+        /* inner-edge shadow at maximum \u2014 this simulates the right-side edge peeling away */
+        --central_land-stroke1: 5px; /* pushes the inner shadow/edge further right */
+        --central_land-op2: 0.18;
+    }
+
+    /* 100% \u2014 return to neutral */
+    100% {
+        --central_land-tx1: 0px;
+        --central_land-ty1: 0px;
+        --central_land-sx1: 1;
+        --central_land-sy1: 1;
+        --central_land-rot1: 0deg;
+
+        --central_land-stroke1: 0px;
+        --central_land-op2: 0.12;
+
+        --central_land-op1: 0; /* ensure highlight is also off by the end */
+        --central_land-dash1: 200px;
+    }
+}
+
+/* Highlight sweep: a short, subtle lighter overlay that sweeps right-to-left between 30% and 55% */
+@keyframes central_land-highlight {
+    /* off at the start so highlight only appears in the requested window */
+    0% {
+        --central_land-op1: 0;        /* no highlight */
+        --central_land-dash1: 200px;  /* start dash far so stroke is hidden */
+    }
+
+    /* keep it off until the sweep window begins (30%) */
+    30% {
+        --central_land-op1: 0;
+        --central_land-dash1: 200px;
+    }
+
+    /* reveal and begin the sweep (30-55% window). The opacity climbs to ~0.3 (30%) as requested */
+    35% {
+        --central_land-op1: 0.30;    /* highlight visible at ~30% opacity */
+        --central_land-dash1: 140px; /* start moving the dash toward the left */
+    }
+
+    /* mid-sweep */
+    45% {
+        --central_land-op1: 0.30;
+        --central_land-dash1: 80px;
+    }
+
+    /* sweep finishes by 55% \u2014 fade back out */
+    55% {
+        --central_land-op1: 0;
+        --central_land-dash1: 0px;
+    }
+
+    /* remain off for the rest of the timeline */
+    100% {
+        --central_land-op1: 0;
+        --central_land-dash1: 0px;
+    }
+}
+
+/* Compact accessibility: reduce motion for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .central_land {
+        animation-duration: 0.001s, 0.001s;
+    }
+}
+</style>
+2026-02-13 12:33:51 - INFO -   |=> Animating right_back_land
+2026-02-13 12:34:25 - INFO - [AnimationGenerator]
+<style>
+/* right_back_land: reveal from behind globe edge (opacity + scaleX + translateX) +
+   subtle inner-edge shadow/highlight so the newly visible side reads lit coherently
+   with globe_base / ocean_surface / land animations.
+
+   Implementation notes:
+   - Follows the "lanes" pattern used in the file: keyframes update only CSS custom properties.
+   - Composer rule builds the actual transform and filter from those lanes (no `transform` in keyframes).
+   - Two synchronized animation lanes:
+       1) right_back_land-reveal   (movement + opacity + scale)
+       2) right_back_land-highlight (short brightness/inner-shadow accent at the 3/4 peak)
+   - Timeline matches existing globe_base / ocean_surface (4s total, same easing) so motion is synchronized.
+   - The element is already inside a clipPath that ties to the globe mask (clip-path-2). That makes the
+     piece physically emerge from behind the sphere rim instead of just fading in.
+*/
+
+/* ---- lane property declarations (added once for right_back_land) ---- */
+@property --right_back_land-tx1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --right_back_land-tx2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+@property --right_back_land-ty1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --right_back_land-ty2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+@property --right_back_land-rot1 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --right_back_land-rot2 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+@property --right_back_land-sx1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --right_back_land-sx2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+@property --right_back_land-sy1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --right_back_land-sy2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* main visibility lane + secondary appearance lane for inner-edge shadow alpha */
+@property --right_back_land-op1 { syntax: '<number>'; inherits: true; initial-value: 0; }    /* overall opacity */
+@property --right_back_land-op2 { syntax: '<number>'; inherits: true; initial-value: 0.12; } /* inner shadow alpha */
+
+/* blur / shadow offset / brightness lanes */
+@property --right_back_land-blur1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --right_back_land-blur2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+@property --right_back_land-stroke1 { syntax: '<length>'; inherits: true; initial-value: 0px; } /* drop-shadow x-offset */
+@property --right_back_land-stroke2 { syntax: '<number>'; inherits: true; initial-value: 4; }    /* stroke width fallback */
+
+@property --right_back_land-bright1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --right_back_land-bright2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* small skew lane reserved for perspective */
+@property --right_back_land-skew1 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --right_back_land-skew2 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+/* ---- composer rule for right_back_land (build transform + subtle highlight/shadow) ---- */
+.right_back_land {
+    /* center the transform on the path's bbox so its motion matches globe yaw/parallax */
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+
+    /* defensive lane defaults (useful if @property unsupported) */
+    --right_back_land-tx1: 0px;
+    --right_back_land-ty1: 0px;
+    --right_back_land-rot1: 0deg;
+    --right_back_land-sx1: 1;
+    --right_back_land-sy1: 1;
+    --right_back_land-op1: 0;
+    --right_back_land-op2: 0.12;
+    --right_back_land-stroke1: 0px;
+    --right_back_land-blur1: 0px;
+    --right_back_land-bright1: 1;
+    --right_back_land-skew1: 0deg;
+
+    /* build transform from lanes (keyframes update the vars only) */
+    transform:
+        translateX(var(--right_back_land-tx1))
+        translateY(var(--right_back_land-ty1))
+        rotate(var(--right_back_land-rot1))
+        skewX(var(--right_back_land-skew1))
+        scaleX(var(--right_back_land-sx1))
+        scaleY(var(--right_back_land-sy1));
+
+    /* visibility lane */
+    opacity: var(--right_back_land-op1);
+
+    /* composite filter: inner-edge drop-shadow simulates the land emerging from behind the rim;
+       brightness lane allows quick lit accent when the piece rotates into view. */
+    filter:
+        drop-shadow(var(--right_back_land-stroke1) 0px 0px rgba(0,0,0,var(--right_back_land-op2)))
+        blur(var(--right_back_land-blur1)) brightness(var(--right_back_land-bright1));
+
+    /* hint to compositor: we're animating custom props that feed transform/opacity/filter */
+    will-change: transform, opacity, filter, --right_back_land-tx1, --right_back_land-sx1, --right_back_land-stroke1;
+
+    /* TWO synchronized animation lanes:
+       - reveal (movement + opacity + scale)      -> right_back_land-reveal
+       - highlight (brightness / subtle shadow)   -> right_back_land-highlight
+       Both use the same 4s timeline and easing as the globe_base so they are synchronized.
+    */
+    animation-name: right_back_land-reveal, right_back_land-highlight;
+    animation-duration: 4s, 4s;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1), cubic-bezier(0.25, 0.9, 0.2, 1);
+    animation-delay: 0s, 0s;
+    animation-iteration-count: 1, 1;
+    animation-direction: normal, normal;
+    animation-fill-mode: both, both;
+}
+
+/* ---- keyframes: change only custom properties (never write `transform` here) ---- */
+
+/* Movement / reveal: 0% hidden -> 45% partly visible -> 50% peak fully visible -> 100% hidden */
+@keyframes right_back_land-reveal {
+    0% {
+        --right_back_land-tx1: 6px;       /* start slightly tucked right (behind rim) */
+        --right_back_land-ty1: 0px;
+        --right_back_land-sx1: 0.85;      /* slightly flattened horizontally while hidden */
+        --right_back_land-sy1: 1;
+        --right_back_land-rot1: 0deg;
+        --right_back_land-skew1: -4deg;
+
+        --right_back_land-op1: 0;         /* fully hidden */
+        --right_back_land-stroke1: 0px;   /* no inner-edge shadow at start */
+        --right_back_land-op2: 0.08;      /* shadow alpha baseline (subtle) */
+        --right_back_land-bright1: 1;     /* neutral brightness */
+    }
+
+    /* mid-turn: begin to slide out and gain visibility */
+    45% {
+        --right_back_land-tx1: 0px;       /* parallax aligns with globe mid-turn */
+        --right_back_land-sx1: 0.95;      /* almost normal width */
+        --right_back_land-sy1: 1.01;
+        --right_back_land-rot1: 2.5deg;
+        --right_back_land-skew1: -6deg;
+
+        --right_back_land-op1: 0.60;      /* partial reveal */
+        --right_back_land-stroke1: 2px;   /* inner edge begins to appear (push right) */
+        --right_back_land-op2: 0.12;      /* shadow deepens a touch */
+        --right_back_land-bright1: 1.04;  /* slightly brighter as it turns toward the light */
+    }
+
+    /* 50% \u2014 peak 3/4 yaw: fully visible and momentarily brightest */
+    50% {
+        --right_back_land-tx1: -6px;      /* crosses the rim a little to the left to match yaw */
+        --right_back_land-sx1: 1;         /* normal scale at peak */
+        --right_back_land-sy1: 1.02;
+        --right_back_land-rot1: 4.5deg;
+        --right_back_land-skew1: -8deg;
+
+        --right_back_land-op1: 1;         /* fully visible at the peak */
+        --right_back_land-stroke1: 4px;   /* stronger inner-edge push when most exposed */
+        --right_back_land-op2: 0.18;      /* deeper inner shadow to read edge */
+        --right_back_land-bright1: 1.08;  /* subtle highlight so it reads lit from the same direction */
+    }
+
+    /* return to hidden over the rest of timeline (coherent with globe returning) */
+    100% {
+        --right_back_land-tx1: 6px;
+        --right_back_land-ty1: 0px;
+        --right_back_land-sx1: 0.85;
+        --right_back_land-sy1: 1;
+        --right_back_land-rot1: 0deg;
+        --right_back_land-skew1: 0deg;
+
+        --right_back_land-op1: 0;
+        --right_back_land-stroke1: 0px;
+        --right_back_land-op2: 0.08;
+        --right_back_land-bright1: 1;
+    }
+}
+
+/* Highlight accent: short brightness + micro shadow tweak between ~35% and ~55% (keeps the lit read strong).
+   This is layered as a separate animation lane to avoid mixing timing curves and to keep each lane focused. */
+@keyframes right_back_land-highlight {
+    0% {
+        --right_back_land-bright1: 1;
+        --right_back_land-op2: 0.08;
+        --right_back_land-blur1: 0px;
+    }
+
+    /* keep it off until just before the reveal window */
+    30% {
+        --right_back_land-bright1: 1;
+        --right_back_land-op2: 0.08;
+    }
+
+    /* ramp into subtle highlight (rise quickly) */
+    35% {
+        --right_back_land-bright1: 1.03;
+        --right_back_land-op2: 0.11;
+    }
+
+    /* peak brightness aligned with globe 3/4 apex */
+    45% {
+        --right_back_land-bright1: 1.06;
+        --right_back_land-op2: 0.14;
+    }
+
+    50% {
+        --right_back_land-bright1: 1.10; /* tiny, tasteful pop so the newly revealed edge reads lit */
+        --right_back_land-op2: 0.18;
+    }
+
+    /* fade the accent out as the globe returns */
+    55% {
+        --right_back_land-bright1: 1.03;
+        --right_back_land-op2: 0.12;
+    }
+
+    100% {
+        --right_back_land-bright1: 1;
+        --right_back_land-op2: 0.08;
+        --right_back_land-blur1: 0px;
+    }
+}
+
+/* Respect reduced-motion user preference: collapse animations to instantaneous change */
+@media (prefers-reduced-motion: reduce) {
+    .right_back_land {
+        animation-duration: 0.001s, 0.001s;
+    }
+}
+</style>
+2026-02-13 12:34:25 - INFO -   |=> Animating rim_shadow
+2026-02-13 12:35:06 - INFO - [AnimationGenerator]
+<style>
+/* rim_shadow animation lanes + composer
+   - Follows the "lanes" pattern used across the file: keyframes change only CSS custom properties;
+     the composer rule below builds the visible stroke/filter/transform from those lanes.
+   - Timeline matches other globe lanes (4s, same easing) so this rim shadow stays synchronized.
+   - We add a small "focal" lane (--rim_shadow-fx1) so a radial-gradient center (if present) can be driven
+     by this animation; additionally we animate brightness + blur + stroke to produce the visible effect now.
+   - IMPORTANT: keyframes below never write `transform` directly \u2014 they only update custom properties.
+*/
+
+/* ---- lane property declarations (added once for rim_shadow) ---- */
+@property --rim_shadow-tx1  { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --rim_shadow-tx2  { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+@property --rim_shadow-ty1  { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --rim_shadow-ty2  { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+@property --rim_shadow-rot1 { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+@property --rim_shadow-rot2 { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+
+@property --rim_shadow-sx1  { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --rim_shadow-sx2  { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+@property --rim_shadow-sy1  { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --rim_shadow-sy2  { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* appearance lanes required by the plan */
+@property --rim_shadow-op1   { syntax: '<number>'; inherits: true; initial-value: 0.8; }   /* visual opacity */
+@property --rim_shadow-op2   { syntax: '<number>'; inherits: true; initial-value: 0.18; }  /* drop-shadow alpha */
+
+@property --rim_shadow-blur1 { syntax: '<length>'; inherits: true; initial-value: 0.25px; } /* blur for softening */
+@property --rim_shadow-blur2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+@property --rim_shadow-stroke1 { syntax: '<length>'; inherits: true; initial-value: 0px; } /* drop-shadow x-offset */
+@property --rim_shadow-stroke2 { syntax: '<number>'; inherits: true; initial-value: 1; }    /* stroke width (thickness) */
+
+@property --rim_shadow-bright1 { syntax: '<number>'; inherits: true; initial-value: 1; } /* filter brightness */
+@property --rim_shadow-bright2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* small lane representing a "radial gradient focal X" (0-100 typically). This is provided once so
+   an inline radialGradient (if present) or a shader can bind to it. It is not required for the visible
+   rim animation, but included per the plan so gradient focal movement is available. */
+@property --rim_shadow-fx1 { syntax: '<number>'; inherits: true; initial-value: 50; }
+
+/* ---- composer rule for the rim_shadow (applies lanes into stroke/filter/transform) ---- */
+.rim_shadow {
+    /* ensure transforms are centered on the path's bbox for coherent, composited motion with globe */
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+
+    /* lane defensive defaults (useful if @property unsupported) */
+    --rim_shadow-tx1: 0px;
+    --rim_shadow-ty1: 0px;
+    --rim_shadow-rot1: 0deg;
+    --rim_shadow-sx1: 1;
+    --rim_shadow-sy1: 1;
+
+    --rim_shadow-op1: 0.8;
+    --rim_shadow-op2: 0.18;
+    --rim_shadow-blur1: 0.25px;
+    --rim_shadow-stroke1: 0px;
+    --rim_shadow-stroke2: 1; /* baseline 'thickness' */
+    --rim_shadow-bright1: 1;
+    --rim_shadow-fx1: 50;
+
+    /* compose transform from lanes (keyframes update only the vars; never set transform in keyframes) */
+    transform:
+        translateX(var(--rim_shadow-tx1))
+        translateY(var(--rim_shadow-ty1))
+        rotate(var(--rim_shadow-rot1))
+        scaleX(var(--rim_shadow-sx1))
+        scaleY(var(--rim_shadow-sy1));
+
+    /* stroke used to visually thicken/thin the rim edge (keeps the fill as designed) */
+    stroke: rgba(0,0,0,var(--rim_shadow-op2));
+    stroke-width: calc(var(--rim_shadow-stroke2)); /* thickness lane controls stroke width */
+
+    /* overall visibility + composited softening and brightness */
+    opacity: var(--rim_shadow-op1);
+    filter:
+        drop-shadow(var(--rim_shadow-stroke1) 0px 0px rgba(0,0,0,var(--rim_shadow-op2)))
+        blur(var(--rim_shadow-blur1))
+        brightness(var(--rim_shadow-bright1));
+
+    /* touchpoint for external shaders/gradients: provide the focal variable as a CSS custom property.
+       An inline radialGradient could bind to style() to read this value where supported. */
+    /* e.g. <stop style="stop-color:...; stop-opacity: style(--rim_shadow-fx1)" /> */
+
+    will-change: transform, opacity, filter, stroke-width, --rim_shadow-stroke2, --rim_shadow-blur1, --rim_shadow-op1, --rim_shadow-bright1;
+
+    /* two animation lanes:
+       - rim_shadow-yaw       : thickness / opacity / blur / slight x-offset (follows 0%->45%->50%->100% timeline)
+       - rim_shadow-focal     : small brightness + focal shift for radial shading (keeps conceptually separate)
+    */
+    animation-name: rim_shadow-yaw, rim_shadow-focal;
+    animation-duration: 4s, 4s;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1), cubic-bezier(0.25, 0.9, 0.2, 1);
+    animation-delay: 0s, 0s;
+    animation-iteration-count: 1, 1;
+    animation-direction: normal, normal;
+    animation-fill-mode: both, both;
+}
+
+/* ---- keyframes: change only custom properties (never write `transform` here) ---- */
+/* Main rim motion: thickness, opacity, blur and subtle drop-shadow offset to 'push' the inner edge */
+@keyframes rim_shadow-yaw {
+    0% {
+        --rim_shadow-stroke2: 1;        /* narrow path width / thin stroke */
+        --rim_shadow-op1: 0.80;         /* fairly visible at start */
+        --rim_shadow-blur1: 0.25px;     /* tight, crisp edge */
+        --rim_shadow-stroke1: 0px;      /* no pushed drop-shadow offset */
+        --rim_shadow-bright1: 1;        /* neutral brightness */
+        /* keep transform lanes neutral so collision avoidance is preserved */
+        --rim_shadow-tx1: 0px;
+        --rim_shadow-sx1: 1;
+    }
+
+    /* 45% \u2014 begin to deepen/thicken the rim a bit as the globe yaws */
+    45% {
+        --rim_shadow-stroke2: 3;        /* thicker edge to emphasize curvature */
+        --rim_shadow-op1: 0.50;         /* slight dimming to keep read against rim shadow */
+        --rim_shadow-blur1: 1.25px;     /* softer edge as shadow spreads */
+        --rim_shadow-stroke1: 2px;      /* push inner-edge drop-shadow right */
+        --rim_shadow-bright1: 0.99;     /* tiny global darken to imply light shift */
+        --rim_shadow-tx1: -6px;         /* small lateral follow so rim moves coherently */
+        --rim_shadow-sx1: 0.995;        /* micro perspective squash */
+    }
+
+    /* 50% \u2014 peak 3/4 yaw: maximum thickness/softness (short pulse at apex) */
+    50% {
+        --rim_shadow-stroke2: 5;        /* maximum requested thickness at apex */
+        --rim_shadow-op1: 0.45;         /* slightly dimmer so rim reads depressed */
+        --rim_shadow-blur1: 2.5px;      /* softer shadow at peak */
+        --rim_shadow-stroke1: 4px;      /* stronger inner-edge push */
+        --rim_shadow-bright1: 0.98;     /* small darkening to match light shift left */
+        --rim_shadow-tx1: -10px;
+        --rim_shadow-sx1: 0.98;
+    }
+
+    /* 100% \u2014 return to neutral (end) */
+    100% {
+        --rim_shadow-stroke2: 1;
+        --rim_shadow-op1: 0.80;
+        --rim_shadow-blur1: 0.25px;
+        --rim_shadow-stroke1: 0px;
+        --rim_shadow-bright1: 1;
+        --rim_shadow-tx1: 0px;
+        --rim_shadow-sx1: 1;
+    }
+}
+
+/* Focal/brightness lane \u2014 represents the radial gradient center shift and a micro brightness move.
+   This lane is separate so timing/ease can remain focused and to avoid mixing many responsibilities.
+   The numeric 'focal' value is provided (0..100) for external gradients/shaders; brightness here
+   creates the visible perceived shift even if a radialGradient element is not present. */
+@keyframes rim_shadow-focal {
+    0% {
+        --rim_shadow-fx1: 50;     /* center focal point (50% center) */
+        --rim_shadow-bright2: 1;  /* neutral */
+    }
+
+    /* 45% \u2014 shift focal point left (value reduced) as the globe turns and light shifts left */
+    45% {
+        --rim_shadow-fx1: 36;     /* move focal point left (numeric) */
+        --rim_shadow-bright2: 0.99;
+    }
+
+    /* 50% \u2014 peak shift to the left */
+    50% {
+        --rim_shadow-fx1: 28;     /* more left shift at apex */
+        --rim_shadow-bright2: 0.97;
+    }
+
+    /* return to neutral */
+    100% {
+        --rim_shadow-fx1: 50;
+        --rim_shadow-bright2: 1;
+    }
+}
+
+/* Reduce motion: collapse rim animation to instantaneous change for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .rim_shadow {
+        animation-duration: 0.001s, 0.001s;
+    }
+}
+</style>
+2026-02-13 12:35:06 - INFO -   |=> Animating eye_left
+2026-02-13 12:35:46 - INFO - [AnimationGenerator]
+<style>
+    /*
+     * eye_left animation lanes + composer
+     *
+     * - Follows the "lanes" pattern used across the SVG: keyframes update ONLY CSS custom properties;
+     *   composer rule builds the actual transform from those lanes. This avoids writing `transform`
+     *   inside keyframes and prevents animation collisions with other globe lanes.
+     * - Two lanes are provided:
+     *     1) primary lane (tx1/ty1/sx1/sy1/rot1) moves the whole eye with the globe (parallax + micro squash)
+     *     2) secondary lane (tx2/ty2/sx2/sy2) is reserved for the pupil micro-shift toward the viewer-side
+     *        (this lane is animated only on the dark pupil element so the white highlight remains visually pinned).
+     * - Animations mirror the existing globe timing (4s, same easing) so motion stays synchronized.
+     *
+     * Notes on selectors:
+     * - The SVG uses the class "eye_left" on both the dark pupil (fill="#312449") and the white highlight
+     *   (fill="#ffffff"). We apply the pupil-specific animation only to the dark pupil via an attribute
+     *   selector ([fill="#312449"]) so the pupil can shift independently while the highlight follows the
+     *   main-eye transform. This keeps both elements coherent and avoids modifying the SVG structure.
+     */
+
+    /* ---- lane property declarations (added once for eye_left) ---- */
+    @property --eye_left-tx1   { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    @property --eye_left-tx2   { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+    @property --eye_left-ty1   { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    @property --eye_left-ty2   { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+    @property --eye_left-rot1  { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+    @property --eye_left-rot2  { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+
+    @property --eye_left-sx1   { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --eye_left-sx2   { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    @property --eye_left-sy1   { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --eye_left-sy2   { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    /* optional appearance lanes (not used heavily here but declared for future coherence) */
+    @property --eye_left-op1   { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --eye_left-op2   { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    @property --eye_left-blur1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    @property --eye_left-blur2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+    @property --eye_left-stroke1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    @property --eye_left-stroke2 { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+    @property --eye_left-bright1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+    @property --eye_left-bright2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+    /*
+     * Composer rule:
+     * - Applies transform-box / transform-origin so the element transforms around its own bbox center,
+     *   making the eye remain visually coherent while the globe yaws.
+     * - The transform concatenates the primary (global eye) lane first and the secondary (pupil micro-offset)
+     *   lane second. The pupil element will receive both animations (global + pupil lane) while the white
+     *   highlight (no pupil animation) only receives the global motion because its pupil lanes remain 0.
+     */
+    .eye_left {
+        transform-box: fill-box;
+        transform-origin: 50% 50%;
+
+        /* defensive defaults (useful if @property unsupported) */
+        --eye_left-tx1: 0px;
+        --eye_left-ty1: 0px;
+        --eye_left-rot1: 0deg;
+        --eye_left-sx1: 1;
+        --eye_left-sy1: 1;
+
+        --eye_left-tx2: 0px;
+        --eye_left-ty2: 0px;
+        --eye_left-rot2: 0deg;
+        --eye_left-sx2: 1;
+        --eye_left-sy2: 1;
+
+        /* Build transform from lanes. Keyframes will update the custom properties only. */
+        transform:
+            translateX(var(--eye_left-tx1))
+            translateY(var(--eye_left-ty1))
+            rotate(var(--eye_left-rot1))
+            scaleX(var(--eye_left-sx1))
+            scaleY(var(--eye_left-sy1))
+            /* pupil/inner offset lane (keeps highlight/static parts stable when these remain 0) */
+            translateX(var(--eye_left-tx2))
+            translateY(var(--eye_left-ty2))
+            rotate(var(--eye_left-rot2))
+            scaleX(var(--eye_left-sx2))
+            scaleY(var(--eye_left-sy2));
+
+        /* keep pupils fully visible per spec (no opacity change) - op lanes reserved if needed later */
+        opacity: var(--eye_left-op1);
+
+        /* performance hints */
+        will-change: transform, --eye_left-tx1, --eye_left-sx1, --eye_left-tx2;
+
+        /*
+         * Primary animation lane: moves the whole eye subtly with the globe timeline (parallax + squash).
+         * Use longhand to match existing globe timing (4s) and easing for perfect synchronization.
+         */
+        animation-name: eye_left-yaw;
+        animation-duration: 4s;
+        animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1);
+        animation-delay: 0s;
+        animation-iteration-count: 1;
+        animation-direction: normal;
+        animation-fill-mode: both;
+    }
+
+    /*
+     * Pupil-specific animation:
+     * - Targets only the dark pupil element by selecting the eye_left element with the known fill color.
+     * - This element will therefore receive both the global eye_left-yaw animation (via .eye_left) and the
+     *   pupil micro-shift animation below (via this selector). The second animation updates only the tx2/ty2
+     *   lanes so the pupil appears to shift relative to the eye during the yaw.
+     *
+     * If the SVG's fill values are changed externally, adjust the attribute selector accordingly.
+     */
+    .eye_left[fill="#312449"] {
+        /* a separate animation lane for pupil micro-shift (same total duration to remain synchronized) */
+        animation-name: eye_left-yaw, eye_left-pupil-shift;
+        animation-duration: 4s, 4s;
+        animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1), cubic-bezier(0.25, 0.9, 0.2, 1);
+        animation-delay: 0s, 0s;
+        animation-iteration-count: 1, 1;
+        animation-direction: normal, normal;
+        animation-fill-mode: both, both;
+
+        /* ensure the pupil animation is hinted for compositor */
+        will-change: transform, --eye_left-tx2;
+    }
+
+    /* ---- keyframes: change ONLY custom properties (never write `transform` here) ---- */
+    @keyframes eye_left-yaw {
+        /* 0% \u2014 neutral front */
+        0% {
+            --eye_left-tx1: 0px;
+            --eye_left-ty1: 0px;
+            --eye_left-sx1: 1;
+            --eye_left-sy1: 1;
+            --eye_left-rot1: 0deg;
+
+            /* keep pupil lane neutral at start (so white highlight doesn't get pupil offset) */
+            --eye_left-tx2: 0px;
+            --eye_left-ty2: 0px;
+        }
+
+        /* 45% \u2014 mid-turn: small leftward parallax + micro squash */
+        45% {
+            --eye_left-tx1: -6px;     /* follow globe parallax */
+            --eye_left-ty1: -1px;
+            --eye_left-sx1: 0.98;     /* tiny horizontal flatten for perspective */
+            --eye_left-sy1: 0.995;    /* micro vertical compensation */
+            --eye_left-rot1: 1deg;
+
+            /* pupil micro-lane remains controlled by the pupil animation (kept neutral here) */
+        }
+
+        /* 50% \u2014 peak: stronger parallax + subtle vertical squash (suggests sphere turning) */
+        50% {
+            --eye_left-tx1: -10px;    /* requested peak left translation */
+            --eye_left-ty1: -2px;
+            --eye_left-sx1: 0.96;     /* requested slight horizontal shrink */
+            --eye_left-sy1: 0.96;     /* tiny squash to imply curvature */
+            --eye_left-rot1: 2deg;
+        }
+
+        /* 100% \u2014 return to neutral */
+        100% {
+            --eye_left-tx1: 0px;
+            --eye_left-ty1: 0px;
+            --eye_left-sx1: 1;
+            --eye_left-sy1: 1;
+            --eye_left-rot1: 0deg;
+
+            --eye_left-tx2: 0px;
+            --eye_left-ty2: 0px;
+        }
+    }
+
+    /* Pupil micro-shift: small movement toward the viewer-side (left on the globe) to sell perspective.
+       This animation runs in parallel with the main eye yaw and updates only the secondary lane(s). */
+    @keyframes eye_left-pupil-shift {
+        0% {
+            --eye_left-tx2: 0px;
+            --eye_left-ty2: 0px;
+            --eye_left-sx2: 1;
+            --eye_left-sy2: 1;
+        }
+
+        /* At mid-turn the pupil starts to bias toward viewer-side */
+        45% {
+            --eye_left-tx2: -2px;    /* slight shift toward viewer */
+            --eye_left-ty2: -0.5px;
+        }
+
+        /* Peak: stronger but still subtle pupil shift; keep pupil fully opaque for expression */
+        50% {
+            --eye_left-tx2: -3px;    /* more pronounced shift at apex */
+            --eye_left-ty2: -1px;
+        }
+
+        /* Return to neutral by the end of the timeline */
+        100% {
+            --eye_left-tx2: 0px;
+            --eye_left-ty2: 0px;
+            --eye_left-sx2: 1;
+            --eye_left-sy2: 1;
+        }
+    }
+
+    /* Compact accessibility: respect prefers-reduced-motion by collapsing the animations to near-instant */
+    @media (prefers-reduced-motion: reduce) {
+        .eye_left {
+            animation-duration: 0.001s;
+        }
+        .eye_left[fill="#312449"] {
+            animation-duration: 0.001s, 0.001s;
+        }
+    }
+</style>
+2026-02-13 12:35:46 - INFO -   |=> Animating eye_right
+2026-02-13 12:36:23 - INFO - [AnimationGenerator]
+<style>
+/* Eye (right) \u2014 lanes pattern + composer + keyframes
+   - Adds a dedicated set of @property lanes for the right eye and a small highlight (catch-light).
+   - Keyframes update only custom properties (never write 'transform' inside keyframes).
+   - Timings and easing mirror existing globe lanes so motion stays synchronized (4s, same cubic-bezier).
+   - Animations run immediately on load.
+*/
+
+/* ---- lane property declarations (added once for eye_right) ---- */
+@property --eye_right-tx1   { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --eye_right-ty1   { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --eye_right-rot1  { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+@property --eye_right-sx1   { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --eye_right-sy1   { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+@property --eye_right-tx2   { syntax: '<length>'; inherits: true; initial-value: 0px; } /* pupil micro-lane */
+@property --eye_right-ty2   { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --eye_right-rot2  { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+@property --eye_right-sx2   { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --eye_right-sy2   { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* appearance lanes (reserved/declared for coherence but not heavily used here) */
+@property --eye_right-op1   { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --eye_right-blur1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --eye_right-bright1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* ---- composer rule for the eye_right (applies lanes into an actual transform) ---- */
+.eye_right {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+
+    /* defensive defaults */
+    --eye_right-tx1: 0px;
+    --eye_right-ty1: 0px;
+    --eye_right-rot1: 0deg;
+    --eye_right-sx1: 1;
+    --eye_right-sy1: 1;
+
+    --eye_right-tx2: 0px;
+    --eye_right-ty2: 0px;
+    --eye_right-rot2: 0deg;
+    --eye_right-sx2: 1;
+    --eye_right-sy2: 1;
+
+    /* build transform from lanes (keyframes update only the vars) */
+    transform:
+        translateX(var(--eye_right-tx1))
+        translateY(var(--eye_right-ty1))
+        rotate(var(--eye_right-rot1))
+        scaleX(var(--eye_right-sx1))
+        scaleY(var(--eye_right-sy1))
+        /* pupil micro-lane applied after the main eye transform so pupil can shift relative to eye */
+        translateX(var(--eye_right-tx2))
+        translateY(var(--eye_right-ty2))
+        rotate(var(--eye_right-rot2))
+        scaleX(var(--eye_right-sx2))
+        scaleY(var(--eye_right-sy2));
+
+    will-change: transform, --eye_right-tx1, --eye_right-sx1, --eye_right-tx2;
+
+    /* single primary movement lane for the eye (yaw/parallax) */
+    animation-name: eye_right-yaw;
+    animation-duration: 4s;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1);
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-fill-mode: both;
+}
+
+/* The dark pupil element receives a second animation lane for the pupil micro-shift.
+   Selector targets the right pupil instance (the SVG uses fill="#312449" for pupils). */
+.eye_right[fill="#312449"] {
+    /* two lanes: main yaw (inherited) + pupil micro-shift */
+    animation-name: eye_right-yaw, eye_right-pupil-shift;
+    animation-duration: 4s, 4s;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1), cubic-bezier(0.25, 0.9, 0.2, 1);
+    animation-delay: 0s, 0s;
+    animation-iteration-count: 1, 1;
+    animation-direction: normal, normal;
+    animation-fill-mode: both, both;
+
+    will-change: transform, --eye_right-tx2;
+}
+
+/* ---- keyframes: update only custom properties (no `transform` written here) ---- */
+/* Main right-eye yaw: slightly stronger parallax than left eye (per plan) */
+@keyframes eye_right-yaw {
+    0% {
+        --eye_right-tx1: 0px;
+        --eye_right-ty1: 0px;
+        --eye_right-sx1: 1;
+        --eye_right-sy1: 1;
+        --eye_right-rot1: 0deg;
+
+        /* keep pupil-lane neutral at start */
+        --eye_right-tx2: 0px;
+        --eye_right-ty2: 0px;
+    }
+
+    /* 45% \u2014 mid-turn */
+    45% {
+        --eye_right-tx1: -8px;    /* stronger leftward parallax */
+        --eye_right-ty1: -1px;    /* tiny vertical follow */
+        --eye_right-sx1: 0.97;    /* modest horizontal flatten for perspective */
+        --eye_right-sy1: 0.995;
+        --eye_right-rot1: 1.5deg;
+    }
+
+    /* 50% \u2014 peak 3/4 yaw (short pulse at apex) */
+    50% {
+        --eye_right-tx1: -14px;   /* requested peak translation */
+        --eye_right-ty1: -2px;
+        --eye_right-sx1: 0.94;    /* requested peak scale */
+        --eye_right-sy1: 0.96;
+        --eye_right-rot1: 2.5deg;
+    }
+
+    100% {
+        --eye_right-tx1: 0px;
+        --eye_right-ty1: 0px;
+        --eye_right-sx1: 1;
+        --eye_right-sy1: 1;
+        --eye_right-rot1: 0deg;
+
+        --eye_right-tx2: 0px;
+        --eye_right-ty2: 0px;
+    }
+}
+
+/* Pupil micro-shift (secondary lane) \u2014 moves slightly inward (toward globe center) at peak */
+@keyframes eye_right-pupil-shift {
+    0% {
+        --eye_right-tx2: 0px;
+        --eye_right-ty2: 0px;
+        --eye_right-sx2: 1;
+        --eye_right-sy2: 1;
+    }
+
+    /* ramp during the mid-turn so motion feels natural */
+    45% {
+        --eye_right-tx2: -1.5px;  /* small inward bias */
+        --eye_right-ty2: -0.5px;
+    }
+
+    50% {
+        --eye_right-tx2: -2.5px;  /* peak inward motion to keep gaze coherent */
+        --eye_right-ty2: -1px;
+    }
+
+    100% {
+        --eye_right-tx2: 0px;
+        --eye_right-ty2: 0px;
+        --eye_right-sx2: 1;
+        --eye_right-sy2: 1;
+    }
+}
+
+/* ---- small catch-light (white highlight) slide
+   - The right catch-light in the SVG is the small white circle with id="Ellipse_22".
+   - We animate it independently: translate it a couple of pixels toward the light direction at apex.
+   - Uses its own tiny lane variables so we don't interfere with .eye_right lanes.
+*/
+
+/* highlight lanes */
+@property --eye_right-hl-tx1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --eye_right-hl-ty1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+#Ellipse_22 {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+
+    /* defensive defaults */
+    --eye_right-hl-tx1: 0px;
+    --eye_right-hl-ty1: 0px;
+
+    transform:
+        translateX(var(--eye_right-hl-tx1))
+        translateY(var(--eye_right-hl-ty1));
+
+    will-change: transform, --eye_right-hl-tx1;
+
+    /* single subtle lane; timing matches globe for synchronization */
+    animation-name: eye_right-hl-slide;
+    animation-duration: 4s;
+    animation-timing-function: cubic-bezier(0.25, 0.9, 0.2, 1);
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-fill-mode: both;
+}
+
+/* highlight keyframes: 0% centered -> 50% shifted ~-2.5px -> back */
+@keyframes eye_right-hl-slide {
+    0% {
+        --eye_right-hl-tx1: 0px;
+        --eye_right-hl-ty1: 0px;
+    }
+    45% {
+        --eye_right-hl-tx1: -1.5px;
+    }
+    50% {
+        --eye_right-hl-tx1: -2.5px; /* small inward slide to match light/angle shift */
+    }
+    100% {
+        --eye_right-hl-tx1: 0px;
+        --eye_right-hl-ty1: 0px;
+    }
+}
+
+/* Respect reduced-motion preference: collapse animations for users who request reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .eye_right,
+    .eye_right[fill="#312449"],
+    #Ellipse_22 {
+        animation-duration: 0.001s !important;
+        transition: none !important;
+    }
+}
+</style>
+2026-02-13 12:36:23 - INFO -   |=> Animating mouth_group
+2026-02-13 12:37:06 - INFO - [AnimationGenerator]
+<style>
+/* mouth_group animation lanes + composer
+   - Implements the "lanes" pattern used elsewhere in the file: keyframes change only CSS custom properties;
+     the composer rules below build the actual transform/filter/opacity from those lanes. This avoids writing
+     `transform` inside keyframes and prevents collisions with other globe lanes.
+   - Two synchronized lanes:
+       1) mouth_group-yaw     -> moves the whole mouth (translate/scale/skew) and nudges an interior shadow
+       2) mouth_group-tongue  -> moves the inner red tongue vertically (reveal) in the 30-55% window
+   - Timeline and easing mirror the globe lanes (4s, same cubic-bezier) so the mouth motion stays synchronized.
+*/
+
+/* ---- lane property declarations (added once for mouth_group) ---- */
+@property --mouth_group-tx1    { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --mouth_group-ty1    { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --mouth_group-rot1   { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+@property --mouth_group-sx1    { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --mouth_group-sy1    { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* secondary lane: used for tongue vertical reveal + tiny pupil-like adjustments if needed */
+@property --mouth_group-tx2    { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --mouth_group-ty2    { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --mouth_group-rot2   { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+@property --mouth_group-sx2    { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --mouth_group-sy2    { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* appearance lanes used for the tiny inner shadow and micro-brightness shifts */
+@property --mouth_group-op1    { syntax: '<number>'; inherits: true; initial-value: 1; }    /* overall opacity (reserved) */
+@property --mouth_group-op2    { syntax: '<number>'; inherits: true; initial-value: 0.14; } /* inner-shadow alpha */
+
+@property --mouth_group-blur1  { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --mouth_group-stroke1{ syntax: '<length>'; inherits: true; initial-value: 0px; }  /* inner-shadow x-offset */
+
+@property --mouth_group-bright1{ syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* small extra lane for skew (used by the plan to emulate perspective) */
+@property --mouth_group-skew1  { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+/* ---- composer rule for the mouth_group (applies lane-vars into a real transform + small filters) ---- */
+.mouth_group {
+    /* center transforms on the group's bbox so motion remains coherent with globe yaw */
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+
+    /* defensive defaults (useful if @property unsupported) */
+    --mouth_group-tx1: 0px;
+    --mouth_group-ty1: 0px;
+    --mouth_group-rot1: 0deg;
+    --mouth_group-sx1: 1;
+    --mouth_group-sy1: 1;
+    --mouth_group-skew1: 0deg;
+
+    --mouth_group-tx2: 0px;
+    --mouth_group-ty2: 0px;
+    --mouth_group-sx2: 1;
+    --mouth_group-sy2: 1;
+
+    --mouth_group-op1: 1;
+    --mouth_group-op2: 0.14;
+    --mouth_group-blur1: 0px;
+    --mouth_group-stroke1: 0px;
+    --mouth_group-bright1: 1;
+
+    /* build transform from custom-property lanes (keyframes update only the vars) */
+    transform:
+        translateX(var(--mouth_group-tx1))
+        translateY(var(--mouth_group-ty1))
+        rotate(var(--mouth_group-rot1))
+        skewX(var(--mouth_group-skew1))
+        scaleX(var(--mouth_group-sx1))
+        scaleY(var(--mouth_group-sy1));
+
+    /* overall visibility lane (reserved) and subtle composited filter so inner shadow/brightness stay GPU-friendly */
+    opacity: var(--mouth_group-op1);
+    filter: blur(var(--mouth_group-blur1)) brightness(var(--mouth_group-bright1));
+
+    will-change: transform, filter, --mouth_group-tx1, --mouth_group-sx1, --mouth_group-stroke1;
+
+    /* TWO synchronized animation lanes:
+         - mouth_group-yaw     (main movement + inner shadow push)
+         - mouth_group-tongue  (vertical tongue reveal)
+       Both use the same 4s duration and easing as the globe so they are synchronized.
+    */
+    animation-name: mouth_group-yaw, mouth_group-tongue;
+    animation-duration: 4s, 4s;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1), cubic-bezier(0.25, 0.9, 0.2, 1);
+    animation-delay: 0s, 0s;
+    animation-iteration-count: 1, 1;
+    animation-direction: normal, normal;
+    animation-fill-mode: both, both;
+}
+
+/* ---- composer for the inner red tongue (Ellipse_25) which is inside the mouth clipPath.
+       The tongue will use the secondary lane (tx2/ty2/etc) so it can reveal independently while
+       remaining in the mouth coordinate space. We also apply an inner drop-shadow whose horizontal offset
+       is driven by --mouth_group-stroke1 so it reads lit correctly as the globe yaws. ---- */
+.mouth_group #Ellipse_25 {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+
+    /* defensive defaults (inherit will provide values if missing) */
+    --mouth_group-ty2: 0px;
+    --mouth_group-tx2: 0px;
+    --mouth_group-sx2: 1;
+    --mouth_group-sy2: 1;
+    --mouth_group-stroke1: 0px;
+    --mouth_group-op2: 0.14;
+    --mouth_group-blur1: 0px;
+
+    /* tongue transform uses the secondary lane so the clip reveals more red at apex */
+    transform:
+        translateX(var(--mouth_group-tx2))
+        translateY(var(--mouth_group-ty2))
+        scaleX(var(--mouth_group-sx2))
+        scaleY(var(--mouth_group-sy2));
+
+    /* subtle internal shadow to sell the lip / depth; horizontal offset is lane-driven */
+    filter: drop-shadow(var(--mouth_group-stroke1) 0px 0px rgba(0,0,0,var(--mouth_group-op2))) blur(var(--mouth_group-blur1));
+
+    will-change: transform, filter, --mouth_group-ty2, --mouth_group-stroke1;
+}
+
+/* ---- keyframes: change ONLY custom properties (never write `transform` here) ---- */
+
+/* Main mouth motion: follows the same 0% -> 45% -> 50% -> 100% timeline used by globe lanes */
+@keyframes mouth_group-yaw {
+    /* 0% \u2014 neutral front */
+    0% {
+        --mouth_group-tx1: 0px;
+        --mouth_group-ty1: 0px;
+        --mouth_group-sx1: 1;
+        --mouth_group-sy1: 1;
+        --mouth_group-rot1: 0deg;
+        --mouth_group-skew1: 0deg;
+
+        /* inner shadow neutral */
+        --mouth_group-stroke1: 0px;
+        --mouth_group-op2: 0.14;
+        --mouth_group-bright1: 1;
+    }
+
+    /* 45% \u2014 mid-turn: small left translation, tiny downward shift and micro squash; shadow begins to push right */
+    45% {
+        --mouth_group-tx1: -12px;       /* requested parallax left */
+        --mouth_group-ty1: 2px;
+        --mouth_group-sx1: 0.98;        /* slight horizontal flatten */
+        --mouth_group-sy1: 0.98;
+        --mouth_group-rot1: 0deg;
+        --mouth_group-skew1: -4deg;     /* gentle skew to emphasize yaw */
+
+        /* inner shadow starts moving to the right (light shifts left) and deepens slightly */
+        --mouth_group-stroke1: 2px;
+        --mouth_group-op2: 0.16;
+        --mouth_group-bright1: 0.995;
+    }
+
+    /* 50% \u2014 peak 3/4 yaw: stronger translation/flattening/skew; inner shadow at maximum push */
+    50% {
+        --mouth_group-tx1: -22px;       /* requested peak translation */
+        --mouth_group-ty1: 4px;
+        --mouth_group-sx1: 0.95;
+        --mouth_group-sy1: 0.95;
+        --mouth_group-rot1: 0deg;
+        --mouth_group-skew1: -8deg;
+
+        /* inner shadow pushes further right and darkens a hair to read the new rim angle */
+        --mouth_group-stroke1: 4px;
+        --mouth_group-op2: 0.20;
+        --mouth_group-bright1: 0.98;
+    }
+
+    /* 100% \u2014 return to neutral */
+    100% {
+        --mouth_group-tx1: 0px;
+        --mouth_group-ty1: 0px;
+        --mouth_group-sx1: 1;
+        --mouth_group-sy1: 1;
+        --mouth_group-rot1: 0deg;
+        --mouth_group-skew1: 0deg;
+
+        --mouth_group-stroke1: 0px;
+        --mouth_group-op2: 0.14;
+        --mouth_group-bright1: 1;
+    }
+}
+
+/* Tongue reveal: a short, subtle vertical move (reveal) timed to the apex so the red becomes slightly more visible.
+   This runs in parallel with the mouth_group-yaw animation and only updates the secondary lane(s) used by the ellipse. */
+@keyframes mouth_group-tongue {
+    0% {
+        --mouth_group-ty2: 0px;   /* tongue start - clipped more */
+        --mouth_group-tx2: 0px;
+        --mouth_group-sx2: 1;
+        --mouth_group-sy2: 1;
+    }
+
+    /* keep it mostly hidden until the reveal window */
+    30% {
+        --mouth_group-ty2: 0px;
+    }
+
+    /* begin reveal */
+    45% {
+        --mouth_group-ty2: -1.5px;  /* small upward shift relative to the clip */
+    }
+
+    /* peak: show a little more red at the apex (requested) */
+    50% {
+        --mouth_group-ty2: -3px;    /* lowers the clip's apparent cover -> more tongue visible */
+    }
+
+    /* return to hidden by the end */
+    100% {
+        --mouth_group-ty2: 0px;
+    }
+}
+
+/* Respect reduced-motion preference: collapse these mouth animations to near-instant for users who request reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .mouth_group {
+        animation-duration: 0.001s, 0.001s !important;
+    }
+    .mouth_group #Ellipse_25 {
+        animation-duration: 0.001s !important;
+    }
+}
+</style>
+2026-02-13 12:37:06 - INFO -   |=> Animating notes_on_timing_and_grouping
+2026-02-13 12:37:42 - INFO - [AnimationGenerator]
+<style>
+/* notes_on_timing_and_grouping
+   - "Lanes" pattern: keyframes update only CSS custom properties; the composer (.notes_on_timing_and_grouping)
+     composes the actual transform/filter/opacity from those lanes. This prevents transform collisions with
+     other SVG animations and keeps the element visually coherent with the globe's 4s 3/4-yaw.
+   - Master timeline: 4s, single-run, easing matches globe (cubic-bezier(0.2,0.9,0.2,1)). A short, focused
+     micro-pop lane uses a quicker ease so small expressive motion reads as a nested micro-animation while
+     remaining perfectly synchronized to the master timeline.
+   - All transforms use transform-box: fill-box and transform-origin: 50% 50% so the group moves around its
+     own bbox center and stays aligned with the globe children.
+*/
+
+/* ---- lane property declarations (added once) ---- */
+@property --notes_on_timing_and_grouping-tx1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --notes_on_timing_and_grouping-tx2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+@property --notes_on_timing_and_grouping-ty1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --notes_on_timing_and_grouping-ty2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+@property --notes_on_timing_and_grouping-rot1 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --notes_on_timing_and_grouping-rot2 { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+@property --notes_on_timing_and_grouping-sx1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --notes_on_timing_and_grouping-sx2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+@property --notes_on_timing_and_grouping-sy1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --notes_on_timing_and_grouping-sy2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+@property --notes_on_timing_and_grouping-op1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --notes_on_timing_and_grouping-op2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+@property --notes_on_timing_and_grouping-blur1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --notes_on_timing_and_grouping-blur2 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+@property --notes_on_timing_and_grouping-stroke1 { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --notes_on_timing_and_grouping-stroke2 { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+@property --notes_on_timing_and_grouping-bright1 { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --notes_on_timing_and_grouping-bright2 { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* ---- composer rule: apply lanes into an actual transform + minimal filter/opacity ---- */
+.notes_on_timing_and_grouping {
+    /* center-based transforms so motion matches globe and child features */
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+
+    /* defensive defaults (useful if @property unsupported) */
+    --notes_on_timing_and_grouping-tx1: 0px;
+    --notes_on_timing_and_grouping-ty1: 0px;
+    --notes_on_timing_and_grouping-rot1: 0deg;
+    --notes_on_timing_and_grouping-sx1: 1;
+    --notes_on_timing_and_grouping-sy1: 1;
+
+    --notes_on_timing_and_grouping-tx2: 0px;
+    --notes_on_timing_and_grouping-ty2: 0px;
+    --notes_on_timing_and_grouping-rot2: 0deg;
+    --notes_on_timing_and_grouping-sx2: 1;
+    --notes_on_timing_and_grouping-sy2: 1;
+
+    --notes_on_timing_and_grouping-op1: 1;
+    --notes_on_timing_and_grouping-op2: 1;
+    --notes_on_timing_and_grouping-blur1: 0px;
+    --notes_on_timing_and_grouping-stroke1: 0px;
+    --notes_on_timing_and_grouping-bright1: 1;
+
+    /* Compose transform from lanes. Note: keyframes update only the custom properties (collision avoidance). */
+    transform:
+        translateX(var(--notes_on_timing_and_grouping-tx1))
+        translateY(var(--notes_on_timing_and_grouping-ty1))
+        rotate(var(--notes_on_timing_and_grouping-rot1))
+        scaleX(var(--notes_on_timing_and_grouping-sx1))
+        scaleY(var(--notes_on_timing_and_grouping-sy1))
+        /* secondary micro lane applied after primary to allow nested micro-motions (pops, pupil nudges etc.) */
+        translateX(var(--notes_on_timing_and_grouping-tx2))
+        translateY(var(--notes_on_timing_and_grouping-ty2))
+        rotate(var(--notes_on_timing_and_grouping-rot2))
+        scaleX(var(--notes_on_timing_and_grouping-sx2))
+        scaleY(var(--notes_on_timing_and_grouping-sy2));
+
+    /* subtle visibility/appearance lanes so the piece reads lit with other moving parts */
+    opacity: var(--notes_on_timing_and_grouping-op1);
+    filter: blur(var(--notes_on_timing_and_grouping-blur1)) brightness(var(--notes_on_timing_and_grouping-bright1));
+
+    /* performance hint - we animate the custom props that feed transform/opacity/filter */
+    will-change: transform, opacity, filter, --notes_on_timing_and_grouping-tx1, --notes_on_timing_and_grouping-sx1, --notes_on_timing_and_grouping-tx2;
+
+    /*
+      Two animation lanes:
+        - main yaw (movement/scale/rotate)         -> notes_on_timing_and_grouping-yaw
+        - micro expressive pop / settle (short)    -> notes_on_timing_and_grouping-pop
+      Both share the same total duration so they remain synchronized with the globe and child animations.
+    */
+    animation-name: notes_on_timing_and_grouping-yaw, notes_on_timing_and_grouping-pop;
+    animation-duration: 4s, 4s;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1), cubic-bezier(0.0, 0.0, 0.2, 1);
+    animation-delay: 0s, 0s;
+    animation-iteration-count: 1, 1;
+    animation-direction: normal, normal;
+    animation-fill-mode: both, both;
+}
+
+/* ---- keyframes: change ONLY custom properties (never write `transform` inside keyframes) ---- */
+/* Main yaw: read as a leftward 3/4-turn and return; anchors at 0%->45%->50%->100% to match other globe lanes */
+@keyframes notes_on_timing_and_grouping-yaw {
+    /* neutral front */
+    0% {
+        --notes_on_timing_and_grouping-tx1: 0px;
+        --notes_on_timing_and_grouping-ty1: 0px;
+        --notes_on_timing_and_grouping-sx1: 1;
+        --notes_on_timing_and_grouping-sy1: 1;
+        --notes_on_timing_and_grouping-rot1: 0deg;
+
+        --notes_on_timing_and_grouping-op1: 1;
+        --notes_on_timing_and_grouping-bright1: 1;
+        --notes_on_timing_and_grouping-blur1: 0px;
+    }
+
+    /* mid-turn: begin flattening & shift left slightly to follow globe yaw */
+    45% {
+        --notes_on_timing_and_grouping-tx1: -9px;     /* modest left parallax */
+        --notes_on_timing_and_grouping-ty1: -1px;     /* tiny vertical follow */
+        --notes_on_timing_and_grouping-sx1: 0.90;     /* horizontal flatten to suggest perspective */
+        --notes_on_timing_and_grouping-sy1: 1.02;     /* slight vertical compensation */
+        --notes_on_timing_and_grouping-rot1: 3.5deg;
+
+        --notes_on_timing_and_grouping-op1: 0.995;    /* micro dim to read with rim shadow */
+        --notes_on_timing_and_grouping-bright1: 0.995;
+    }
+
+    /* peak: stronger left shift and flatten; short hold at apex so reveals read naturally */
+    50% {
+        --notes_on_timing_and_grouping-tx1: -18px;    /* peak lateral displacement */
+        --notes_on_timing_and_grouping-ty1: -2px;
+        --notes_on_timing_and_grouping-sx1: 0.76;     /* stronger squish at apex */
+        --notes_on_timing_and_grouping-sy1: 1.04;
+        --notes_on_timing_and_grouping-rot1: 7.5deg;
+
+        --notes_on_timing_and_grouping-op1: 0.98;
+        --notes_on_timing_and_grouping-bright1: 0.98;
+    }
+
+    /* return to neutral */
+    100% {
+        --notes_on_timing_and_grouping-tx1: 0px;
+        --notes_on_timing_and_grouping-ty1: 0px;
+        --notes_on_timing_and_grouping-sx1: 1;
+        --notes_on_timing_and_grouping-sy1: 1;
+        --notes_on_timing_and_grouping-rot1: 0deg;
+
+        --notes_on_timing_and_grouping-op1: 1;
+        --notes_on_timing_and_grouping-bright1: 1;
+        --notes_on_timing_and_grouping-blur1: 0px;
+    }
+}
+
+/* Micro expressive pop: a short nested motion (subtle scale/vertical nudge) timed into the 35\u201355% window.
+   This lane uses a quicker perceived response via its timing function while remaining inside the master 4s timeline. */
+@keyframes notes_on_timing_and_grouping-pop {
+    /* start neutral (hidden until the reveal window) */
+    0% {
+        --notes_on_timing_and_grouping-tx2: 0px;
+        --notes_on_timing_and_grouping-ty2: 0px;
+        --notes_on_timing_and_grouping-sx2: 1;
+        --notes_on_timing_and_grouping-sy2: 1;
+        --notes_on_timing_and_grouping-rot2: 0deg;
+        --notes_on_timing_and_grouping-op2: 1;
+    }
+
+    /* remain still until just before the reveal so pop is properly timed */
+    30% {
+        --notes_on_timing_and_grouping-sx2: 1;
+        --notes_on_timing_and_grouping-sy2: 1;
+        --notes_on_timing_and_grouping-ty2: 0px;
+    }
+
+    /* quick engage: small upward nudge and brief squash/stretch to sell volume */
+    35% {
+        --notes_on_timing_and_grouping-sx2: 1.06;
+        --notes_on_timing_and_grouping-sy2: 0.98;
+        --notes_on_timing_and_grouping-ty2: -1.5px;
+    }
+
+    /* peak pop (fast, expressive), aligned slightly before apex for a natural feel */
+    45% {
+        --notes_on_timing_and_grouping-sx2: 1.12;
+        --notes_on_timing_and_grouping-sy2: 0.94;
+        --notes_on_timing_and_grouping-ty2: -4px;
+        --notes_on_timing_and_grouping-rot2: 1deg;
+        --notes_on_timing_and_grouping-op2: 1;
+    }
+
+    /* settle while the main yaw holds at apex (50%) then fade out the micro */
+    55% {
+        --notes_on_timing_and_grouping-sx2: 0.98;
+        --notes_on_timing_and_grouping-sy2: 1.02;
+        --notes_on_timing_and_grouping-ty2: -1px;
+        --notes_on_timing_and_grouping-rot2: 0deg;
+        --notes_on_timing_and_grouping-op2: 1;
+    }
+
+    /* return fully neutral by the time the globe returns */
+    100% {
+        --notes_on_timing_and_grouping-tx2: 0px;
+        --notes_on_timing_and_grouping-ty2: 0px;
+        --notes_on_timing_and_grouping-sx2: 1;
+        --notes_on_timing_and_grouping-sy2: 1;
+        --notes_on_timing_and_grouping-rot2: 0deg;
+        --notes_on_timing_and_grouping-op2: 1;
+    }
+}
+
+/* Respect reduced-motion user preference: collapse to near-instant so the element doesn't animate for those users */
+@media (prefers-reduced-motion: reduce) {
+    .notes_on_timing_and_grouping {
+        animation-duration: 0.001s, 0.001s !important;
+        transition: none !important;
+    }
+}
+</style>
+2026-02-13 12:37:42 - INFO - [HTMLPalette] Saved HTML to logs/test-2026-02-13-12-23/result.html
