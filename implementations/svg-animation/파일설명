@@ -1,0 +1,5 @@
+experiments.py	base shape 정의, 실험 config
+point_mlp.py	LocalMLP, GlobalMLP, apply 함수
+shape_loss.py	삼각분할 전처리, ARAP loss
+sds_loss.py	SDS gradient 계산
+train_mlp.py	전체 루프 조립
