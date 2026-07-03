@@ -1,64 +1,22 @@
 import os
 import sys
 import builtins
-sys.path.insert(0, '/mnt/8TB_1/JIU/projects/svg_smoke')
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _THIS_DIR)
+sys.path.insert(0, os.path.join(_THIS_DIR, '..', 'common'))
 
 import argparse
-import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-import pydiffvg
-import imageio
 from diffusers import DiffusionPipeline
 
 from delta_applicator import apply_delta
 from sds_loss import sds_loss
-from vmc_sds_loss import vmc_loss, TemporalHookManager
+from vmc_motion_loss import vmc_loss, TemporalHookManager
 from keyframe_delta import KeyframeDelta
-from experiments import EXPERIMENTS
-
-
-# ── Utilities ─────────────────────────────────────────────────────────────────
-def get_text_embeddings(pipe, prompt: str, device) -> torch.Tensor:
-    """
-    Returns (2, 77, 768) tensor: [uncond_embedding, cond_embedding]
-    """
-    tokenizer    = pipe.tokenizer
-    text_encoder = pipe.text_encoder
-    tokens = tokenizer(
-        [prompt, ""],
-        padding="max_length",
-        max_length=tokenizer.model_max_length,
-        truncation=True,
-        return_tensors="pt",
-    )
-    with torch.no_grad():
-        embeddings = text_encoder(tokens.input_ids.to(device))[0]
-    return embeddings.flip(0)
-
-
-def render_frame(
-    shapes: list,
-    shape_groups: list,
-    canvas_size: int = 512,
-    seed: int = 0,
-) -> torch.Tensor:
-    """Returns (3, H, W) float32 tensor in [0, 1]."""
-    W = H = canvas_size
-    scene_args = pydiffvg.RenderFunction.serialize_scene(W, H, shapes, shape_groups)
-    render = pydiffvg.RenderFunction.apply
-    img = render(W, H, 2, 2, seed, None, *scene_args)
-    return img[..., :3].permute(2, 0, 1)
-
-
-def save_gif(frames_tensor: torch.Tensor, path: str, fps: int = 8):
-    """Save (T, 3, H, W) float32 tensor as GIF."""
-    frames_np = (
-        frames_tensor.detach().cpu().clamp(0, 1)
-        .permute(0, 2, 3, 1).numpy() * 255
-    ).astype(np.uint8)
-    imageio.mimsave(path, frames_np, fps=fps)
+from scene_configs import EXPERIMENTS
+from render_utils import get_text_embeddings, render_frame, save_gif
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
@@ -126,7 +84,7 @@ def main():
         "--n_iters",
         type=int,
         default=None,
-        help="학습 iteration 수 (기본값: experiments.py cfg.n_iters)",
+        help="학습 iteration 수 (기본값: scene_configs.py cfg.n_iters)",
     )
     # ── Keyframe 옵션 ──────────────────────────────────
     parser.add_argument(
@@ -191,14 +149,14 @@ def main():
     mono_tag   = f"_mono{args.mono_axis}{args.mono_w}" if args.keyframe and args.mono_w > 0.0 else ""
     noscale_tag = "_noscale" if args.no_scale else ""
 
-    out_dir = (
-        f'/mnt/8TB_1/JIU/projects/svg_smoke/outputs/'
+    out_dir = os.path.join(
+        _THIS_DIR, '..', 'outputs',
         f'{cfg.name}_{mode_tag}{init_tag}{iters_tag}{mask_tag}{mono_tag}{noscale_tag}{vmc_tag}'
     )
     os.makedirs(out_dir, exist_ok=True)
 
     # 로그를 out_dir/train.log + logs/ 두 곳에 동시 기록 (conda run buffering 우회)
-    _logs_dir = '/mnt/8TB_1/JIU/projects/svg_smoke/outputs/logs'
+    _logs_dir = os.path.join(_THIS_DIR, '..', 'outputs', 'logs')
     os.makedirs(_logs_dir, exist_ok=True)
     _log_name  = os.path.basename(out_dir) + '.log'
     _log_f     = open(f'{out_dir}/train.log', 'w', buffering=1)
@@ -247,7 +205,7 @@ def main():
     if args.keyframe:
         # ── CSS Keyframe 모드 ──────────────────────────
         assert cfg.path_to_group, \
-            f"experiments.py의 {cfg.name}에 path_to_group이 정의되지 않았습니다."
+            f"scene_configs.py의 {cfg.name}에 path_to_group이 정의되지 않았습니다."
         if args.delta_init != "zeros":
             print(f"[warn] --keyframe 모드에서 --delta_init={args.delta_init}은 무시됩니다. "
                   f"keyframe은 항상 zeros+scale=1.0으로 초기화됩니다.")

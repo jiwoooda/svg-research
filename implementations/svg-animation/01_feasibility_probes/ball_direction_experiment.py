@@ -1,5 +1,5 @@
 """
-ball_sds_experiment.py
+ball_direction_experiment.py
 
 가설 검증 실험: keyframe/supervision 없이 SDS/T2V gradient만으로
 단순한 공의 left-to-right motion이 학습되는가?
@@ -17,17 +17,20 @@ Motion parameterization:
 
 import os
 import sys
-sys.path.insert(0, '/mnt/8TB_1/JIU/projects/svg_smoke')
-sys.path.insert(0, '/mnt/8TB_1/JIU/projects/svg_smoke/diffvg/build/lib.linux-x86_64-cpython-310')
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _THIS_DIR)
+sys.path.insert(0, os.path.join(_THIS_DIR, '..', 'common'))
+# diffvg를 직접 빌드했다면 컴파일된 라이브러리 경로를 여기에 추가하세요:
+# sys.path.insert(0, '/path/to/diffvg/build/lib.xxx')
 
 import math
-import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import pydiffvg
-import imageio
 from diffusers import DiffusionPipeline
+
+from render_utils import save_gif, get_text_embeddings
 
 
 # ── Config ────────────────────────────────────────────────────────────────────
@@ -53,7 +56,7 @@ PROMPTS = {
 }
 
 from datetime import datetime as _dt
-OUT_ROOT = f"/mnt/8TB_1/JIU/projects/svg_smoke/outputs/ball_sds_{_dt.now().strftime('%m%d_%H%M')}"
+OUT_ROOT = os.path.join(_THIS_DIR, '..', 'outputs', f"ball_sds_{_dt.now().strftime('%m%d_%H%M')}")
 
 
 # ── Utilities ─────────────────────────────────────────────────────────────────
@@ -98,28 +101,6 @@ def render_circle_frame(cx: torch.Tensor, cy: torch.Tensor,
     alpha = img[..., 3:4]  # (H, W, 1)
     composited = alpha * rgb + (1.0 - alpha) * 1.0     # white background
     return composited.permute(2, 0, 1)                  # (3, H, W)
-
-
-def save_gif(frames: torch.Tensor, path: str, fps: int = 8):
-    """frames: (T, 3, H, W) float32 [0,1]"""
-    arr = (frames.detach().cpu().clamp(0, 1)
-           .permute(0, 2, 3, 1).numpy() * 255).astype(np.uint8)
-    imageio.mimsave(path, arr, fps=fps)
-
-
-def get_text_embeddings(pipe, prompt: str, device) -> torch.Tensor:
-    tokenizer    = pipe.tokenizer
-    text_encoder = pipe.text_encoder
-    tokens = tokenizer(
-        [prompt, ""],
-        padding="max_length",
-        max_length=tokenizer.model_max_length,
-        truncation=True,
-        return_tensors="pt",
-    )
-    with torch.no_grad():
-        emb = text_encoder(tokens.input_ids.to(device))[0]
-    return emb.flip(0)   # (2, 77, 768): [uncond, cond]
 
 
 def build_pixel_frames(v_x: torch.Tensor, v_y: torch.Tensor,
@@ -712,6 +693,9 @@ def main():
                         help="Coarse-to-fine 실험 실행 (32→64→256)")
     parser.add_argument("--baseline",       action="store_true",
                         help="기본 단일 해상도 실험 실행 (256x256, N_ITERS)")
+    parser.add_argument("--ablation",       action="store_true",
+                        help="Prompt C에 대해 LR_SWEEP × GS_SWEEP hyperparameter ablation 실행 "
+                             "(기본 실험 대비 시간이 오래 걸림)")
     args = parser.parse_args()
 
     # 둘 다 없으면 baseline만 실행
@@ -755,19 +739,19 @@ def main():
         results["B_ctf"] = {"v_x": vx, "v_y": vy}
 
     # ── Ablation: Prompt C × LR sweep × GS sweep ──────────────────
-    # 기본 실험 완료 후 필요 시 실행 (시간이 오래 걸림)
+    # 기본 실험 완료 후 필요 시 실행 (시간이 오래 걸림) — --ablation 플래그로 활성화
     ablation_results = []
-    # 주석 해제해서 ablation 실행:
-    # print(f"\n{'='*60}")
-    # print("Hyperparameter Ablation (Prompt C)")
-    # print(f"{'='*60}")
-    # for lr in LR_SWEEP:
-    #     for gs in GS_SWEEP:
-    #         if lr == LR and gs == GUIDANCE_SCALE:
-    #             continue
-    #         vx, vy = run_sds_experiment(pipe, "C", PROMPTS["C"], device,
-    #                                     lr=lr, guidance_scale=gs, tag=f"lr{lr}_gs{gs}")
-    #         ablation_results.append({"lr": lr, "gs": gs, "v_x": vx, "v_y": vy})
+    if args.ablation:
+        print(f"\n{'='*60}")
+        print("Hyperparameter Ablation (Prompt C)")
+        print(f"{'='*60}")
+        for lr in LR_SWEEP:
+            for gs in GS_SWEEP:
+                if lr == LR and gs == GUIDANCE_SCALE:
+                    continue
+                vx, vy = run_sds_experiment(pipe, "C", PROMPTS["C"], device,
+                                            lr=lr, guidance_scale=gs, tag=f"lr{lr}_gs{gs}")
+                ablation_results.append({"lr": lr, "gs": gs, "v_x": vx, "v_y": vy})
 
     # ── 최종 보고 ──────────────────────────────────────────────────
     print(f"\n{'='*60}")

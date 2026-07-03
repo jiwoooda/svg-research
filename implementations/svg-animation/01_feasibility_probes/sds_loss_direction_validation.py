@@ -1,5 +1,5 @@
 """
-loss_direction_test.py
+sds_loss_direction_validation.py
 
 SDS loss가 올바른 motion direction을 낮은 값으로 주는지 검증.
 - v_x = right(+0.02), left(-0.02), still(0.0)
@@ -11,8 +11,11 @@ SDS loss가 올바른 motion direction을 낮은 값으로 주는지 검증.
 
 import os
 import sys
-sys.path.insert(0, '/mnt/8TB_1/JIU/projects/svg_smoke')
-sys.path.insert(0, '/mnt/8TB_1/JIU/projects/svg_smoke/diffvg/build/lib.linux-x86_64-cpython-310')
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _THIS_DIR)
+sys.path.insert(0, os.path.join(_THIS_DIR, '..', 'common'))
+# diffvg를 직접 빌드했다면 컴파일된 라이브러리 경로를 여기에 추가하세요:
+# sys.path.insert(0, '/path/to/diffvg/build/lib.xxx')
 
 import csv
 import numpy as np
@@ -21,10 +24,11 @@ import torch.nn.functional as F
 from diffusers import DiffusionPipeline
 from datetime import datetime as _dt
 
-from ball_sds_experiment import (
+from ball_direction_experiment import (
     build_pixel_frames,
     CANVAS_SIZE, T_RANGE,
 )
+from render_utils import encode_text
 
 # ── Config ────────────────────────────────────────────────────────────────────
 N_SAMPLES   = 100
@@ -44,21 +48,10 @@ PROMPTS = [
     "a ball rolling from left to right",
 ]
 
-OUT_CSV = f"/mnt/8TB_1/JIU/projects/svg_smoke/outputs/loss_direction_{_dt.now().strftime('%m%d_%H%M')}.csv"
+OUT_CSV = os.path.join(_THIS_DIR, '..', 'outputs', f"loss_direction_{_dt.now().strftime('%m%d_%H%M')}.csv")
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
-
-def encode_text(pipe, prompt, device):
-    tokens = pipe.tokenizer(
-        [prompt],
-        padding="max_length",
-        max_length=pipe.tokenizer.model_max_length,
-        truncation=True,
-        return_tensors="pt",
-    )
-    with torch.no_grad():
-        return pipe.text_encoder(tokens.input_ids.to(device))[0]
 
 
 def sds_loss(unet, vae, scheduler, pixel_frames, cond_emb, uncond_emb, device, cfg_scale):

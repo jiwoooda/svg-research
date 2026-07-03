@@ -2,7 +2,6 @@
 # 전체 파이프라인에서 이 파일의 위치:
 # [SVG 파일] → 파싱 → [pydiffvg 도형 객체] → apply_delta() → [프레임별 도형 객체] → DiffVG 렌더링 → [픽셀]
 # 이 파일은 "pydiffvg 도형 객체 → 프레임별 도형 객체" 담당
-import copy
 import torch # tensor 연산 + gradient 계산
 import pydiffvg # DiffVG의 Python 인터페이스. (Circle 같은 SVG 도형 객체 제공)
 

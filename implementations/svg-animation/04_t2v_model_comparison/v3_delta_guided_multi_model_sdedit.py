@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-inference_test.py — SVG Delta-guided SDEdit 비디오 생성 실험
+v3_delta_guided_multi_model_sdedit.py — SVG Delta-guided SDEdit 비디오 생성 실험 (최신본)
 
 각 프레임의 시작 latent를 SVG delta로 재구성 후 SDEdit 추론.
+v1/v2와 달리 실제 delta 기반 모션을 프레임에 반영한다 — 이 트랙의 최종 버전.
 
 Usage:
-  python inference_test.py --model cogvideox_sdedit --exp smoke
-  python inference_test.py --model modelscope --exp all --delta_scale 5.0
-  python inference_test.py --model all --exp all --clip
+  python v3_delta_guided_multi_model_sdedit.py --model cogvideox_sdedit --exp smoke
+  python v3_delta_guided_multi_model_sdedit.py --model modelscope --exp all --delta_scale 5.0
+  python v3_delta_guided_multi_model_sdedit.py --model all --exp all --clip
 """
 
 import os
@@ -21,20 +22,23 @@ from dataclasses import dataclass
 
 import torch
 
+_THIS_DIR = Path(__file__).resolve().parent
+
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 @dataclass
 class Config:
-    project_root: Path = Path('/mnt/8TB_1/JIU/projects/svg_smoke')
-    base_dir:     Path = Path('/mnt/8TB_1/JIU/projects/svg_smoke/inference_test')
-    hf_cache:     str  = '/mnt/8TB_1/JIU/hf_cache'
+    common_dir:   Path = _THIS_DIR.parent / 'common'
+    base_dir:     Path = _THIS_DIR / 'inference_test'
+    hf_cache:     str  = str(_THIS_DIR.parent / 'hf_cache')
     canvas_size:  int  = 512
     fps:          int  = 8
     seed:         int  = 42
 
 CFG = Config()
 
-sys.path.insert(0, str(CFG.project_root))
+sys.path.insert(0, str(_THIS_DIR))
+sys.path.insert(0, str(CFG.common_dir))
 os.environ.update({
     'HF_HOME':            CFG.hf_cache,
     'TRANSFORMERS_CACHE': CFG.hf_cache,
@@ -115,7 +119,7 @@ def _render_scene(shapes, shape_groups, W: int, H: int) -> np.ndarray:
 def extract_svg_frames():
     """frame0 PNG 추출 — cogvideox I2V용 (512×512)."""
     import imageio
-    from experiments import EXPERIMENTS
+    from scene_configs import EXPERIMENTS
 
     FRAMES_DIR.mkdir(parents=True, exist_ok=True)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -142,7 +146,7 @@ def extract_delta_frames(exp_name: str, delta: torch.Tensor, T_frames: int) -> l
     returns: list[Path]  — T_frames개 PNG 경로
     """
     import imageio
-    from experiments import EXPERIMENTS
+    from scene_configs import EXPERIMENTS
     from delta_applicator import apply_delta
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -406,7 +410,7 @@ MODEL_RUNNERS = {
 def run_single_inference(model_name: str, exp_name: str,
                          delta_scale: float = 1.0, delta_seed: int = 42):
     import imageio
-    from experiments import EXPERIMENTS
+    from scene_configs import EXPERIMENTS
 
     tag      = f"[{model_name:<16}| {exp_name}]"
     out_dir  = CFG.base_dir / model_name

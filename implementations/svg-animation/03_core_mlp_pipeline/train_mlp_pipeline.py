@@ -1,45 +1,25 @@
 import os
 import sys
 import builtins
-sys.path.insert(0, '/mnt/8TB_1/JIU/projects/svg_smoke')
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _THIS_DIR)
+sys.path.insert(0, os.path.join(_THIS_DIR, '..', 'common'))
 
 import argparse
-import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import torchvision.transforms.functional as TF
-import pydiffvg
-import imageio
 from diffusers import DiffusionPipeline
 
-from point_mlp import PointMLP, GlobalMLP, extract_base_points, apply_global_local
+from point_offset_mlp import PointMLP, GlobalMLP, extract_base_points, apply_global_local
 from sds_loss import sds_loss
-from shape_loss import build_triangles, make_faces_tensor, transition_loss_all_frames
-from experiments import EXPERIMENTS
+from triangle_shape_loss import build_triangles, make_faces_tensor, transition_loss_all_frames
+from scene_configs import EXPERIMENTS
+from render_utils import get_text_embeddings, render_frame, save_gif
 
 
 # ── Utilities ──────────────────────────────────────────────────────────────────
-
-def get_text_embeddings(pipe, prompt, device):
-    tokens = pipe.tokenizer(
-        [prompt, ""],
-        padding="max_length",
-        max_length=pipe.tokenizer.model_max_length,
-        truncation=True,
-        return_tensors="pt",
-    )
-    with torch.no_grad():
-        emb = pipe.text_encoder(tokens.input_ids.to(device))[0]
-    return emb.flip(0)
-
-
-def render_frame(shapes, shape_groups, canvas_size=512, seed=0):
-    W = H = canvas_size
-    scene_args = pydiffvg.RenderFunction.serialize_scene(W, H, shapes, shape_groups)
-    img = pydiffvg.RenderFunction.apply(W, H, 2, 2, seed, None, *scene_args)
-    return img[..., :3].permute(2, 0, 1)
-
 
 def augment_frames(frames: torch.Tensor) -> torch.Tensor:
     """Random crop + perspective for SDS regularization (Minor #7)."""
@@ -61,14 +41,6 @@ def augment_frames(frames: torch.Tensor) -> torch.Tensor:
         TF.perspective(frames[t], start, end) for t in range(T)
     ])
     return frames
-
-
-def save_gif(frames_tensor, path, fps=8):
-    frames_np = (
-        frames_tensor.detach().cpu().clamp(0, 1)
-        .permute(0, 2, 3, 1).numpy() * 255
-    ).astype(np.uint8)
-    imageio.mimsave(path, frames_np, fps=fps)
 
 
 # ── Main ───────────────────────────────────────────────────────────────────────
@@ -108,11 +80,11 @@ def main():
         tags += f"_{args.tag}"
     from datetime import datetime
     tags += "_" + datetime.now().strftime("%m%d_%H%M")
-    out_dir = f"/mnt/8TB_1/JIU/projects/svg_smoke/outputs/{cfg.name}_{tags}"
+    out_dir = os.path.join(_THIS_DIR, '..', 'outputs', f"{cfg.name}_{tags}")
     os.makedirs(out_dir, exist_ok=True)
 
     # ── 로깅 ───────────────────────────────────────────────────────────────────
-    _logs_dir = "/mnt/8TB_1/JIU/projects/svg_smoke/outputs/logs"
+    _logs_dir = os.path.join(_THIS_DIR, '..', 'outputs', 'logs')
     os.makedirs(_logs_dir, exist_ok=True)
     _log_f  = open(f"{out_dir}/train.log", "w", buffering=1)
     _log_f2 = open(f"{_logs_dir}/{cfg.name}_{tags}.log", "w", buffering=1)

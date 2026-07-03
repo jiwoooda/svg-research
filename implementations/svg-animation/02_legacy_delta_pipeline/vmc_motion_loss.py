@@ -74,7 +74,7 @@ class TemporalHookManager:
                     print(f"  · {n}")
             else:
                 print("[TemporalHookManager] WARNING: temporal attention 레이어를 찾지 못했습니다")
-                print("  → python train_delta.py --inspect_unet 으로 레이어 이름 확인")
+                print("  → python train_delta_pipeline.py --inspect_unet 으로 레이어 이름 확인")
 
     def _make_hook(self, name: str):
         def hook(module, input, output):
@@ -324,7 +324,7 @@ def loss_a3(
         연기 상승, 불꽃 흔들림 같은 자연스러운 motion은 갑작스러운 속도 변화 없이
         부드럽게 진행되어야 함 → 가속도를 최소화하면 등속에 가까운 motion 유도.
 
-        train_delta.py의 --smooth_w는 delta(파라미터) 공간에서 smoothness 제어.
+        train_delta_pipeline.py의 --smooth_w는 delta(파라미터) 공간에서 smoothness 제어.
         A-3은 latent 공간에서 제어 → 더 semantic한 수준.
 
         velocity     = latents[:,:,1:] - latents[:,:,:-1]     # 프레임 간 이동

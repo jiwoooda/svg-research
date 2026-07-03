@@ -1,6 +1,7 @@
 #!/bin/bash
 set -o pipefail
-cd /mnt/8TB_1/JIU/projects/svg_smoke
+cd "$(dirname "$0")"
+mkdir -p ../outputs/logs
 EXPS=(smoke campfire balloon)
 
 for exp in "${EXPS[@]}"; do
@@ -9,11 +10,11 @@ for exp in "${EXPS[@]}"; do
     echo "============================================"
     echo "START: ${tag}  $(date)"
     echo "============================================"
-    conda run -n svg_smoke python train_delta.py \
+    conda run -n svg_smoke python train_delta_pipeline.py \
         --exp "$exp" \
         --delta_mode flat \
         --vmc_mode off \
-        2>&1 | tee "outputs/logs/${tag}.log"
+        2>&1 | tee "../outputs/logs/${tag}.log"
     echo "DONE:  ${tag}  $(date)"
 done
 

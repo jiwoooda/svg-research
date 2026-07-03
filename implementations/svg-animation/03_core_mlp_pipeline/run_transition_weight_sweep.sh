@@ -1,14 +1,14 @@
 #!/bin/bash
 set -euo pipefail
 
-cd /mnt/8TB_1/JIU/projects/svg_smoke
-mkdir -p outputs/logs
+cd "$(dirname "$0")"
+mkdir -p ../outputs/logs
 
 # Usage:
-#   bash run_trans_sweep.sh
-#   CUDA_VISIBLE_DEVICES=1 bash run_trans_sweep.sh
+#   bash run_transition_weight_sweep.sh
+#   CUDA_VISIBLE_DEVICES=1 bash run_transition_weight_sweep.sh
 # Optional env overrides:
-#   EXPS="smoke campfire" N_ITERS=3000 INTER_DIM=128 MASK=1 bash run_trans_sweep.sh
+#   EXPS="smoke campfire" N_ITERS=3000 INTER_DIM=128 MASK=1 bash run_transition_weight_sweep.sh
 
 EXPS_STR=${EXPS:-"smoke campfire balloon"}
 N_ITERS=${N_ITERS:-3000}
@@ -33,7 +33,7 @@ for exp in "${EXPS[@]}"; do
     echo "START: ${tag}  $(date)"
     echo "============================================"
 
-    cmd=(conda run -n svg_smoke python train_mlp.py
+    cmd=(conda run -n svg_smoke python train_mlp_pipeline.py
       --exp "$exp"
       --inter_dim "$INTER_DIM"
       --n_iters "$N_ITERS"
@@ -46,7 +46,7 @@ for exp in "${EXPS[@]}"; do
       cmd+=(--mask)
     fi
 
-    "${cmd[@]}" 2>&1 | tee "outputs/logs/${tag}.log"
+    "${cmd[@]}" 2>&1 | tee "../outputs/logs/${tag}.log"
 
     echo "DONE:  ${tag}  $(date)"
   done

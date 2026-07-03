@@ -1,5 +1,5 @@
 """
-grad_direction_experiment.py
+gradient_direction_analysis.py
 
 SDS gradient direction consistency 측정 실험.
 - Prompt: "a ball rolling from left to right"
@@ -14,8 +14,11 @@ SDS gradient direction consistency 측정 실험.
 
 import os
 import sys
-sys.path.insert(0, '/mnt/8TB_1/JIU/projects/svg_smoke')
-sys.path.insert(0, '/mnt/8TB_1/JIU/projects/svg_smoke/diffvg/build/lib.linux-x86_64-cpython-310')
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _THIS_DIR)
+sys.path.insert(0, os.path.join(_THIS_DIR, '..', 'common'))
+# diffvg를 직접 빌드했다면 컴파일된 라이브러리 경로를 여기에 추가하세요:
+# sys.path.insert(0, '/path/to/diffvg/build/lib.xxx')
 
 import csv
 import numpy as np
@@ -28,11 +31,11 @@ import matplotlib.pyplot as plt
 from diffusers import DiffusionPipeline
 from datetime import datetime as _dt
 
-from ball_sds_experiment import (
+from ball_direction_experiment import (
     build_pixel_frames,
-    save_gif,
     CANVAS_SIZE, T_FRAMES, X0, Y0, RADIUS, T_RANGE,
 )
+from render_utils import save_gif, encode_text
 
 # ── Config ────────────────────────────────────────────────────────────────────
 LR          = 0.001
@@ -44,21 +47,8 @@ T_HIGH      = int(T_RANGE[1] * 1000)
 PROMPT_POS  = "a ball rolling from left to right"
 PROMPT_UNC  = ""
 
-OUT_ROOT = f"/mnt/8TB_1/JIU/projects/svg_smoke/outputs/grad_direction_{_dt.now().strftime('%m%d_%H%M')}"
+OUT_ROOT = os.path.join(_THIS_DIR, '..', 'outputs', f"grad_direction_{_dt.now().strftime('%m%d_%H%M')}")
 
-
-# ── Text embedding ─────────────────────────────────────────────────────────────
-
-def encode_text(pipe, prompt, device):
-    tokens = pipe.tokenizer(
-        [prompt],
-        padding="max_length",
-        max_length=pipe.tokenizer.model_max_length,
-        truncation=True,
-        return_tensors="pt",
-    )
-    with torch.no_grad():
-        return pipe.text_encoder(tokens.input_ids.to(device))[0]
 
 
 # ── SDS loss (standard, no NFSD) ──────────────────────────────────────────────

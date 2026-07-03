@@ -9,47 +9,31 @@
 #   3. fixed_delta abs mean이 0.000000 유지 (masking 정상)
 #
 # 실행 예시:
-#   python mse_test.py --exp smoke \
-#       --target_gif inference_test/modelscope/smoke.gif --mask
+#   python mse_gradient_sanity_check.py --exp smoke \
+#       --target_gif ../04_t2v_model_comparison/inference_test/modelscope/smoke.gif --mask
 #
-#   python mse_test.py --exp campfire \
-#       --target_gif inference_test/modelscope/campfire.gif --mask --n_iters 300
+#   python mse_gradient_sanity_check.py --exp campfire \
+#       --target_gif ../04_t2v_model_comparison/inference_test/modelscope/campfire.gif --mask --n_iters 300
 
 import os
 import sys
 import builtins
-sys.path.insert(0, '/mnt/8TB_1/JIU/projects/svg_smoke')
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _THIS_DIR)
+sys.path.insert(0, os.path.join(_THIS_DIR, '..', 'common'))
 
 import argparse
-import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-import pydiffvg
 import imageio
 
 from delta_applicator import apply_delta
-from experiments import EXPERIMENTS
+from scene_configs import EXPERIMENTS
+from render_utils import render_frame, save_gif
 
 
 # ── Utilities ─────────────────────────────────────────────────────────────────
-
-def render_frame(shapes, shape_groups, canvas_size=512, seed=0):
-    """Returns (3, H, W) float32 tensor in [0, 1]."""
-    W = H = canvas_size
-    scene_args = pydiffvg.RenderFunction.serialize_scene(W, H, shapes, shape_groups)
-    img = pydiffvg.RenderFunction.apply(W, H, 2, 2, seed, None, *scene_args)
-    return img[..., :3].permute(2, 0, 1)
-
-
-def save_gif(frames_tensor, path, fps=8):
-    """Save (T, 3, H, W) float32 tensor as GIF."""
-    frames_np = (
-        frames_tensor.detach().cpu().clamp(0, 1)
-        .permute(0, 2, 3, 1).numpy() * 255
-    ).astype(np.uint8)
-    imageio.mimsave(path, frames_np, fps=fps)
-
 
 def load_target_gif(path, T_frames, canvas_size, device):
     """GIF → (T, 3, H, W) float32 tensor in [0, 1]."""
@@ -76,7 +60,7 @@ def main():
     parser.add_argument("--target_gif", required=True,   help="target GIF 경로 (T_frames 프레임)")
     parser.add_argument("--n_iters",    type=int, default=500)
     parser.add_argument("--lr",         type=float, default=None,
-                        help="learning rate (기본값: experiments.py cfg.lr)")
+                        help="learning rate (기본값: scene_configs.py cfg.lr)")
     parser.add_argument("--mask",       action="store_true",
                         help="cfg.fixed_paths gradient 차단")
     args = parser.parse_args()
@@ -88,8 +72,8 @@ def main():
     n_iters = args.n_iters
 
     # ── 출력 디렉토리 & 로그 설정 ─────────────────────
-    out_dir  = f'/mnt/8TB_1/JIU/projects/svg_smoke/outputs/mse_test_{cfg.name}'
-    logs_dir = '/mnt/8TB_1/JIU/projects/svg_smoke/outputs/logs'
+    out_dir  = os.path.join(_THIS_DIR, '..', 'outputs', f'mse_test_{cfg.name}')
+    logs_dir = os.path.join(_THIS_DIR, '..', 'outputs', 'logs')
     os.makedirs(out_dir,  exist_ok=True)
     os.makedirs(logs_dir, exist_ok=True)
 
